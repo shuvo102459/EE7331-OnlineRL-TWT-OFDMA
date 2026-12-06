@@ -234,26 +234,24 @@ coincidence. Two of them changed what this project was able to claim.
 
 **[`scenario4_py_binding.cc`](1-environment/vendor/scenario4_py_binding.cc)** — the pybind11 module that lets Python read and write the two shared-memory structs the scenario exposes. Training cannot start without it: `scenario4_collect.py` imports it by name, and an import error here looks like a missing Python package rather than a missing build target. `CMakeLists.txt` builds it into `1-environment/vendor/`, which is the first directory on the path that module searches.
 
-These are the two files in the repository without a plain-language banner, on
-purpose. It is byte-identical to the simulator the offline half of the study
-used, and that identity is the thing that makes the two halves comparable — so
-it is shipped exactly as it was compiled, down to the md5, rather than improved
-in transit.
+Neither carries a plain-language banner in the project's usual style, on
+purpose: their code is byte-identical to the copies the results were produced
+with, and that identity is what makes the two halves of the comparison
+legitimate, so they ship as they were compiled rather than improved in transit.
 
-Two things in its own header will mislead you if you read it cold, so they are
-corrected here rather than in the file:
+The scenario does now open with a short corrective comment — 53 lines, no code
+touched — because its own original header describes the MDP of the earlier
+paper it was first written for rather than this study's. The difference, and
+the one-line command that proves the code underneath is unchanged, are in
+[README](README.md) section 2. In short: the C++ side offers the same 380-way
+(schedule, assignment) choice it always did; this study's 760 actions, 130
+features and 42 decisions per episode are defined on the Python side in
+[`twt_online_env.py`](1-environment/twt_online_env.py).
 
-- **The filename and paper named at the top are stale.** The header dates from
-  when this scenario was first written to reproduce a labmate's published TWT
-  setup, which is the related work this study positions against, not the
-  authorship of this file. Provenance is in [README](README.md) section 12: the
-  simulator comes from our group's own earlier offline study.
-- **The header says 380 actions and a 208-dimensional state.** That is the C++
-  side's own interface — 20 TWT schedules × 19 group assignments. This study's
-  action space is **760**, because the Python environment pairs each of those
-  380 with the OFDMA toggle on or off, and its state is ℝ¹³⁰. The doubling and
-  the state encoding both live in
-  [`twt_online_env.py`](1-environment/twt_online_env.py), not here.
+On provenance, since the header cites a paper: that is prior TWT scheduling
+work by two of this report's own co-authors, and this scenario implements that
+network, so the citation is correct. [README](README.md) section 12 has the
+full account.
 
 ---
 

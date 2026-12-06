@@ -102,9 +102,25 @@ NS3-project/
 ```
 
 The ns-3 scenario is included as
-[`twt-ofdma-online-simulation.cc`](twt-ofdma-online-simulation.cc). It is
+[`twt-ofdma-online-simulation.cc`](twt-ofdma-online-simulation.cc). Its code is
 byte-identical to the one the offline half of the study used — which is not a
-convenience, it is the point: one simulator, both halves.
+convenience, it is the point: one simulator, both halves. Prove it without
+taking anyone's word:
+
+```bash
+tail -n +54 twt-ofdma-online-simulation.cc | md5sum
+# 3b00b54879cccfad85eb5776c471d92d
+```
+
+Lines 1–53 are a comment block added here, and nothing else differs. It is
+there because the file's own original header describes the MDP of the earlier
+paper this scenario was first written for — 380 actions over a 208-dimensional
+state — and this study drives the same simulator through a wider interface:
+760 actions over 130 features, 42 decisions an episode. Those come from the
+Python side, in
+[`1-environment/twt_online_env.py`](1-environment/twt_online_env.py), which is
+where `N_ACTIONS`, `STATE_DIM` and `DECISIONS_PER_EPISODE` are actually
+defined.
 
 ```bash
 # register and build the scenario
@@ -516,5 +532,21 @@ incompatible with this one.
 
 Course project for **EE 7331 Reinforcement Learning**, Ingram School of
 Engineering, Texas State University.
+
+### Licence
+
+Two licences, because there are two kinds of thing in here:
+
+- **the code** is **GPL-2.0-only** — the full text is in [LICENSE](LICENSE).
+  This is not an arbitrary pick: the simulator includes ns-3 headers and links
+  ns-3 libraries, and ns-3 is GPL-2.0, so a combined work has to be
+  distributable on those terms. `LICENSE` is ns-3's own copy of the text,
+  byte-for-byte, so there is no ambiguity about which version is meant.
+- **the report, the figures and the data** are **CC BY 4.0**. A copyleft code
+  licence on a PDF and a pile of measurement JSON would not mean much; what
+  those need is attribution.
+
+Which files fall under which, the copyright holders, and the third-party
+components are all set out in [NOTICE.md](NOTICE.md).
 
 If you use this work, please cite the report in [`report/`](report/).
