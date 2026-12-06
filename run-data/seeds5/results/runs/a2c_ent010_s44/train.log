@@ -1,0 +1,162 @@
+2026-12-02 20:39:16 [env] seed pool rotated by 0
+2026-12-02 20:39:18 [ent] ent_coef 0.01 -> 0.1
+2026-12-02 20:39:18 [init] a2c reward=eq1 seed=44 gamma=0.95 net_arch=[128, 128] target=13312 resumed=False
+2026-12-02 20:39:18 [snap] remaining thresholds [3328, 6656, 9984] (+ a final snapshot)
+2026-12-02 23:23:53 [snap] ck03328 at 3328 decisions (3328 steps, 79 episodes)
+2026-12-03 01:46:34 [snap] ck06656 at 6656 decisions (6656 steps, 158 episodes)
+2026-12-03 03:59:57 [snap] ck09984 at 9984 decisions (9984 steps, 237 episodes)
+2026-12-03 06:10:53 [env] reset failed (1): TimeoutError('no message from the ns-3 child in 240s (seed 1626, decision 42); treating as a hang')
+2026-12-03 06:15:28 [env] reset failed (2): TimeoutError('no message from the ns-3 child in 240s (seed 2370, decision 42); treating as a hang')
+2026-12-03 06:20:03 [env] reset failed (3): TimeoutError('no message from the ns-3 child in 240s (seed 1990, decision 42); treating as a hang')
+2026-12-03 06:24:38 [env] reset failed (4): TimeoutError('no message from the ns-3 child in 240s (seed 405, decision 42); treating as a hang')
+2026-12-03 06:29:14 [env] reset failed (5): TimeoutError('no message from the ns-3 child in 240s (seed 188, decision 42); treating as a hang')
+2026-12-03 06:29:14 [snap] ck13146 at 13146 decisions (13145 steps, 312 episodes)
+2026-12-03 06:29:14 [save] decisions=13146 episodes=312 failures=5 wall=35396s
+2026-12-03 06:29:18 [resume] 13146/13312 decisions, 312 episodes done
+2026-12-03 06:29:18 [env] seed pool rotated by 312
+2026-12-03 06:29:19 [resume] model restored from /home/shuvo/NS3-project/ns-allinone-3.44/ns-3.44/contrib/ai/examples/MobiCom/twt/wifi6-twt-online/seeds5/results/runs/a2c_ent010_s44/model.zip
+2026-12-03 06:29:19 [ent] ent_coef 0.1 -> 0.1
+2026-12-03 06:29:19 [init] a2c reward=eq1 seed=44 gamma=0.95 net_arch=[128, 128] target=13312 resumed=True
+2026-12-03 06:29:19 [snap] remaining thresholds [] (+ a final snapshot)
+2026-12-03 06:33:49 [env] reset failed (1): TimeoutError('no message from the ns-3 child in 240s (seed 44, decision 0); treating as a hang')
+2026-12-03 06:38:24 [env] reset failed (2): TimeoutError('no message from the ns-3 child in 240s (seed 44, decision 0); treating as a hang')
+2026-12-03 06:43:00 [env] reset failed (3): TimeoutError('no message from the ns-3 child in 240s (seed 44, decision 0); treating as a hang')
+2026-12-03 06:47:35 [env] reset failed (4): TimeoutError('no message from the ns-3 child in 240s (seed 44, decision 0); treating as a hang')
+2026-12-03 06:52:10 [env] reset failed (5): TimeoutError('no message from the ns-3 child in 240s (seed 44, decision 0); treating as a hang')
+2026-12-03 06:52:14 [resume] 13146/13312 decisions, 312 episodes done
+2026-12-03 06:52:14 [env] seed pool rotated by 312
+2026-12-03 06:52:15 [resume] model restored from /home/shuvo/NS3-project/ns-allinone-3.44/ns-3.44/contrib/ai/examples/MobiCom/twt/wifi6-twt-online/seeds5/results/runs/a2c_ent010_s44/model.zip
+2026-12-03 06:52:15 [ent] ent_coef 0.1 -> 0.1
+2026-12-03 06:52:15 [init] a2c reward=eq1 seed=44 gamma=0.95 net_arch=[128, 128] target=13312 resumed=True
+2026-12-03 06:52:15 [snap] remaining thresholds [] (+ a final snapshot)
+2026-12-03 06:56:45 [env] reset failed (1): TimeoutError('no message from the ns-3 child in 240s (seed 44, decision 0); treating as a hang')
+2026-12-03 07:01:21 [env] reset failed (2): TimeoutError('no message from the ns-3 child in 240s (seed 44, decision 0); treating as a hang')
+2026-12-03 07:05:56 [env] reset failed (3): TimeoutError('no message from the ns-3 child in 240s (seed 44, decision 0); treating as a hang')
+2026-12-03 07:10:31 [env] reset failed (4): TimeoutError('no message from the ns-3 child in 240s (seed 44, decision 0); treating as a hang')
+2026-12-03 07:15:06 [env] reset failed (5): TimeoutError('no message from the ns-3 child in 240s (seed 44, decision 0); treating as a hang')
+2026-12-03 07:15:11 [resume] 13146/13312 decisions, 312 episodes done
+2026-12-03 07:15:11 [env] seed pool rotated by 312
+2026-12-03 07:15:12 [resume] model restored from /home/shuvo/NS3-project/ns-allinone-3.44/ns-3.44/contrib/ai/examples/MobiCom/twt/wifi6-twt-online/seeds5/results/runs/a2c_ent010_s44/model.zip
+2026-12-03 07:15:12 [ent] ent_coef 0.1 -> 0.1
+2026-12-03 07:15:12 [init] a2c reward=eq1 seed=44 gamma=0.95 net_arch=[128, 128] target=13312 resumed=True
+2026-12-03 07:15:12 [snap] remaining thresholds [] (+ a final snapshot)
+2026-12-03 07:19:42 [env] reset failed (1): TimeoutError('no message from the ns-3 child in 240s (seed 44, decision 0); treating as a hang')
+2026-12-03 07:24:17 [env] reset failed (2): TimeoutError('no message from the ns-3 child in 240s (seed 44, decision 0); treating as a hang')
+2026-12-03 07:28:52 [env] reset failed (3): TimeoutError('no message from the ns-3 child in 240s (seed 44, decision 0); treating as a hang')
+2026-12-03 07:33:27 [env] reset failed (4): TimeoutError('no message from the ns-3 child in 240s (seed 44, decision 0); treating as a hang')
+2026-12-03 07:38:02 [env] reset failed (5): TimeoutError('no message from the ns-3 child in 240s (seed 44, decision 0); treating as a hang')
+2026-12-03 07:38:07 [resume] 13146/13312 decisions, 312 episodes done
+2026-12-03 07:38:07 [env] seed pool rotated by 312
+2026-12-03 07:38:08 [resume] model restored from /home/shuvo/NS3-project/ns-allinone-3.44/ns-3.44/contrib/ai/examples/MobiCom/twt/wifi6-twt-online/seeds5/results/runs/a2c_ent010_s44/model.zip
+2026-12-03 07:38:08 [ent] ent_coef 0.1 -> 0.1
+2026-12-03 07:38:08 [init] a2c reward=eq1 seed=44 gamma=0.95 net_arch=[128, 128] target=13312 resumed=True
+2026-12-03 07:38:08 [snap] remaining thresholds [] (+ a final snapshot)
+2026-12-03 07:42:38 [env] reset failed (1): TimeoutError('no message from the ns-3 child in 240s (seed 44, decision 0); treating as a hang')
+2026-12-03 07:47:13 [env] reset failed (2): TimeoutError('no message from the ns-3 child in 240s (seed 44, decision 0); treating as a hang')
+2026-12-03 07:51:48 [env] reset failed (3): TimeoutError('no message from the ns-3 child in 240s (seed 44, decision 0); treating as a hang')
+2026-12-03 07:56:24 [env] reset failed (4): TimeoutError('no message from the ns-3 child in 240s (seed 44, decision 0); treating as a hang')
+2026-12-03 08:00:59 [env] reset failed (5): TimeoutError('no message from the ns-3 child in 240s (seed 44, decision 0); treating as a hang')
+2026-12-03 08:01:03 [resume] 13146/13312 decisions, 312 episodes done
+2026-12-03 08:01:03 [env] seed pool rotated by 312
+2026-12-03 08:01:04 [resume] model restored from /home/shuvo/NS3-project/ns-allinone-3.44/ns-3.44/contrib/ai/examples/MobiCom/twt/wifi6-twt-online/seeds5/results/runs/a2c_ent010_s44/model.zip
+2026-12-03 08:01:04 [ent] ent_coef 0.1 -> 0.1
+2026-12-03 08:01:04 [init] a2c reward=eq1 seed=44 gamma=0.95 net_arch=[128, 128] target=13312 resumed=True
+2026-12-03 08:01:04 [snap] remaining thresholds [] (+ a final snapshot)
+2026-12-03 08:05:34 [env] reset failed (1): TimeoutError('no message from the ns-3 child in 240s (seed 44, decision 0); treating as a hang')
+2026-12-03 08:10:10 [env] reset failed (2): TimeoutError('no message from the ns-3 child in 240s (seed 44, decision 0); treating as a hang')
+2026-12-03 08:14:45 [env] reset failed (3): TimeoutError('no message from the ns-3 child in 240s (seed 44, decision 0); treating as a hang')
+2026-12-03 08:19:20 [env] reset failed (4): TimeoutError('no message from the ns-3 child in 240s (seed 44, decision 0); treating as a hang')
+2026-12-03 08:23:55 [env] reset failed (5): TimeoutError('no message from the ns-3 child in 240s (seed 44, decision 0); treating as a hang')
+2026-12-03 08:27:04 [resume] 13146/13312 decisions, 312 episodes done
+2026-12-03 08:27:04 [env] seed pool rotated by 312
+2026-12-03 08:27:05 [resume] model restored from /home/shuvo/NS3-project/ns-allinone-3.44/ns-3.44/contrib/ai/examples/MobiCom/twt/wifi6-twt-online/seeds5/results/runs/a2c_ent010_s44/model.zip
+2026-12-03 08:27:05 [ent] ent_coef 0.1 -> 0.1
+2026-12-03 08:27:05 [init] a2c reward=eq1 seed=44 gamma=0.95 net_arch=[128, 128] target=13312 resumed=True
+2026-12-03 08:27:05 [snap] remaining thresholds [] (+ a final snapshot)
+2026-12-03 08:31:35 [env] reset failed (1): TimeoutError('no message from the ns-3 child in 240s (seed 44, decision 0); treating as a hang')
+2026-12-03 08:36:10 [env] reset failed (2): TimeoutError('no message from the ns-3 child in 240s (seed 44, decision 0); treating as a hang')
+2026-12-03 08:40:45 [env] reset failed (3): TimeoutError('no message from the ns-3 child in 240s (seed 44, decision 0); treating as a hang')
+2026-12-03 08:45:21 [env] reset failed (4): TimeoutError('no message from the ns-3 child in 240s (seed 44, decision 0); treating as a hang')
+2026-12-03 08:49:56 [env] reset failed (5): TimeoutError('no message from the ns-3 child in 240s (seed 44, decision 0); treating as a hang')
+2026-12-03 08:50:02 [resume] 13146/13312 decisions, 312 episodes done
+2026-12-03 08:50:02 [env] seed pool rotated by 312
+2026-12-03 08:50:02 [resume] model restored from /home/shuvo/NS3-project/ns-allinone-3.44/ns-3.44/contrib/ai/examples/MobiCom/twt/wifi6-twt-online/seeds5/results/runs/a2c_ent010_s44/model.zip
+2026-12-03 08:50:02 [ent] ent_coef 0.1 -> 0.1
+2026-12-03 08:50:02 [init] a2c reward=eq1 seed=44 gamma=0.95 net_arch=[128, 128] target=13312 resumed=True
+2026-12-03 08:50:02 [snap] remaining thresholds [] (+ a final snapshot)
+2026-12-03 08:54:33 [env] reset failed (1): TimeoutError('no message from the ns-3 child in 240s (seed 44, decision 0); treating as a hang')
+2026-12-03 08:59:08 [env] reset failed (2): TimeoutError('no message from the ns-3 child in 240s (seed 44, decision 0); treating as a hang')
+2026-12-03 09:03:43 [env] reset failed (3): TimeoutError('no message from the ns-3 child in 240s (seed 44, decision 0); treating as a hang')
+2026-12-03 09:08:18 [env] reset failed (4): TimeoutError('no message from the ns-3 child in 240s (seed 44, decision 0); treating as a hang')
+2026-12-03 09:12:53 [env] reset failed (5): TimeoutError('no message from the ns-3 child in 240s (seed 44, decision 0); treating as a hang')
+2026-12-03 09:12:59 [resume] 13146/13312 decisions, 312 episodes done
+2026-12-03 09:12:59 [env] seed pool rotated by 312
+2026-12-03 09:13:00 [resume] model restored from /home/shuvo/NS3-project/ns-allinone-3.44/ns-3.44/contrib/ai/examples/MobiCom/twt/wifi6-twt-online/seeds5/results/runs/a2c_ent010_s44/model.zip
+2026-12-03 09:13:00 [ent] ent_coef 0.1 -> 0.1
+2026-12-03 09:13:00 [init] a2c reward=eq1 seed=44 gamma=0.95 net_arch=[128, 128] target=13312 resumed=True
+2026-12-03 09:13:00 [snap] remaining thresholds [] (+ a final snapshot)
+2026-12-03 09:17:30 [env] reset failed (1): TimeoutError('no message from the ns-3 child in 240s (seed 44, decision 0); treating as a hang')
+2026-12-03 09:22:05 [env] reset failed (2): TimeoutError('no message from the ns-3 child in 240s (seed 44, decision 0); treating as a hang')
+2026-12-03 09:26:40 [env] reset failed (3): TimeoutError('no message from the ns-3 child in 240s (seed 44, decision 0); treating as a hang')
+2026-12-03 09:31:16 [env] reset failed (4): TimeoutError('no message from the ns-3 child in 240s (seed 44, decision 0); treating as a hang')
+2026-12-03 09:35:51 [env] reset failed (5): TimeoutError('no message from the ns-3 child in 240s (seed 44, decision 0); treating as a hang')
+2026-12-03 09:35:56 [resume] 13146/13312 decisions, 312 episodes done
+2026-12-03 09:35:56 [env] seed pool rotated by 312
+2026-12-03 09:35:57 [resume] model restored from /home/shuvo/NS3-project/ns-allinone-3.44/ns-3.44/contrib/ai/examples/MobiCom/twt/wifi6-twt-online/seeds5/results/runs/a2c_ent010_s44/model.zip
+2026-12-03 09:35:57 [ent] ent_coef 0.1 -> 0.1
+2026-12-03 09:35:57 [init] a2c reward=eq1 seed=44 gamma=0.95 net_arch=[128, 128] target=13312 resumed=True
+2026-12-03 09:35:57 [snap] remaining thresholds [] (+ a final snapshot)
+2026-12-03 09:40:28 [env] reset failed (1): TimeoutError('no message from the ns-3 child in 240s (seed 44, decision 0); treating as a hang')
+2026-12-03 09:45:03 [env] reset failed (2): TimeoutError('no message from the ns-3 child in 240s (seed 44, decision 0); treating as a hang')
+2026-12-03 09:49:38 [env] reset failed (3): TimeoutError('no message from the ns-3 child in 240s (seed 44, decision 0); treating as a hang')
+2026-12-03 09:54:13 [env] reset failed (4): TimeoutError('no message from the ns-3 child in 240s (seed 44, decision 0); treating as a hang')
+2026-12-03 09:58:48 [env] reset failed (5): TimeoutError('no message from the ns-3 child in 240s (seed 44, decision 0); treating as a hang')
+2026-12-03 09:58:54 [resume] 13146/13312 decisions, 312 episodes done
+2026-12-03 09:58:54 [env] seed pool rotated by 312
+2026-12-03 09:58:55 [resume] model restored from /home/shuvo/NS3-project/ns-allinone-3.44/ns-3.44/contrib/ai/examples/MobiCom/twt/wifi6-twt-online/seeds5/results/runs/a2c_ent010_s44/model.zip
+2026-12-03 09:58:55 [ent] ent_coef 0.1 -> 0.1
+2026-12-03 09:58:55 [init] a2c reward=eq1 seed=44 gamma=0.95 net_arch=[128, 128] target=13312 resumed=True
+2026-12-03 09:58:55 [snap] remaining thresholds [] (+ a final snapshot)
+2026-12-03 10:03:25 [env] reset failed (1): TimeoutError('no message from the ns-3 child in 240s (seed 44, decision 0); treating as a hang')
+2026-12-03 10:08:00 [env] reset failed (2): TimeoutError('no message from the ns-3 child in 240s (seed 44, decision 0); treating as a hang')
+2026-12-03 10:12:35 [env] reset failed (3): TimeoutError('no message from the ns-3 child in 240s (seed 44, decision 0); treating as a hang')
+2026-12-03 10:17:11 [env] reset failed (4): TimeoutError('no message from the ns-3 child in 240s (seed 44, decision 0); treating as a hang')
+2026-12-03 10:21:46 [env] reset failed (5): TimeoutError('no message from the ns-3 child in 240s (seed 44, decision 0); treating as a hang')
+2026-12-03 10:21:51 [resume] 13146/13312 decisions, 312 episodes done
+2026-12-03 10:21:51 [env] seed pool rotated by 312
+2026-12-03 10:21:52 [resume] model restored from /home/shuvo/NS3-project/ns-allinone-3.44/ns-3.44/contrib/ai/examples/MobiCom/twt/wifi6-twt-online/seeds5/results/runs/a2c_ent010_s44/model.zip
+2026-12-03 10:21:52 [ent] ent_coef 0.1 -> 0.1
+2026-12-03 10:21:52 [init] a2c reward=eq1 seed=44 gamma=0.95 net_arch=[128, 128] target=13312 resumed=True
+2026-12-03 10:21:52 [snap] remaining thresholds [] (+ a final snapshot)
+2026-12-03 10:26:23 [env] reset failed (1): TimeoutError('no message from the ns-3 child in 240s (seed 44, decision 0); treating as a hang')
+2026-12-03 10:30:58 [env] reset failed (2): TimeoutError('no message from the ns-3 child in 240s (seed 44, decision 0); treating as a hang')
+2026-12-03 10:35:33 [env] reset failed (3): TimeoutError('no message from the ns-3 child in 240s (seed 44, decision 0); treating as a hang')
+2026-12-03 10:40:08 [env] reset failed (4): TimeoutError('no message from the ns-3 child in 240s (seed 44, decision 0); treating as a hang')
+2026-12-03 10:44:43 [env] reset failed (5): TimeoutError('no message from the ns-3 child in 240s (seed 44, decision 0); treating as a hang')
+2026-12-03 10:48:09 [resume] 13146/13312 decisions, 312 episodes done
+2026-12-03 10:48:09 [env] seed pool rotated by 312
+2026-12-03 10:48:10 [resume] model restored from /home/shuvo/NS3-project/ns-allinone-3.44/ns-3.44/contrib/ai/examples/MobiCom/twt/wifi6-twt-online/seeds5/results/runs/a2c_ent010_s44/model.zip
+2026-12-03 10:48:10 [ent] ent_coef 0.1 -> 0.1
+2026-12-03 10:48:10 [init] a2c reward=eq1 seed=44 gamma=0.95 net_arch=[128, 128] target=13312 resumed=True
+2026-12-03 10:48:10 [snap] remaining thresholds [] (+ a final snapshot)
+2026-12-03 10:52:40 [env] reset failed (1): TimeoutError('no message from the ns-3 child in 240s (seed 44, decision 0); treating as a hang')
+2026-12-03 10:57:15 [env] reset failed (2): TimeoutError('no message from the ns-3 child in 240s (seed 44, decision 0); treating as a hang')
+2026-12-03 11:01:50 [env] reset failed (3): TimeoutError('no message from the ns-3 child in 240s (seed 44, decision 0); treating as a hang')
+2026-12-03 11:06:25 [env] reset failed (4): TimeoutError('no message from the ns-3 child in 240s (seed 44, decision 0); treating as a hang')
+2026-12-03 11:11:00 [env] reset failed (5): TimeoutError('no message from the ns-3 child in 240s (seed 44, decision 0); treating as a hang')
+2026-12-03 11:11:06 [resume] 13146/13312 decisions, 312 episodes done
+2026-12-03 11:11:06 [env] seed pool rotated by 312
+2026-12-03 11:11:07 [resume] model restored from /home/shuvo/NS3-project/ns-allinone-3.44/ns-3.44/contrib/ai/examples/MobiCom/twt/wifi6-twt-online/seeds5/results/runs/a2c_ent010_s44/model.zip
+2026-12-03 11:11:07 [ent] ent_coef 0.1 -> 0.1
+2026-12-03 11:11:07 [init] a2c reward=eq1 seed=44 gamma=0.95 net_arch=[128, 128] target=13312 resumed=True
+2026-12-03 11:11:07 [snap] remaining thresholds [] (+ a final snapshot)
+2026-12-03 11:15:37 [env] reset failed (1): TimeoutError('no message from the ns-3 child in 240s (seed 44, decision 0); treating as a hang')
+2026-12-03 11:28:21 [resume] 13146/13312 decisions, 312 episodes done
+2026-12-03 11:28:21 [env] seed pool rotated by 312
+2026-12-03 11:28:22 [resume] model restored from /home/shuvo/NS3-project/ns-allinone-3.44/ns-3.44/contrib/ai/examples/MobiCom/twt/wifi6-twt-online/seeds5/results/runs/a2c_ent010_s44/model.zip
+2026-12-03 11:28:22 [ent] ent_coef 0.1 -> 0.1
+2026-12-03 11:28:22 [init] a2c reward=eq1 seed=44 gamma=0.95 net_arch=[128, 128] target=13312 resumed=True
+2026-12-03 11:28:22 [snap] remaining thresholds [] (+ a final snapshot)
+2026-12-03 11:37:30 [snap] ck13316 at 13316 decisions (13315 steps, 316 episodes)
+2026-12-03 11:37:31 [save] decisions=13316 episodes=316 failures=0 wall=549s
+2026-12-03 11:37:31 [done] RUN_DONE written

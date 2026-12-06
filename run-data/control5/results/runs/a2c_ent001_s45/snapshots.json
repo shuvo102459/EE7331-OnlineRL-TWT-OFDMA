@@ -1,0 +1,34 @@
+[
+  {
+    "tag": "ck03328",
+    "decisions": 3328,
+    "agent_steps": 3328,
+    "episodes": 79,
+    "why": "scheduled",
+    "path": "/home/shuvo/NS3-project/ns-allinone-3.44/ns-3.44/contrib/ai/examples/MobiCom/twt/wifi6-twt-online/control5/results/runs/a2c_ent001_s45/ck03328.zip"
+  },
+  {
+    "tag": "ck06656",
+    "decisions": 6656,
+    "agent_steps": 6656,
+    "episodes": 158,
+    "why": "scheduled",
+    "path": "/home/shuvo/NS3-project/ns-allinone-3.44/ns-3.44/contrib/ai/examples/MobiCom/twt/wifi6-twt-online/control5/results/runs/a2c_ent001_s45/ck06656.zip"
+  },
+  {
+    "tag": "ck09984",
+    "decisions": 9984,
+    "agent_steps": 9984,
+    "episodes": 237,
+    "why": "scheduled",
+    "path": "/home/shuvo/NS3-project/ns-allinone-3.44/ns-3.44/contrib/ai/examples/MobiCom/twt/wifi6-twt-online/control5/results/runs/a2c_ent001_s45/ck09984.zip"
+  },
+  {
+    "tag": "ck13315",
+    "decisions": 13315,
+    "agent_steps": 13315,
+    "episodes": 317,
+    "why": "final",
+    "path": "/home/shuvo/NS3-project/ns-allinone-3.44/ns-3.44/contrib/ai/examples/MobiCom/twt/wifi6-twt-online/control5/results/runs/a2c_ent001_s45/ck13315.zip"
+  }
+]

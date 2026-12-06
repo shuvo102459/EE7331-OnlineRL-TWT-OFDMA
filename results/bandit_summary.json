@@ -1,0 +1,106 @@
+{
+ "finalists": [
+  {
+   "action": 334,
+   "schedule": 17,
+   "assignment": 11,
+   "ofdma": 0,
+   "J_per_Mbps": 4.420073376817277
+  },
+  {
+   "action": 341,
+   "schedule": 17,
+   "assignment": 18,
+   "ofdma": 0,
+   "J_per_Mbps": 4.420073376817277
+  },
+  {
+   "action": 353,
+   "schedule": 18,
+   "assignment": 11,
+   "ofdma": 0,
+   "J_per_Mbps": 4.535167796675999
+  },
+  {
+   "action": 360,
+   "schedule": 18,
+   "assignment": 18,
+   "ofdma": 0,
+   "J_per_Mbps": 4.535167796675999
+  },
+  {
+   "action": 372,
+   "schedule": 19,
+   "assignment": 11,
+   "ofdma": 0,
+   "J_per_Mbps": 4.582552260116036
+  },
+  {
+   "action": 379,
+   "schedule": 19,
+   "assignment": 18,
+   "ofdma": 0,
+   "J_per_Mbps": 4.582552260116036
+  }
+ ],
+ "best": {
+  "action": 334,
+  "schedule": 17,
+  "assignment": 11,
+  "ofdma": 0,
+  "J_per_Mbps": 4.420073376817277
+ },
+ "n_episodes": 942,
+ "J_per_decision": 3.4242037259615383,
+ "J_per_episode": 143.8165564903846,
+ "bandit_energy_J": 129940.58206441879,
+ "bandit_energy_projected_J": 135475.1962139423,
+ "bandit_J_per_episode_measured": 137.94116991976517,
+ "bandit_projection_error_pct": -4.08533392399245,
+ "a2c_4x_energy_J": 45583.0,
+ "bandit_over_a2c": 2.8506369055222076,
+ "offline_logging_J": 499176.0,
+ "iql_J_per_Mbps": 4.910583241985359,
+ "hand_J_per_Mbps": 8.664366035560015,
+ "learned_action_matches": [
+  {
+   "action": 334,
+   "cell": [
+    "ent010",
+    "FINAL",
+    42
+   ],
+   "J_per_Mbps": 4.420073376817277
+  },
+  {
+   "action": 341,
+   "cell": [
+    "ent010",
+    "FINAL",
+    42
+   ],
+   "J_per_Mbps": 4.420073376817277
+  },
+  {
+   "action": 353,
+   "cell": [
+    "ent010",
+    "FINAL",
+    45
+   ],
+   "J_per_Mbps": 4.535167796675999
+  },
+  {
+   "action": 360,
+   "cell": [
+    "ent010",
+    "FINAL",
+    45
+   ],
+   "J_per_Mbps": 4.535167796675999
+  }
+ ],
+ "problems": [],
+ "best_vs_iql_pct": 9.988831081697892,
+ "best_share_of_iql_gain_pct": 113.0670817184118
+}

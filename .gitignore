@@ -1,0 +1,56 @@
+# What git should skip, and why.
+#
+# The guiding rule: anything a reader needs in order to check a number in the
+# report is tracked. Anything that is large and regenerates itself from what is
+# tracked is not.
+
+# ---------------------------------------------------------------- Python junk
+venv/
+__pycache__/
+*.pyc
+*.pyo
+
+# ------------------------------------------- the two things that made it huge
+# A DQN replay buffer is about 400 MB and there are 27 of them: 10.8 GB of
+# training state that rebuilds itself from the checkpoint sitting next to it.
+# Dropping these is the single reason this repository is tens of megabytes
+# rather than eleven gigabytes.
+*.pkl
+
+# Stable-Baselines3 saves a trained policy as a .zip. There are 194 of them,
+# about 300 MB. The frozen JSON summaries in results/ and run-data/ are what
+# the report is actually built from, so the weights are available on request
+# instead of in git.
+*.zip
+
+# TensorBoard writes one of these per run and nothing in the report reads them.
+events.out.tfevents.*
+tb/
+
+# ------------------------------------------------- LaTeX build leftovers only
+# These patterns are deliberately scoped to the report folders. An unscoped
+# "*.log" would have silently swallowed the 51 run logs under run-data/, which
+# are evidence, not build noise.
+report/*.aux
+report/*.log
+report/*.out
+report/*.fls
+report/*.fdb_latexmk
+report/*.blg
+report/*.synctex.gz
+report/extended-version/*.aux
+report/extended-version/*.log
+report/extended-version/*.out
+report/extended-version/*.fls
+report/extended-version/*.fdb_latexmk
+report/extended-version/*.blg
+report/extended-version/*.synctex.gz
+
+# The two built PDFs are the deliverable, so they stay.
+!report/report.pdf
+!report/extended-version/report-extended.pdf
+
+# ----------------------------------------------------------- editor / OS cruft
+.DS_Store
+.vscode/
+*.swp

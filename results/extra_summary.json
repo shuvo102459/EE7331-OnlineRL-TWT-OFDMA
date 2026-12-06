@@ -1,0 +1,153 @@
+{
+ "groups": {
+  "ck03328": {
+   "what": "matched budget (3,328 decisions), ent_coef 0.10",
+   "cells": {
+    "42": {
+     "n": 50,
+     "energy_J": 113.55287198158265,
+     "throughput": 20.084429203869043,
+     "J_per_Mbps": 5.653776407034159,
+     "fairness": 0.4178936632141745,
+     "distinct_actions": 1.14,
+     "ofdma_share": 0.0
+    },
+    "43": {
+     "n": 50,
+     "energy_J": 121.50246433280945,
+     "throughput": 22.128737440476183,
+     "J_per_Mbps": 5.490709294176291,
+     "fairness": 0.4204297360884912,
+     "distinct_actions": 2.5,
+     "ofdma_share": 0.0
+    },
+    "44": {
+     "n": 50,
+     "energy_J": 117.60841398490906,
+     "throughput": 20.87534377232143,
+     "J_per_Mbps": 5.633843220385467,
+     "fairness": 0.4208064868084208,
+     "distinct_actions": 1.1,
+     "ofdma_share": 0.0
+    },
+    "45": {
+     "n": 50,
+     "energy_J": 117.03816287033081,
+     "throughput": 20.886537730654762,
+     "J_per_Mbps": 5.603521482574692,
+     "fairness": 0.4243118808972392,
+     "distinct_actions": 1.1,
+     "ofdma_share": 0.0
+    },
+    "46": {
+     "n": 50,
+     "energy_J": 122.37331431167601,
+     "throughput": 22.47079345982143,
+     "J_per_Mbps": 5.44588309845328,
+     "fairness": 0.4208566863963528,
+     "distinct_actions": 1.66,
+     "ofdma_share": 0.0
+    }
+   },
+   "n_seeds": 5,
+   "pooled": {
+    "n": 250,
+    "energy_J": 118.4150454962616,
+    "throughput": 21.289168321428566,
+    "J_per_Mbps": 5.562220360532882,
+    "fairness": 0.4208596906809354,
+    "distinct_actions": 1.5,
+    "ofdma_share": 0.0
+   },
+   "per_seed_J_per_Mbps": [
+    5.653776407034159,
+    5.490709294176291,
+    5.633843220385467,
+    5.603521482574692,
+    5.44588309845328
+   ],
+   "mean_of_seed_J_per_Mbps": 5.565546700524778,
+   "sd_across_seeds": 0.09193883137342718,
+   "min_seed": 5.44588309845328,
+   "max_seed": 5.653776407034159,
+   "iql_J_per_Mbps": 4.910583241985359,
+   "vs_iql_pct": -13.270055438141085,
+   "seeds_beating_iql": 0
+  },
+  "ck06656": {
+   "what": "mid-training (6,656 decisions), ent_coef 0.10",
+   "cells": {
+    "42": {
+     "n": 50,
+     "energy_J": 98.26133284790039,
+     "throughput": 22.230701726190475,
+     "J_per_Mbps": 4.420073376817276,
+     "fairness": 0.4270908690692449,
+     "distinct_actions": 1.0,
+     "ofdma_share": 0.0
+    },
+    "43": {
+     "n": 50,
+     "energy_J": 126.38236782363892,
+     "throughput": 22.434835818452385,
+     "J_per_Mbps": 5.633309235973589,
+     "fairness": 0.42208290647850605,
+     "distinct_actions": 1.46,
+     "ofdma_share": 0.0
+    },
+    "44": {
+     "n": 50,
+     "energy_J": 97.85235264083862,
+     "throughput": 22.192459575892855,
+     "J_per_Mbps": 4.4092612766154735,
+     "fairness": 0.43154058487201624,
+     "distinct_actions": 1.0,
+     "ofdma_share": 0.0
+    },
+    "45": {
+     "n": 50,
+     "energy_J": 95.88950899238586,
+     "throughput": 21.021932135416673,
+     "J_per_Mbps": 4.5614032228196635,
+     "fairness": 0.4212028284838994,
+     "distinct_actions": 1.0,
+     "ofdma_share": 0.0
+    },
+    "46": {
+     "n": 50,
+     "energy_J": 99.99909210647583,
+     "throughput": 21.801173377976188,
+     "J_per_Mbps": 4.586867430149248,
+     "fairness": 0.4259934541519887,
+     "distinct_actions": 1.0,
+     "ofdma_share": 0.0
+    }
+   },
+   "n_seeds": 5,
+   "pooled": {
+    "n": 250,
+    "energy_J": 103.67693088224792,
+    "throughput": 21.93622052678571,
+    "J_per_Mbps": 4.726289597410406,
+    "fairness": 0.4255821286111309,
+    "distinct_actions": 1.092,
+    "ofdma_share": 0.0
+   },
+   "per_seed_J_per_Mbps": [
+    4.420073376817276,
+    5.633309235973589,
+    4.4092612766154735,
+    4.5614032228196635,
+    4.586867430149248
+   ],
+   "mean_of_seed_J_per_Mbps": 4.72218290847505,
+   "sd_across_seeds": 0.5156310908632012,
+   "min_seed": 4.4092612766154735,
+   "max_seed": 5.633309235973589,
+   "iql_J_per_Mbps": 4.910583241985359,
+   "vs_iql_pct": 3.752988911770132,
+   "seeds_beating_iql": 4
+  }
+ },
+ "problems": []
+}

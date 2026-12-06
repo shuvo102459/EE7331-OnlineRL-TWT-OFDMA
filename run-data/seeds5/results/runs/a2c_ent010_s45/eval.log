@@ -1,0 +1,800 @@
+2026-12-03 12:33:01.715615: I external/local_xla/xla/tsl/cuda/cudart_stub.cc:32] Could not find cuda drivers on your machine, GPU will not be used.
+2026-12-03 12:33:01.720054: I external/local_xla/xla/tsl/cuda/cudart_stub.cc:32] Could not find cuda drivers on your machine, GPU will not be used.
+2026-12-03 12:33:01.735270: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:477] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+E0000 00:00:1796319181.761373 1396108 cuda_dnn.cc:8310] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+E0000 00:00:1796319181.769135 1396108 cuda_blas.cc:1418] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+2026-12-03 12:33:01.794683: I tensorflow/core/platform/cpu_feature_guard.cc:210] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+[Reward] Loaded normalization config from /home/shuvo/NS3-project/ns-allinone-3.44/ns-3.44/contrib/ai/examples/MobiCom/twt/wifi6-twt-online/code/vendor/normalization_config.json
+[Reward] Scales: efficiency=0.02452, energy=563.5, total_energy=9060, system_eff_target=0.004279
+policy SB3Policy(a2c, deterministic=True, normalised=False, ck13315.zip)  seed 90000
+2026-12-03 12:33:29.902168: I external/local_xla/xla/tsl/cuda/cudart_stub.cc:32] Could not find cuda drivers on your machine, GPU will not be used.
+2026-12-03 12:33:29.905427: I external/local_xla/xla/tsl/cuda/cudart_stub.cc:32] Could not find cuda drivers on your machine, GPU will not be used.
+2026-12-03 12:33:29.916257: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:477] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+E0000 00:00:1796319209.935465 1396194 cuda_dnn.cc:8310] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+E0000 00:00:1796319209.941085 1396194 cuda_blas.cc:1418] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+2026-12-03 12:33:29.960122: I tensorflow/core/platform/cpu_feature_guard.cc:210] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+2026-12-03 12:33:33.855248: I external/local_xla/xla/tsl/cuda/cudart_stub.cc:32] Could not find cuda drivers on your machine, GPU will not be used.
+2026-12-03 12:33:33.859743: I external/local_xla/xla/tsl/cuda/cudart_stub.cc:32] Could not find cuda drivers on your machine, GPU will not be used.
+2026-12-03 12:33:33.875692: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:477] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+E0000 00:00:1796319213.903351 1396215 cuda_dnn.cc:8310] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+E0000 00:00:1796319213.911171 1396215 cuda_blas.cc:1418] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+2026-12-03 12:33:33.936051: I tensorflow/core/platform/cpu_feature_guard.cc:210] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+[Reward] Loaded normalization config from /home/shuvo/NS3-project/ns-allinone-3.44/ns-3.44/contrib/ai/examples/MobiCom/twt/wifi6-twt-online/code/vendor/normalization_config.json
+[Reward] Scales: efficiency=0.02452, energy=563.5, total_energy=9060, system_eff_target=0.004279
+policy SB3Policy(a2c, deterministic=True, normalised=False, ck13315.zip)  seed 90001
+[Reward] Loaded normalization config from /home/shuvo/NS3-project/ns-allinone-3.44/ns-3.44/contrib/ai/examples/MobiCom/twt/wifi6-twt-online/code/vendor/normalization_config.json
+[Reward] Scales: efficiency=0.02452, energy=563.5, total_energy=9060, system_eff_target=0.004279
+policy SB3Policy(a2c, deterministic=True, normalised=False, ck13315.zip)  seed 90002
+2026-12-03 12:34:03.878391: I external/local_xla/xla/tsl/cuda/cudart_stub.cc:32] Could not find cuda drivers on your machine, GPU will not be used.
+2026-12-03 12:34:03.882874: I external/local_xla/xla/tsl/cuda/cudart_stub.cc:32] Could not find cuda drivers on your machine, GPU will not be used.
+2026-12-03 12:34:03.898431: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:477] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+E0000 00:00:1796319243.925391 1397329 cuda_dnn.cc:8310] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+E0000 00:00:1796319243.933292 1397329 cuda_blas.cc:1418] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+2026-12-03 12:34:03.957617: I tensorflow/core/platform/cpu_feature_guard.cc:210] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+[Reward] Loaded normalization config from /home/shuvo/NS3-project/ns-allinone-3.44/ns-3.44/contrib/ai/examples/MobiCom/twt/wifi6-twt-online/code/vendor/normalization_config.json
+[Reward] Scales: efficiency=0.02452, energy=563.5, total_energy=9060, system_eff_target=0.004279
+policy SB3Policy(a2c, deterministic=True, normalised=False, ck13315.zip)  seed 90003
+ns3ai_utils: Experiment initialized
+ns3ai_utils: Running ns-3 with:  ./ns3 run scenario4_rl_twt_ofdma --no-build -- --seed=90000 --preset=energy --segName=ev96108ck1331590000 --enableOfdma=false --enableTwt=true --loadStepAtS=53.5 --loadStepMult=2.5 --sleepGuardUs=0 --spAligned=true
+ns3ai_utils: Killing subprocesses...
+ns3ai_utils: Experiment destroyed
+seed 90000: E=96.8 J tput=22.47 fair=0.374 ofdma=0% wall=91s
+2026-12-03 12:34:42.157757: I external/local_xla/xla/tsl/cuda/cudart_stub.cc:32] Could not find cuda drivers on your machine, GPU will not be used.
+2026-12-03 12:34:42.162293: I external/local_xla/xla/tsl/cuda/cudart_stub.cc:32] Could not find cuda drivers on your machine, GPU will not be used.
+2026-12-03 12:34:42.177671: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:477] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+E0000 00:00:1796319282.204513 1397461 cuda_dnn.cc:8310] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+E0000 00:00:1796319282.212594 1397461 cuda_blas.cc:1418] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+2026-12-03 12:34:42.237633: I tensorflow/core/platform/cpu_feature_guard.cc:210] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+[Reward] Loaded normalization config from /home/shuvo/NS3-project/ns-allinone-3.44/ns-3.44/contrib/ai/examples/MobiCom/twt/wifi6-twt-online/code/vendor/normalization_config.json
+[Reward] Scales: efficiency=0.02452, energy=563.5, total_energy=9060, system_eff_target=0.004279
+policy SB3Policy(a2c, deterministic=True, normalised=False, ck13315.zip)  seed 90004
+ns3ai_utils: Experiment initialized
+ns3ai_utils: Running ns-3 with:  ./ns3 run scenario4_rl_twt_ofdma --no-build -- --seed=90002 --preset=energy --segName=ev96215ck1331590002 --enableOfdma=false --enableTwt=true --loadStepAtS=-1.0 --loadStepMult=2.0 --sleepGuardUs=0 --spAligned=true
+ns3ai_utils: Killing subprocesses...
+ns3ai_utils: Experiment destroyed
+seed 90002: E=93.2 J tput=18.59 fair=0.450 ofdma=0% wall=85s
+ns3ai_utils: Experiment initialized
+ns3ai_utils: Running ns-3 with:  ./ns3 run scenario4_rl_twt_ofdma --no-build -- --seed=90001 --preset=energy --segName=ev96194ck1331590001 --enableOfdma=false --enableTwt=true --loadStepAtS=43.69 --loadStepMult=1.5 --sleepGuardUs=0 --spAligned=true
+ns3ai_utils: Killing subprocesses...
+ns3ai_utils: Experiment destroyed
+seed 90001: E=89.8 J tput=19.87 fair=0.378 ofdma=0% wall=91s
+2026-12-03 12:35:07.900438: I external/local_xla/xla/tsl/cuda/cudart_stub.cc:32] Could not find cuda drivers on your machine, GPU will not be used.
+2026-12-03 12:35:07.904732: I external/local_xla/xla/tsl/cuda/cudart_stub.cc:32] Could not find cuda drivers on your machine, GPU will not be used.
+2026-12-03 12:35:07.919780: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:477] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+E0000 00:00:1796319307.945761 1397574 cuda_dnn.cc:8310] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+E0000 00:00:1796319307.953462 1397574 cuda_blas.cc:1418] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+2026-12-03 12:35:07.977717: I tensorflow/core/platform/cpu_feature_guard.cc:210] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+2026-12-03 12:35:10.007903: I external/local_xla/xla/tsl/cuda/cudart_stub.cc:32] Could not find cuda drivers on your machine, GPU will not be used.
+2026-12-03 12:35:10.012356: I external/local_xla/xla/tsl/cuda/cudart_stub.cc:32] Could not find cuda drivers on your machine, GPU will not be used.
+2026-12-03 12:35:10.027295: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:477] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+E0000 00:00:1796319310.053663 1397589 cuda_dnn.cc:8310] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+E0000 00:00:1796319310.061540 1397589 cuda_blas.cc:1418] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+2026-12-03 12:35:10.086405: I tensorflow/core/platform/cpu_feature_guard.cc:210] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+[Reward] Loaded normalization config from /home/shuvo/NS3-project/ns-allinone-3.44/ns-3.44/contrib/ai/examples/MobiCom/twt/wifi6-twt-online/code/vendor/normalization_config.json
+[Reward] Scales: efficiency=0.02452, energy=563.5, total_energy=9060, system_eff_target=0.004279
+policy SB3Policy(a2c, deterministic=True, normalised=False, ck13315.zip)  seed 90005
+[Reward] Loaded normalization config from /home/shuvo/NS3-project/ns-allinone-3.44/ns-3.44/contrib/ai/examples/MobiCom/twt/wifi6-twt-online/code/vendor/normalization_config.json
+[Reward] Scales: efficiency=0.02452, energy=563.5, total_energy=9060, system_eff_target=0.004279
+policy SB3Policy(a2c, deterministic=True, normalised=False, ck13315.zip)  seed 90006
+ns3ai_utils: Experiment initialized
+ns3ai_utils: Running ns-3 with:  ./ns3 run scenario4_rl_twt_ofdma --no-build -- --seed=90003 --preset=energy --segName=ev97329ck1331590003 --enableOfdma=false --enableTwt=true --loadStepAtS=-1.0 --loadStepMult=2.0 --sleepGuardUs=0 --spAligned=true
+ns3ai_utils: Killing subprocesses...
+ns3ai_utils: Experiment destroyed
+seed 90003: E=97.0 J tput=21.88 fair=0.427 ofdma=0% wall=96s
+2026-12-03 12:35:50.278807: I external/local_xla/xla/tsl/cuda/cudart_stub.cc:32] Could not find cuda drivers on your machine, GPU will not be used.
+2026-12-03 12:35:50.283309: I external/local_xla/xla/tsl/cuda/cudart_stub.cc:32] Could not find cuda drivers on your machine, GPU will not be used.
+2026-12-03 12:35:50.298714: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:477] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+E0000 00:00:1796319350.325125 1397710 cuda_dnn.cc:8310] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+E0000 00:00:1796319350.333078 1397710 cuda_blas.cc:1418] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+2026-12-03 12:35:50.358560: I tensorflow/core/platform/cpu_feature_guard.cc:210] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+[Reward] Loaded normalization config from /home/shuvo/NS3-project/ns-allinone-3.44/ns-3.44/contrib/ai/examples/MobiCom/twt/wifi6-twt-online/code/vendor/normalization_config.json
+[Reward] Scales: efficiency=0.02452, energy=563.5, total_energy=9060, system_eff_target=0.004279
+policy SB3Policy(a2c, deterministic=True, normalised=False, ck13315.zip)  seed 90007
+ns3ai_utils: Experiment initialized
+ns3ai_utils: Running ns-3 with:  ./ns3 run scenario4_rl_twt_ofdma --no-build -- --seed=90004 --preset=energy --segName=ev97461ck1331590004 --enableOfdma=false --enableTwt=true --loadStepAtS=-1.0 --loadStepMult=2.0 --sleepGuardUs=0 --spAligned=true
+ns3ai_utils: Killing subprocesses...
+ns3ai_utils: Experiment destroyed
+seed 90004: E=84.8 J tput=18.66 fair=0.427 ofdma=0% wall=93s
+2026-12-03 12:36:24.228986: I external/local_xla/xla/tsl/cuda/cudart_stub.cc:32] Could not find cuda drivers on your machine, GPU will not be used.
+2026-12-03 12:36:24.233460: I external/local_xla/xla/tsl/cuda/cudart_stub.cc:32] Could not find cuda drivers on your machine, GPU will not be used.
+2026-12-03 12:36:24.248893: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:477] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+E0000 00:00:1796319384.275606 1397809 cuda_dnn.cc:8310] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+E0000 00:00:1796319384.283297 1397809 cuda_blas.cc:1418] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+2026-12-03 12:36:24.308666: I tensorflow/core/platform/cpu_feature_guard.cc:210] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+[Reward] Loaded normalization config from /home/shuvo/NS3-project/ns-allinone-3.44/ns-3.44/contrib/ai/examples/MobiCom/twt/wifi6-twt-online/code/vendor/normalization_config.json
+[Reward] Scales: efficiency=0.02452, energy=563.5, total_energy=9060, system_eff_target=0.004279
+policy SB3Policy(a2c, deterministic=True, normalised=False, ck13315.zip)  seed 90008
+ns3ai_utils: Experiment initialized
+ns3ai_utils: Running ns-3 with:  ./ns3 run scenario4_rl_twt_ofdma --no-build -- --seed=90005 --preset=energy --segName=ev97574ck1331590005 --enableOfdma=false --enableTwt=true --loadStepAtS=-1.0 --loadStepMult=2.0 --sleepGuardUs=0 --spAligned=true
+ns3ai_utils: Killing subprocesses...
+ns3ai_utils: Experiment destroyed
+seed 90005: E=91.9 J tput=21.75 fair=0.425 ofdma=0% wall=95s
+ns3ai_utils: Experiment initialized
+ns3ai_utils: Running ns-3 with:  ./ns3 run scenario4_rl_twt_ofdma --no-build -- --seed=90006 --preset=energy --segName=ev97589ck1331590006 --enableOfdma=false --enableTwt=true --loadStepAtS=-1.0 --loadStepMult=2.0 --sleepGuardUs=0 --spAligned=true
+ns3ai_utils: Killing subprocesses...
+ns3ai_utils: Experiment destroyed
+seed 90006: E=89.3 J tput=20.48 fair=0.431 ofdma=0% wall=95s
+2026-12-03 12:36:52.213756: I external/local_xla/xla/tsl/cuda/cudart_stub.cc:32] Could not find cuda drivers on your machine, GPU will not be used.
+2026-12-03 12:36:52.218174: I external/local_xla/xla/tsl/cuda/cudart_stub.cc:32] Could not find cuda drivers on your machine, GPU will not be used.
+2026-12-03 12:36:52.233455: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:477] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+E0000 00:00:1796319412.259644 1397893 cuda_dnn.cc:8310] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+E0000 00:00:1796319412.267206 1397893 cuda_blas.cc:1418] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+2026-12-03 12:36:52.292223: I tensorflow/core/platform/cpu_feature_guard.cc:210] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+2026-12-03 12:36:54.296080: I external/local_xla/xla/tsl/cuda/cudart_stub.cc:32] Could not find cuda drivers on your machine, GPU will not be used.
+2026-12-03 12:36:54.300392: I external/local_xla/xla/tsl/cuda/cudart_stub.cc:32] Could not find cuda drivers on your machine, GPU will not be used.
+2026-12-03 12:36:54.315671: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:477] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+E0000 00:00:1796319414.342453 1397908 cuda_dnn.cc:8310] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+E0000 00:00:1796319414.350300 1397908 cuda_blas.cc:1418] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+2026-12-03 12:36:54.375713: I tensorflow/core/platform/cpu_feature_guard.cc:210] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+[Reward] Loaded normalization config from /home/shuvo/NS3-project/ns-allinone-3.44/ns-3.44/contrib/ai/examples/MobiCom/twt/wifi6-twt-online/code/vendor/normalization_config.json
+[Reward] Scales: efficiency=0.02452, energy=563.5, total_energy=9060, system_eff_target=0.004279
+policy SB3Policy(a2c, deterministic=True, normalised=False, ck13315.zip)  seed 90009
+[Reward] Loaded normalization config from /home/shuvo/NS3-project/ns-allinone-3.44/ns-3.44/contrib/ai/examples/MobiCom/twt/wifi6-twt-online/code/vendor/normalization_config.json
+[Reward] Scales: efficiency=0.02452, energy=563.5, total_energy=9060, system_eff_target=0.004279
+policy SB3Policy(a2c, deterministic=True, normalised=False, ck13315.zip)  seed 90010
+ns3ai_utils: Experiment initialized
+ns3ai_utils: Running ns-3 with:  ./ns3 run scenario4_rl_twt_ofdma --no-build -- --seed=90007 --preset=energy --segName=ev97710ck1331590007 --enableOfdma=false --enableTwt=true --loadStepAtS=-1.0 --loadStepMult=2.0 --sleepGuardUs=0 --spAligned=true
+ns3ai_utils: Killing subprocesses...
+ns3ai_utils: Experiment destroyed
+seed 90007: E=86.1 J tput=17.47 fair=0.435 ofdma=0% wall=93s
+2026-12-03 12:37:32.446618: I external/local_xla/xla/tsl/cuda/cudart_stub.cc:32] Could not find cuda drivers on your machine, GPU will not be used.
+2026-12-03 12:37:32.451096: I external/local_xla/xla/tsl/cuda/cudart_stub.cc:32] Could not find cuda drivers on your machine, GPU will not be used.
+2026-12-03 12:37:32.466154: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:477] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+E0000 00:00:1796319452.492856 1398038 cuda_dnn.cc:8310] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+E0000 00:00:1796319452.500986 1398038 cuda_blas.cc:1418] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+2026-12-03 12:37:32.526260: I tensorflow/core/platform/cpu_feature_guard.cc:210] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+[Reward] Loaded normalization config from /home/shuvo/NS3-project/ns-allinone-3.44/ns-3.44/contrib/ai/examples/MobiCom/twt/wifi6-twt-online/code/vendor/normalization_config.json
+[Reward] Scales: efficiency=0.02452, energy=563.5, total_energy=9060, system_eff_target=0.004279
+policy SB3Policy(a2c, deterministic=True, normalised=False, ck13315.zip)  seed 90011
+ns3ai_utils: Experiment initialized
+ns3ai_utils: Running ns-3 with:  ./ns3 run scenario4_rl_twt_ofdma --no-build -- --seed=90008 --preset=energy --segName=ev97809ck1331590008 --enableOfdma=false --enableTwt=true --loadStepAtS=-1.0 --loadStepMult=2.0 --sleepGuardUs=0 --spAligned=true
+ns3ai_utils: Killing subprocesses...
+ns3ai_utils: Experiment destroyed
+seed 90008: E=72.5 J tput=13.95 fair=0.329 ofdma=0% wall=76s
+2026-12-03 12:37:48.447261: I external/local_xla/xla/tsl/cuda/cudart_stub.cc:32] Could not find cuda drivers on your machine, GPU will not be used.
+2026-12-03 12:37:48.451584: I external/local_xla/xla/tsl/cuda/cudart_stub.cc:32] Could not find cuda drivers on your machine, GPU will not be used.
+2026-12-03 12:37:48.466605: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:477] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+E0000 00:00:1796319468.493344 1398100 cuda_dnn.cc:8310] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+E0000 00:00:1796319468.501299 1398100 cuda_blas.cc:1418] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+2026-12-03 12:37:48.527689: I tensorflow/core/platform/cpu_feature_guard.cc:210] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+[Reward] Loaded normalization config from /home/shuvo/NS3-project/ns-allinone-3.44/ns-3.44/contrib/ai/examples/MobiCom/twt/wifi6-twt-online/code/vendor/normalization_config.json
+[Reward] Scales: efficiency=0.02452, energy=563.5, total_energy=9060, system_eff_target=0.004279
+policy SB3Policy(a2c, deterministic=True, normalised=False, ck13315.zip)  seed 90012
+ns3ai_utils: Experiment initialized
+ns3ai_utils: Running ns-3 with:  ./ns3 run scenario4_rl_twt_ofdma --no-build -- --seed=90010 --preset=energy --segName=ev97908ck1331590010 --enableOfdma=false --enableTwt=true --loadStepAtS=30.57 --loadStepMult=2.5 --sleepGuardUs=0 --spAligned=true
+ns3ai_utils: Killing subprocesses...
+ns3ai_utils: Experiment destroyed
+seed 90010: E=100.3 J tput=24.03 fair=0.338 ofdma=0% wall=90s
+2026-12-03 12:38:34.626599: I external/local_xla/xla/tsl/cuda/cudart_stub.cc:32] Could not find cuda drivers on your machine, GPU will not be used.
+2026-12-03 12:38:34.631150: I external/local_xla/xla/tsl/cuda/cudart_stub.cc:32] Could not find cuda drivers on your machine, GPU will not be used.
+2026-12-03 12:38:34.646507: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:477] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+E0000 00:00:1796319514.673660 1398252 cuda_dnn.cc:8310] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+E0000 00:00:1796319514.681766 1398252 cuda_blas.cc:1418] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+2026-12-03 12:38:34.706786: I tensorflow/core/platform/cpu_feature_guard.cc:210] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+[Reward] Loaded normalization config from /home/shuvo/NS3-project/ns-allinone-3.44/ns-3.44/contrib/ai/examples/MobiCom/twt/wifi6-twt-online/code/vendor/normalization_config.json
+[Reward] Scales: efficiency=0.02452, energy=563.5, total_energy=9060, system_eff_target=0.004279
+policy SB3Policy(a2c, deterministic=True, normalised=False, ck13315.zip)  seed 90013
+ns3ai_utils: Experiment initialized
+ns3ai_utils: Running ns-3 with:  ./ns3 run scenario4_rl_twt_ofdma --no-build -- --seed=90009 --preset=energy --segName=ev97893ck1331590009 --enableOfdma=false --enableTwt=true --loadStepAtS=47.5 --loadStepMult=2.0 --sleepGuardUs=0 --spAligned=true
+ns3ai_utils: Killing subprocesses...
+ns3ai_utils: Experiment destroyed
+seed 90009: E=107.2 J tput=24.09 fair=0.436 ofdma=0% wall=104s
+2026-12-03 12:38:44.615671: I external/local_xla/xla/tsl/cuda/cudart_stub.cc:32] Could not find cuda drivers on your machine, GPU will not be used.
+2026-12-03 12:38:44.621673: I external/local_xla/xla/tsl/cuda/cudart_stub.cc:32] Could not find cuda drivers on your machine, GPU will not be used.
+2026-12-03 12:38:44.645427: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:477] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+E0000 00:00:1796319524.685706 1398300 cuda_dnn.cc:8310] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+E0000 00:00:1796319524.697496 1398300 cuda_blas.cc:1418] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+2026-12-03 12:38:44.725712: I tensorflow/core/platform/cpu_feature_guard.cc:210] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+[Reward] Loaded normalization config from /home/shuvo/NS3-project/ns-allinone-3.44/ns-3.44/contrib/ai/examples/MobiCom/twt/wifi6-twt-online/code/vendor/normalization_config.json
+[Reward] Scales: efficiency=0.02452, energy=563.5, total_energy=9060, system_eff_target=0.004279
+policy SB3Policy(a2c, deterministic=True, normalised=False, ck13315.zip)  seed 90014
+ns3ai_utils: Experiment initialized
+ns3ai_utils: Running ns-3 with:  ./ns3 run scenario4_rl_twt_ofdma --no-build -- --seed=90011 --preset=energy --segName=ev98038ck1331590011 --enableOfdma=false --enableTwt=true --loadStepAtS=66.97 --loadStepMult=1.5 --sleepGuardUs=0 --spAligned=true
+ns3ai_utils: Killing subprocesses...
+ns3ai_utils: Experiment destroyed
+seed 90011: E=87.0 J tput=18.42 fair=0.346 ofdma=0% wall=83s
+2026-12-03 12:39:04.650457: I external/local_xla/xla/tsl/cuda/cudart_stub.cc:32] Could not find cuda drivers on your machine, GPU will not be used.
+2026-12-03 12:39:04.654936: I external/local_xla/xla/tsl/cuda/cudart_stub.cc:32] Could not find cuda drivers on your machine, GPU will not be used.
+2026-12-03 12:39:04.672545: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:477] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+E0000 00:00:1796319544.700128 1399384 cuda_dnn.cc:8310] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+E0000 00:00:1796319544.707935 1399384 cuda_blas.cc:1418] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+2026-12-03 12:39:04.732991: I tensorflow/core/platform/cpu_feature_guard.cc:210] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+[Reward] Loaded normalization config from /home/shuvo/NS3-project/ns-allinone-3.44/ns-3.44/contrib/ai/examples/MobiCom/twt/wifi6-twt-online/code/vendor/normalization_config.json
+[Reward] Scales: efficiency=0.02452, energy=563.5, total_energy=9060, system_eff_target=0.004279
+policy SB3Policy(a2c, deterministic=True, normalised=False, ck13315.zip)  seed 90015
+ns3ai_utils: Experiment initialized
+ns3ai_utils: Running ns-3 with:  ./ns3 run scenario4_rl_twt_ofdma --no-build -- --seed=90012 --preset=energy --segName=ev98100ck1331590012 --enableOfdma=false --enableTwt=true --loadStepAtS=31.88 --loadStepMult=1.5 --sleepGuardUs=0 --spAligned=true
+ns3ai_utils: Killing subprocesses...
+ns3ai_utils: Experiment destroyed
+seed 90012: E=109.4 J tput=25.47 fair=0.427 ofdma=0% wall=96s
+2026-12-03 12:39:32.764936: I external/local_xla/xla/tsl/cuda/cudart_stub.cc:32] Could not find cuda drivers on your machine, GPU will not be used.
+2026-12-03 12:39:32.769199: I external/local_xla/xla/tsl/cuda/cudart_stub.cc:32] Could not find cuda drivers on your machine, GPU will not be used.
+2026-12-03 12:39:32.783724: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:477] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+E0000 00:00:1796319572.808588 1399485 cuda_dnn.cc:8310] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+E0000 00:00:1796319572.816055 1399485 cuda_blas.cc:1418] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+2026-12-03 12:39:32.839963: I tensorflow/core/platform/cpu_feature_guard.cc:210] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+[Reward] Loaded normalization config from /home/shuvo/NS3-project/ns-allinone-3.44/ns-3.44/contrib/ai/examples/MobiCom/twt/wifi6-twt-online/code/vendor/normalization_config.json
+[Reward] Scales: efficiency=0.02452, energy=563.5, total_energy=9060, system_eff_target=0.004279
+policy SB3Policy(a2c, deterministic=True, normalised=False, ck13315.zip)  seed 90016
+ns3ai_utils: Experiment initialized
+ns3ai_utils: Running ns-3 with:  ./ns3 run scenario4_rl_twt_ofdma --no-build -- --seed=90013 --preset=energy --segName=ev98252ck1331590013 --enableOfdma=false --enableTwt=true --loadStepAtS=45.91 --loadStepMult=1.5 --sleepGuardUs=0 --spAligned=true
+ns3ai_utils: Killing subprocesses...
+ns3ai_utils: Experiment destroyed
+seed 90013: E=109.2 J tput=22.30 fair=0.465 ofdma=0% wall=96s
+2026-12-03 12:40:20.936924: I external/local_xla/xla/tsl/cuda/cudart_stub.cc:32] Could not find cuda drivers on your machine, GPU will not be used.
+2026-12-03 12:40:20.942960: I external/local_xla/xla/tsl/cuda/cudart_stub.cc:32] Could not find cuda drivers on your machine, GPU will not be used.
+2026-12-03 12:40:20.966117: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:477] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+E0000 00:00:1796319621.006953 1399655 cuda_dnn.cc:8310] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+E0000 00:00:1796319621.020358 1399655 cuda_blas.cc:1418] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+2026-12-03 12:40:21.050856: I tensorflow/core/platform/cpu_feature_guard.cc:210] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+ns3ai_utils: Experiment initialized
+ns3ai_utils: Running ns-3 with:  ./ns3 run scenario4_rl_twt_ofdma --no-build -- --seed=90014 --preset=energy --segName=ev98300ck1331590014 --enableOfdma=false --enableTwt=true --loadStepAtS=36.2 --loadStepMult=1.5 --sleepGuardUs=0 --spAligned=true
+ns3ai_utils: Killing subprocesses...
+ns3ai_utils: Experiment destroyed
+seed 90014: E=107.1 J tput=24.62 fair=0.410 ofdma=0% wall=92s
+2026-12-03 12:40:24.760814: I external/local_xla/xla/tsl/cuda/cudart_stub.cc:32] Could not find cuda drivers on your machine, GPU will not be used.
+2026-12-03 12:40:24.765228: I external/local_xla/xla/tsl/cuda/cudart_stub.cc:32] Could not find cuda drivers on your machine, GPU will not be used.
+2026-12-03 12:40:24.780563: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:477] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+E0000 00:00:1796319624.807505 1399674 cuda_dnn.cc:8310] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+E0000 00:00:1796319624.815144 1399674 cuda_blas.cc:1418] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+2026-12-03 12:40:24.840101: I tensorflow/core/platform/cpu_feature_guard.cc:210] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+[Reward] Loaded normalization config from /home/shuvo/NS3-project/ns-allinone-3.44/ns-3.44/contrib/ai/examples/MobiCom/twt/wifi6-twt-online/code/vendor/normalization_config.json
+[Reward] Scales: efficiency=0.02452, energy=563.5, total_energy=9060, system_eff_target=0.004279
+policy SB3Policy(a2c, deterministic=True, normalised=False, ck13315.zip)  seed 90017
+[Reward] Loaded normalization config from /home/shuvo/NS3-project/ns-allinone-3.44/ns-3.44/contrib/ai/examples/MobiCom/twt/wifi6-twt-online/code/vendor/normalization_config.json
+[Reward] Scales: efficiency=0.02452, energy=563.5, total_energy=9060, system_eff_target=0.004279
+policy SB3Policy(a2c, deterministic=True, normalised=False, ck13315.zip)  seed 90018
+ns3ai_utils: Experiment initialized
+ns3ai_utils: Running ns-3 with:  ./ns3 run scenario4_rl_twt_ofdma --no-build -- --seed=90015 --preset=energy --segName=ev99384ck1331590015 --enableOfdma=false --enableTwt=true --loadStepAtS=39.3 --loadStepMult=2.5 --sleepGuardUs=0 --spAligned=true
+ns3ai_utils: Killing subprocesses...
+ns3ai_utils: Experiment destroyed
+seed 90015: E=101.4 J tput=22.88 fair=0.357 ofdma=0% wall=95s
+2026-12-03 12:40:48.981556: I external/local_xla/xla/tsl/cuda/cudart_stub.cc:32] Could not find cuda drivers on your machine, GPU will not be used.
+2026-12-03 12:40:48.986165: I external/local_xla/xla/tsl/cuda/cudart_stub.cc:32] Could not find cuda drivers on your machine, GPU will not be used.
+2026-12-03 12:40:49.003708: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:477] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+E0000 00:00:1796319649.031460 1399761 cuda_dnn.cc:8310] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+E0000 00:00:1796319649.039728 1399761 cuda_blas.cc:1418] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+2026-12-03 12:40:49.065587: I tensorflow/core/platform/cpu_feature_guard.cc:210] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+[Reward] Loaded normalization config from /home/shuvo/NS3-project/ns-allinone-3.44/ns-3.44/contrib/ai/examples/MobiCom/twt/wifi6-twt-online/code/vendor/normalization_config.json
+[Reward] Scales: efficiency=0.02452, energy=563.5, total_energy=9060, system_eff_target=0.004279
+policy SB3Policy(a2c, deterministic=True, normalised=False, ck13315.zip)  seed 90019
+ns3ai_utils: Experiment initialized
+ns3ai_utils: Running ns-3 with:  ./ns3 run scenario4_rl_twt_ofdma --no-build -- --seed=90016 --preset=energy --segName=ev99485ck1331590016 --enableOfdma=false --enableTwt=true --loadStepAtS=-1.0 --loadStepMult=2.0 --sleepGuardUs=0 --spAligned=true
+ns3ai_utils: Killing subprocesses...
+ns3ai_utils: Experiment destroyed
+seed 90016: E=87.2 J tput=19.47 fair=0.414 ofdma=0% wall=101s
+2026-12-03 12:41:23.278907: I external/local_xla/xla/tsl/cuda/cudart_stub.cc:32] Could not find cuda drivers on your machine, GPU will not be used.
+2026-12-03 12:41:23.284937: I external/local_xla/xla/tsl/cuda/cudart_stub.cc:32] Could not find cuda drivers on your machine, GPU will not be used.
+2026-12-03 12:41:23.307735: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:477] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+E0000 00:00:1796319683.343914 1399876 cuda_dnn.cc:8310] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+E0000 00:00:1796319683.351204 1399876 cuda_blas.cc:1418] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+2026-12-03 12:41:23.375811: I tensorflow/core/platform/cpu_feature_guard.cc:210] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+[Reward] Loaded normalization config from /home/shuvo/NS3-project/ns-allinone-3.44/ns-3.44/contrib/ai/examples/MobiCom/twt/wifi6-twt-online/code/vendor/normalization_config.json
+[Reward] Scales: efficiency=0.02452, energy=563.5, total_energy=9060, system_eff_target=0.004279
+policy SB3Policy(a2c, deterministic=True, normalised=False, ck13315.zip)  seed 90020
+ns3ai_utils: Experiment initialized
+ns3ai_utils: Running ns-3 with:  ./ns3 run scenario4_rl_twt_ofdma --no-build -- --seed=90017 --preset=energy --segName=ev99655ck1331590017 --enableOfdma=false --enableTwt=true --loadStepAtS=50.37 --loadStepMult=2.0 --sleepGuardUs=0 --spAligned=true
+ns3ai_utils: Killing subprocesses...
+ns3ai_utils: Experiment destroyed
+seed 90017: E=104.5 J tput=22.44 fair=0.425 ofdma=0% wall=97s
+ns3ai_utils: Experiment initialized
+ns3ai_utils: Running ns-3 with:  ./ns3 run scenario4_rl_twt_ofdma --no-build -- --seed=90018 --preset=energy --segName=ev99674ck1331590018 --enableOfdma=false --enableTwt=true --loadStepAtS=68.07 --loadStepMult=1.5 --sleepGuardUs=0 --spAligned=true
+ns3ai_utils: Killing subprocesses...
+ns3ai_utils: Experiment destroyed
+seed 90018: E=98.9 J tput=22.35 fair=0.434 ofdma=0% wall=94s
+2026-12-03 12:42:06.604386: I external/local_xla/xla/tsl/cuda/cudart_stub.cc:32] Could not find cuda drivers on your machine, GPU will not be used.
+2026-12-03 12:42:06.608306: I external/local_xla/xla/tsl/cuda/cudart_stub.cc:32] Could not find cuda drivers on your machine, GPU will not be used.
+2026-12-03 12:42:06.621705: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:477] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+E0000 00:00:1796319726.645420 1399994 cuda_dnn.cc:8310] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+E0000 00:00:1796319726.652227 1399994 cuda_blas.cc:1418] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+2026-12-03 12:42:06.673935: I tensorflow/core/platform/cpu_feature_guard.cc:210] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+2026-12-03 12:42:09.081797: I external/local_xla/xla/tsl/cuda/cudart_stub.cc:32] Could not find cuda drivers on your machine, GPU will not be used.
+2026-12-03 12:42:09.085966: I external/local_xla/xla/tsl/cuda/cudart_stub.cc:32] Could not find cuda drivers on your machine, GPU will not be used.
+2026-12-03 12:42:09.100338: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:477] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+E0000 00:00:1796319729.125769 1400016 cuda_dnn.cc:8310] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+E0000 00:00:1796319729.133396 1400016 cuda_blas.cc:1418] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+2026-12-03 12:42:09.157676: I tensorflow/core/platform/cpu_feature_guard.cc:210] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+[Reward] Loaded normalization config from /home/shuvo/NS3-project/ns-allinone-3.44/ns-3.44/contrib/ai/examples/MobiCom/twt/wifi6-twt-online/code/vendor/normalization_config.json
+[Reward] Scales: efficiency=0.02452, energy=563.5, total_energy=9060, system_eff_target=0.004279
+policy SB3Policy(a2c, deterministic=True, normalised=False, ck13315.zip)  seed 90021
+[Reward] Loaded normalization config from /home/shuvo/NS3-project/ns-allinone-3.44/ns-3.44/contrib/ai/examples/MobiCom/twt/wifi6-twt-online/code/vendor/normalization_config.json
+[Reward] Scales: efficiency=0.02452, energy=563.5, total_energy=9060, system_eff_target=0.004279
+policy SB3Policy(a2c, deterministic=True, normalised=False, ck13315.zip)  seed 90022
+ns3ai_utils: Experiment initialized
+ns3ai_utils: Running ns-3 with:  ./ns3 run scenario4_rl_twt_ofdma --no-build -- --seed=90019 --preset=energy --segName=ev99761ck1331590019 --enableOfdma=false --enableTwt=true --loadStepAtS=48.74 --loadStepMult=2.5 --sleepGuardUs=0 --spAligned=true
+ns3ai_utils: Killing subprocesses...
+ns3ai_utils: Experiment destroyed
+seed 90019: E=104.4 J tput=23.58 fair=0.352 ofdma=0% wall=88s
+2026-12-03 12:42:27.298838: I external/local_xla/xla/tsl/cuda/cudart_stub.cc:32] Could not find cuda drivers on your machine, GPU will not be used.
+2026-12-03 12:42:27.303218: I external/local_xla/xla/tsl/cuda/cudart_stub.cc:32] Could not find cuda drivers on your machine, GPU will not be used.
+2026-12-03 12:42:27.318588: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:477] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+E0000 00:00:1796319747.345325 1400095 cuda_dnn.cc:8310] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+E0000 00:00:1796319747.353189 1400095 cuda_blas.cc:1418] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+2026-12-03 12:42:27.378252: I tensorflow/core/platform/cpu_feature_guard.cc:210] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+[Reward] Loaded normalization config from /home/shuvo/NS3-project/ns-allinone-3.44/ns-3.44/contrib/ai/examples/MobiCom/twt/wifi6-twt-online/code/vendor/normalization_config.json
+[Reward] Scales: efficiency=0.02452, energy=563.5, total_energy=9060, system_eff_target=0.004279
+policy SB3Policy(a2c, deterministic=True, normalised=False, ck13315.zip)  seed 90023
+ns3ai_utils: Experiment initialized
+ns3ai_utils: Running ns-3 with:  ./ns3 run scenario4_rl_twt_ofdma --no-build -- --seed=90020 --preset=energy --segName=ev99876ck1331590020 --enableOfdma=false --enableTwt=true --loadStepAtS=-1.0 --loadStepMult=2.0 --sleepGuardUs=0 --spAligned=true
+ns3ai_utils: Killing subprocesses...
+ns3ai_utils: Experiment destroyed
+seed 90020: E=76.3 J tput=13.76 fair=0.464 ofdma=0% wall=89s
+2026-12-03 12:43:01.228649: I external/local_xla/xla/tsl/cuda/cudart_stub.cc:32] Could not find cuda drivers on your machine, GPU will not be used.
+2026-12-03 12:43:01.233122: I external/local_xla/xla/tsl/cuda/cudart_stub.cc:32] Could not find cuda drivers on your machine, GPU will not be used.
+2026-12-03 12:43:01.248185: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:477] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+E0000 00:00:1796319781.275144 1400196 cuda_dnn.cc:8310] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+E0000 00:00:1796319781.282724 1400196 cuda_blas.cc:1418] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+2026-12-03 12:43:01.307738: I tensorflow/core/platform/cpu_feature_guard.cc:210] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+[Reward] Loaded normalization config from /home/shuvo/NS3-project/ns-allinone-3.44/ns-3.44/contrib/ai/examples/MobiCom/twt/wifi6-twt-online/code/vendor/normalization_config.json
+[Reward] Scales: efficiency=0.02452, energy=563.5, total_energy=9060, system_eff_target=0.004279
+policy SB3Policy(a2c, deterministic=True, normalised=False, ck13315.zip)  seed 90024
+ns3ai_utils: Experiment initialized
+ns3ai_utils: Running ns-3 with:  ./ns3 run scenario4_rl_twt_ofdma --no-build -- --seed=90022 --preset=energy --segName=ev16ck1331590022 --enableOfdma=false --enableTwt=true --loadStepAtS=-1.0 --loadStepMult=2.0 --sleepGuardUs=0 --spAligned=true
+ns3ai_utils: Killing subprocesses...
+ns3ai_utils: Experiment destroyed
+seed 90022: E=87.2 J tput=18.45 fair=0.417 ofdma=0% wall=85s
+2026-12-03 12:43:43.374062: I external/local_xla/xla/tsl/cuda/cudart_stub.cc:32] Could not find cuda drivers on your machine, GPU will not be used.
+2026-12-03 12:43:43.378251: I external/local_xla/xla/tsl/cuda/cudart_stub.cc:32] Could not find cuda drivers on your machine, GPU will not be used.
+2026-12-03 12:43:43.393232: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:477] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+E0000 00:00:1796319823.419805 1400334 cuda_dnn.cc:8310] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+E0000 00:00:1796319823.427629 1400334 cuda_blas.cc:1418] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+2026-12-03 12:43:43.452340: I tensorflow/core/platform/cpu_feature_guard.cc:210] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+[Reward] Loaded normalization config from /home/shuvo/NS3-project/ns-allinone-3.44/ns-3.44/contrib/ai/examples/MobiCom/twt/wifi6-twt-online/code/vendor/normalization_config.json
+[Reward] Scales: efficiency=0.02452, energy=563.5, total_energy=9060, system_eff_target=0.004279
+policy SB3Policy(a2c, deterministic=True, normalised=False, ck13315.zip)  seed 90025
+ns3ai_utils: Experiment initialized
+ns3ai_utils: Running ns-3 with:  ./ns3 run scenario4_rl_twt_ofdma --no-build -- --seed=90021 --preset=energy --segName=ev99994ck1331590021 --enableOfdma=false --enableTwt=true --loadStepAtS=64.78 --loadStepMult=2.0 --sleepGuardUs=0 --spAligned=true
+ns3ai_utils: Killing subprocesses...
+ns3ai_utils: Experiment destroyed
+seed 90021: E=103.6 J tput=22.41 fair=0.412 ofdma=0% wall=98s
+2026-12-03 12:43:53.940514: I external/local_xla/xla/tsl/cuda/cudart_stub.cc:32] Could not find cuda drivers on your machine, GPU will not be used.
+2026-12-03 12:43:53.946810: I external/local_xla/xla/tsl/cuda/cudart_stub.cc:32] Could not find cuda drivers on your machine, GPU will not be used.
+2026-12-03 12:43:53.970621: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:477] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+E0000 00:00:1796319834.012267 1400376 cuda_dnn.cc:8310] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+E0000 00:00:1796319834.024697 1400376 cuda_blas.cc:1418] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+2026-12-03 12:43:54.062115: I tensorflow/core/platform/cpu_feature_guard.cc:210] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+ns3ai_utils: Experiment initialized
+ns3ai_utils: Running ns-3 with:  ./ns3 run scenario4_rl_twt_ofdma --no-build -- --seed=90023 --preset=energy --segName=ev95ck1331590023 --enableOfdma=false --enableTwt=true --loadStepAtS=-1.0 --loadStepMult=2.0 --sleepGuardUs=0 --spAligned=true
+ns3ai_utils: Killing subprocesses...
+ns3ai_utils: Experiment destroyed
+seed 90023: E=86.3 J tput=18.84 fair=0.414 ofdma=0% wall=86s
+[Reward] Loaded normalization config from /home/shuvo/NS3-project/ns-allinone-3.44/ns-3.44/contrib/ai/examples/MobiCom/twt/wifi6-twt-online/code/vendor/normalization_config.json
+[Reward] Scales: efficiency=0.02452, energy=563.5, total_energy=9060, system_eff_target=0.004279
+policy SB3Policy(a2c, deterministic=True, normalised=False, ck13315.zip)  seed 90026
+2026-12-03 12:44:03.442111: I external/local_xla/xla/tsl/cuda/cudart_stub.cc:32] Could not find cuda drivers on your machine, GPU will not be used.
+2026-12-03 12:44:03.446812: I external/local_xla/xla/tsl/cuda/cudart_stub.cc:32] Could not find cuda drivers on your machine, GPU will not be used.
+2026-12-03 12:44:03.462316: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:477] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+E0000 00:00:1796319843.489187 1401436 cuda_dnn.cc:8310] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+E0000 00:00:1796319843.497233 1401436 cuda_blas.cc:1418] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+2026-12-03 12:44:03.522407: I tensorflow/core/platform/cpu_feature_guard.cc:210] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+[Reward] Loaded normalization config from /home/shuvo/NS3-project/ns-allinone-3.44/ns-3.44/contrib/ai/examples/MobiCom/twt/wifi6-twt-online/code/vendor/normalization_config.json
+[Reward] Scales: efficiency=0.02452, energy=563.5, total_energy=9060, system_eff_target=0.004279
+policy SB3Policy(a2c, deterministic=True, normalised=False, ck13315.zip)  seed 90027
+ns3ai_utils: Experiment initialized
+ns3ai_utils: Running ns-3 with:  ./ns3 run scenario4_rl_twt_ofdma --no-build -- --seed=90024 --preset=energy --segName=ev196ck1331590024 --enableOfdma=false --enableTwt=true --loadStepAtS=45.71 --loadStepMult=2.0 --sleepGuardUs=0 --spAligned=true
+ns3ai_utils: Killing subprocesses...
+ns3ai_utils: Experiment destroyed
+seed 90024: E=101.3 J tput=22.09 fair=0.382 ofdma=0% wall=96s
+2026-12-03 12:44:47.549522: I external/local_xla/xla/tsl/cuda/cudart_stub.cc:32] Could not find cuda drivers on your machine, GPU will not be used.
+2026-12-03 12:44:47.553812: I external/local_xla/xla/tsl/cuda/cudart_stub.cc:32] Could not find cuda drivers on your machine, GPU will not be used.
+2026-12-03 12:44:47.568518: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:477] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+E0000 00:00:1796319887.594694 1401577 cuda_dnn.cc:8310] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+E0000 00:00:1796319887.602240 1401577 cuda_blas.cc:1418] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+2026-12-03 12:44:47.626560: I tensorflow/core/platform/cpu_feature_guard.cc:210] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+[Reward] Loaded normalization config from /home/shuvo/NS3-project/ns-allinone-3.44/ns-3.44/contrib/ai/examples/MobiCom/twt/wifi6-twt-online/code/vendor/normalization_config.json
+[Reward] Scales: efficiency=0.02452, energy=563.5, total_energy=9060, system_eff_target=0.004279
+policy SB3Policy(a2c, deterministic=True, normalised=False, ck13315.zip)  seed 90028
+ns3ai_utils: Experiment initialized
+ns3ai_utils: Running ns-3 with:  ./ns3 run scenario4_rl_twt_ofdma --no-build -- --seed=90025 --preset=energy --segName=ev334ck1331590025 --enableOfdma=false --enableTwt=true --loadStepAtS=64.74 --loadStepMult=1.5 --sleepGuardUs=0 --spAligned=true
+ns3ai_utils: Killing subprocesses...
+ns3ai_utils: Experiment destroyed
+seed 90025: E=94.9 J tput=22.71 fair=0.414 ofdma=0% wall=96s
+2026-12-03 12:45:27.614712: I external/local_xla/xla/tsl/cuda/cudart_stub.cc:32] Could not find cuda drivers on your machine, GPU will not be used.
+2026-12-03 12:45:27.619185: I external/local_xla/xla/tsl/cuda/cudart_stub.cc:32] Could not find cuda drivers on your machine, GPU will not be used.
+2026-12-03 12:45:27.634970: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:477] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+E0000 00:00:1796319927.661289 1401721 cuda_dnn.cc:8310] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+E0000 00:00:1796319927.669280 1401721 cuda_blas.cc:1418] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+2026-12-03 12:45:27.694823: I tensorflow/core/platform/cpu_feature_guard.cc:210] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+[Reward] Loaded normalization config from /home/shuvo/NS3-project/ns-allinone-3.44/ns-3.44/contrib/ai/examples/MobiCom/twt/wifi6-twt-online/code/vendor/normalization_config.json
+[Reward] Scales: efficiency=0.02452, energy=563.5, total_energy=9060, system_eff_target=0.004279
+policy SB3Policy(a2c, deterministic=True, normalised=False, ck13315.zip)  seed 90029
+ns3ai_utils: Experiment initialized
+ns3ai_utils: Running ns-3 with:  ./ns3 run scenario4_rl_twt_ofdma --no-build -- --seed=90026 --preset=energy --segName=ev376ck1331590026 --enableOfdma=false --enableTwt=true --loadStepAtS=-1.0 --loadStepMult=2.0 --sleepGuardUs=0 --spAligned=true
+ns3ai_utils: Killing subprocesses...
+ns3ai_utils: Experiment destroyed
+seed 90026: E=95.1 J tput=21.14 fair=0.439 ofdma=0% wall=102s
+2026-12-03 12:45:45.967739: I external/local_xla/xla/tsl/cuda/cudart_stub.cc:32] Could not find cuda drivers on your machine, GPU will not be used.
+2026-12-03 12:45:45.972699: I external/local_xla/xla/tsl/cuda/cudart_stub.cc:32] Could not find cuda drivers on your machine, GPU will not be used.
+2026-12-03 12:45:45.989018: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:477] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+E0000 00:00:1796319946.015613 1401808 cuda_dnn.cc:8310] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+E0000 00:00:1796319946.023674 1401808 cuda_blas.cc:1418] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+2026-12-03 12:45:46.048323: I tensorflow/core/platform/cpu_feature_guard.cc:210] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+ns3ai_utils: Experiment initialized
+ns3ai_utils: Running ns-3 with:  ./ns3 run scenario4_rl_twt_ofdma --no-build -- --seed=90027 --preset=energy --segName=ev1436ck1331590027 --enableOfdma=false --enableTwt=true --loadStepAtS=34.93 --loadStepMult=2.5 --sleepGuardUs=0 --spAligned=true
+ns3ai_utils: Killing subprocesses...
+ns3ai_utils: Experiment destroyed
+seed 90027: E=103.7 J tput=25.45 fair=0.415 ofdma=0% wall=100s
+[Reward] Loaded normalization config from /home/shuvo/NS3-project/ns-allinone-3.44/ns-3.44/contrib/ai/examples/MobiCom/twt/wifi6-twt-online/code/vendor/normalization_config.json
+[Reward] Scales: efficiency=0.02452, energy=563.5, total_energy=9060, system_eff_target=0.004279
+policy SB3Policy(a2c, deterministic=True, normalised=False, ck13315.zip)  seed 90030
+2026-12-03 12:45:51.641335: I external/local_xla/xla/tsl/cuda/cudart_stub.cc:32] Could not find cuda drivers on your machine, GPU will not be used.
+2026-12-03 12:45:51.645800: I external/local_xla/xla/tsl/cuda/cudart_stub.cc:32] Could not find cuda drivers on your machine, GPU will not be used.
+2026-12-03 12:45:51.660680: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:477] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+E0000 00:00:1796319951.686547 1401835 cuda_dnn.cc:8310] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+E0000 00:00:1796319951.694225 1401835 cuda_blas.cc:1418] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+2026-12-03 12:45:51.719465: I tensorflow/core/platform/cpu_feature_guard.cc:210] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+[Reward] Loaded normalization config from /home/shuvo/NS3-project/ns-allinone-3.44/ns-3.44/contrib/ai/examples/MobiCom/twt/wifi6-twt-online/code/vendor/normalization_config.json
+[Reward] Scales: efficiency=0.02452, energy=563.5, total_energy=9060, system_eff_target=0.004279
+policy SB3Policy(a2c, deterministic=True, normalised=False, ck13315.zip)  seed 90031
+ns3ai_utils: Experiment initialized
+ns3ai_utils: Running ns-3 with:  ./ns3 run scenario4_rl_twt_ofdma --no-build -- --seed=90028 --preset=energy --segName=ev1577ck1331590028 --enableOfdma=false --enableTwt=true --loadStepAtS=36.31 --loadStepMult=2.0 --sleepGuardUs=0 --spAligned=true
+ns3ai_utils: Killing subprocesses...
+ns3ai_utils: Experiment destroyed
+seed 90028: E=110.6 J tput=26.12 fair=0.430 ofdma=0% wall=98s
+2026-12-03 12:46:35.853118: I external/local_xla/xla/tsl/cuda/cudart_stub.cc:32] Could not find cuda drivers on your machine, GPU will not be used.
+2026-12-03 12:46:35.857628: I external/local_xla/xla/tsl/cuda/cudart_stub.cc:32] Could not find cuda drivers on your machine, GPU will not be used.
+2026-12-03 12:46:35.873639: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:477] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+E0000 00:00:1796319995.901344 1401961 cuda_dnn.cc:8310] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+E0000 00:00:1796319995.909133 1401961 cuda_blas.cc:1418] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+2026-12-03 12:46:35.934923: I tensorflow/core/platform/cpu_feature_guard.cc:210] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+[Reward] Loaded normalization config from /home/shuvo/NS3-project/ns-allinone-3.44/ns-3.44/contrib/ai/examples/MobiCom/twt/wifi6-twt-online/code/vendor/normalization_config.json
+[Reward] Scales: efficiency=0.02452, energy=563.5, total_energy=9060, system_eff_target=0.004279
+policy SB3Policy(a2c, deterministic=True, normalised=False, ck13315.zip)  seed 90032
+ns3ai_utils: Experiment initialized
+ns3ai_utils: Running ns-3 with:  ./ns3 run scenario4_rl_twt_ofdma --no-build -- --seed=90029 --preset=energy --segName=ev1721ck1331590029 --enableOfdma=false --enableTwt=true --loadStepAtS=68.74 --loadStepMult=2.0 --sleepGuardUs=0 --spAligned=true
+ns3ai_utils: Killing subprocesses...
+ns3ai_utils: Experiment destroyed
+seed 90029: E=103.8 J tput=23.26 fair=0.431 ofdma=0% wall=91s
+2026-12-03 12:47:07.846306: I external/local_xla/xla/tsl/cuda/cudart_stub.cc:32] Could not find cuda drivers on your machine, GPU will not be used.
+2026-12-03 12:47:07.850651: I external/local_xla/xla/tsl/cuda/cudart_stub.cc:32] Could not find cuda drivers on your machine, GPU will not be used.
+2026-12-03 12:47:07.865199: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:477] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+E0000 00:00:1796320027.892071 1402073 cuda_dnn.cc:8310] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+E0000 00:00:1796320027.899971 1402073 cuda_blas.cc:1418] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+2026-12-03 12:47:07.925417: I tensorflow/core/platform/cpu_feature_guard.cc:210] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+[Reward] Loaded normalization config from /home/shuvo/NS3-project/ns-allinone-3.44/ns-3.44/contrib/ai/examples/MobiCom/twt/wifi6-twt-online/code/vendor/normalization_config.json
+[Reward] Scales: efficiency=0.02452, energy=563.5, total_energy=9060, system_eff_target=0.004279
+policy SB3Policy(a2c, deterministic=True, normalised=False, ck13315.zip)  seed 90033
+ns3ai_utils: Experiment initialized
+ns3ai_utils: Running ns-3 with:  ./ns3 run scenario4_rl_twt_ofdma --no-build -- --seed=90030 --preset=energy --segName=ev1808ck1331590030 --enableOfdma=false --enableTwt=true --loadStepAtS=38.53 --loadStepMult=2.0 --sleepGuardUs=0 --spAligned=true
+ns3ai_utils: Killing subprocesses...
+ns3ai_utils: Experiment destroyed
+seed 90030: E=102.7 J tput=23.61 fair=0.424 ofdma=0% wall=94s
+ns3ai_utils: Experiment initialized
+ns3ai_utils: Running ns-3 with:  ./ns3 run scenario4_rl_twt_ofdma --no-build -- --seed=90031 --preset=energy --segName=ev1835ck1331590031 --enableOfdma=false --enableTwt=true --loadStepAtS=33.89 --loadStepMult=2.5 --sleepGuardUs=0 --spAligned=true
+ns3ai_utils: Killing subprocesses...
+ns3ai_utils: Experiment destroyed
+seed 90031: E=101.8 J tput=22.52 fair=0.404 ofdma=0% wall=88s
+2026-12-03 12:47:29.898813: I external/local_xla/xla/tsl/cuda/cudart_stub.cc:32] Could not find cuda drivers on your machine, GPU will not be used.
+2026-12-03 12:47:29.902899: I external/local_xla/xla/tsl/cuda/cudart_stub.cc:32] Could not find cuda drivers on your machine, GPU will not be used.
+2026-12-03 12:47:29.903624: I external/local_xla/xla/tsl/cuda/cudart_stub.cc:32] Could not find cuda drivers on your machine, GPU will not be used.
+2026-12-03 12:47:29.907891: I external/local_xla/xla/tsl/cuda/cudart_stub.cc:32] Could not find cuda drivers on your machine, GPU will not be used.
+2026-12-03 12:47:29.916982: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:477] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+2026-12-03 12:47:29.922803: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:477] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+E0000 00:00:1796320049.943520 1402151 cuda_dnn.cc:8310] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+E0000 00:00:1796320049.949914 1402155 cuda_dnn.cc:8310] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+E0000 00:00:1796320049.951316 1402151 cuda_blas.cc:1418] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+E0000 00:00:1796320049.957664 1402155 cuda_blas.cc:1418] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+2026-12-03 12:47:29.976104: I tensorflow/core/platform/cpu_feature_guard.cc:210] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+2026-12-03 12:47:29.982959: I tensorflow/core/platform/cpu_feature_guard.cc:210] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+[Reward] Loaded normalization config from /home/shuvo/NS3-project/ns-allinone-3.44/ns-3.44/contrib/ai/examples/MobiCom/twt/wifi6-twt-online/code/vendor/normalization_config.json
+[Reward] Scales: efficiency=0.02452, energy=563.5, total_energy=9060, system_eff_target=0.004279
+policy SB3Policy(a2c, deterministic=True, normalised=False, ck13315.zip)  seed 90035
+[Reward] Loaded normalization config from /home/shuvo/NS3-project/ns-allinone-3.44/ns-3.44/contrib/ai/examples/MobiCom/twt/wifi6-twt-online/code/vendor/normalization_config.json
+[Reward] Scales: efficiency=0.02452, energy=563.5, total_energy=9060, system_eff_target=0.004279
+policy SB3Policy(a2c, deterministic=True, normalised=False, ck13315.zip)  seed 90034
+ns3ai_utils: Experiment initialized
+ns3ai_utils: Running ns-3 with:  ./ns3 run scenario4_rl_twt_ofdma --no-build -- --seed=90032 --preset=energy --segName=ev1961ck1331590032 --enableOfdma=false --enableTwt=true --loadStepAtS=34.18 --loadStepMult=2.5 --sleepGuardUs=0 --spAligned=true
+ns3ai_utils: Killing subprocesses...
+ns3ai_utils: Experiment destroyed
+seed 90032: E=80.3 J tput=12.15 fair=0.424 ofdma=0% wall=79s
+2026-12-03 12:48:04.124656: I external/local_xla/xla/tsl/cuda/cudart_stub.cc:32] Could not find cuda drivers on your machine, GPU will not be used.
+2026-12-03 12:48:04.129207: I external/local_xla/xla/tsl/cuda/cudart_stub.cc:32] Could not find cuda drivers on your machine, GPU will not be used.
+2026-12-03 12:48:04.144393: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:477] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+E0000 00:00:1796320084.171164 1402269 cuda_dnn.cc:8310] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+E0000 00:00:1796320084.178801 1402269 cuda_blas.cc:1418] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+2026-12-03 12:48:04.203554: I tensorflow/core/platform/cpu_feature_guard.cc:210] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+[Reward] Loaded normalization config from /home/shuvo/NS3-project/ns-allinone-3.44/ns-3.44/contrib/ai/examples/MobiCom/twt/wifi6-twt-online/code/vendor/normalization_config.json
+[Reward] Scales: efficiency=0.02452, energy=563.5, total_energy=9060, system_eff_target=0.004279
+policy SB3Policy(a2c, deterministic=True, normalised=False, ck13315.zip)  seed 90036
+ns3ai_utils: Experiment initialized
+ns3ai_utils: Running ns-3 with:  ./ns3 run scenario4_rl_twt_ofdma --no-build -- --seed=90033 --preset=energy --segName=ev2073ck1331590033 --enableOfdma=false --enableTwt=true --loadStepAtS=-1.0 --loadStepMult=2.0 --sleepGuardUs=0 --spAligned=true
+ns3ai_utils: Killing subprocesses...
+ns3ai_utils: Experiment destroyed
+seed 90033: E=97.3 J tput=20.18 fair=0.408 ofdma=0% wall=90s
+2026-12-03 12:48:48.265965: I external/local_xla/xla/tsl/cuda/cudart_stub.cc:32] Could not find cuda drivers on your machine, GPU will not be used.
+2026-12-03 12:48:48.270304: I external/local_xla/xla/tsl/cuda/cudart_stub.cc:32] Could not find cuda drivers on your machine, GPU will not be used.
+2026-12-03 12:48:48.285583: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:477] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+E0000 00:00:1796320128.312329 1402409 cuda_dnn.cc:8310] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+E0000 00:00:1796320128.320202 1402409 cuda_blas.cc:1418] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+2026-12-03 12:48:48.345468: I tensorflow/core/platform/cpu_feature_guard.cc:210] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+[Reward] Loaded normalization config from /home/shuvo/NS3-project/ns-allinone-3.44/ns-3.44/contrib/ai/examples/MobiCom/twt/wifi6-twt-online/code/vendor/normalization_config.json
+[Reward] Scales: efficiency=0.02452, energy=563.5, total_energy=9060, system_eff_target=0.004279
+policy SB3Policy(a2c, deterministic=True, normalised=False, ck13315.zip)  seed 90037
+ns3ai_utils: Experiment initialized
+ns3ai_utils: Running ns-3 with:  ./ns3 run scenario4_rl_twt_ofdma --no-build -- --seed=90034 --preset=energy --segName=ev2151ck1331590034 --enableOfdma=false --enableTwt=true --loadStepAtS=-1.0 --loadStepMult=2.0 --sleepGuardUs=0 --spAligned=true
+ns3ai_utils: Killing subprocesses...
+ns3ai_utils: Experiment destroyed
+seed 90034: E=85.7 J tput=18.07 fair=0.447 ofdma=0% wall=86s
+ns3ai_utils: Experiment initialized
+ns3ai_utils: Running ns-3 with:  ./ns3 run scenario4_rl_twt_ofdma --no-build -- --seed=90035 --preset=energy --segName=ev2155ck1331590035 --enableOfdma=false --enableTwt=true --loadStepAtS=-1.0 --loadStepMult=2.0 --sleepGuardUs=0 --spAligned=true
+ns3ai_utils: Killing subprocesses...
+ns3ai_utils: Experiment destroyed
+seed 90035: E=94.9 J tput=21.55 fair=0.429 ofdma=0% wall=91s
+2026-12-03 12:49:06.451807: I external/local_xla/xla/tsl/cuda/cudart_stub.cc:32] Could not find cuda drivers on your machine, GPU will not be used.
+2026-12-03 12:49:06.457271: I external/local_xla/xla/tsl/cuda/cudart_stub.cc:32] Could not find cuda drivers on your machine, GPU will not be used.
+2026-12-03 12:49:06.476397: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:477] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+E0000 00:00:1796320146.509301 1403485 cuda_dnn.cc:8310] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+E0000 00:00:1796320146.519088 1403485 cuda_blas.cc:1418] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+2026-12-03 12:49:06.550201: I tensorflow/core/platform/cpu_feature_guard.cc:210] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+2026-12-03 12:49:10.171211: I external/local_xla/xla/tsl/cuda/cudart_stub.cc:32] Could not find cuda drivers on your machine, GPU will not be used.
+2026-12-03 12:49:10.175468: I external/local_xla/xla/tsl/cuda/cudart_stub.cc:32] Could not find cuda drivers on your machine, GPU will not be used.
+2026-12-03 12:49:10.191163: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:477] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+E0000 00:00:1796320150.216576 1403514 cuda_dnn.cc:8310] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+E0000 00:00:1796320150.224058 1403514 cuda_blas.cc:1418] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+2026-12-03 12:49:10.248126: I tensorflow/core/platform/cpu_feature_guard.cc:210] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+[Reward] Loaded normalization config from /home/shuvo/NS3-project/ns-allinone-3.44/ns-3.44/contrib/ai/examples/MobiCom/twt/wifi6-twt-online/code/vendor/normalization_config.json
+[Reward] Scales: efficiency=0.02452, energy=563.5, total_energy=9060, system_eff_target=0.004279
+policy SB3Policy(a2c, deterministic=True, normalised=False, ck13315.zip)  seed 90038
+[Reward] Loaded normalization config from /home/shuvo/NS3-project/ns-allinone-3.44/ns-3.44/contrib/ai/examples/MobiCom/twt/wifi6-twt-online/code/vendor/normalization_config.json
+[Reward] Scales: efficiency=0.02452, energy=563.5, total_energy=9060, system_eff_target=0.004279
+policy SB3Policy(a2c, deterministic=True, normalised=False, ck13315.zip)  seed 90039
+ns3ai_utils: Experiment initialized
+ns3ai_utils: Running ns-3 with:  ./ns3 run scenario4_rl_twt_ofdma --no-build -- --seed=90036 --preset=energy --segName=ev2269ck1331590036 --enableOfdma=false --enableTwt=true --loadStepAtS=31.71 --loadStepMult=2.0 --sleepGuardUs=0 --spAligned=true
+ns3ai_utils: Killing subprocesses...
+ns3ai_utils: Experiment destroyed
+seed 90036: E=111.6 J tput=26.62 fair=0.434 ofdma=0% wall=99s
+2026-12-03 12:49:52.394078: I external/local_xla/xla/tsl/cuda/cudart_stub.cc:32] Could not find cuda drivers on your machine, GPU will not be used.
+2026-12-03 12:49:52.398608: I external/local_xla/xla/tsl/cuda/cudart_stub.cc:32] Could not find cuda drivers on your machine, GPU will not be used.
+2026-12-03 12:49:52.414053: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:477] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+E0000 00:00:1796320192.441609 1403651 cuda_dnn.cc:8310] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+E0000 00:00:1796320192.449796 1403651 cuda_blas.cc:1418] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+2026-12-03 12:49:52.475739: I tensorflow/core/platform/cpu_feature_guard.cc:210] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+[Reward] Loaded normalization config from /home/shuvo/NS3-project/ns-allinone-3.44/ns-3.44/contrib/ai/examples/MobiCom/twt/wifi6-twt-online/code/vendor/normalization_config.json
+[Reward] Scales: efficiency=0.02452, energy=563.5, total_energy=9060, system_eff_target=0.004279
+policy SB3Policy(a2c, deterministic=True, normalised=False, ck13315.zip)  seed 90040
+ns3ai_utils: Experiment initialized
+ns3ai_utils: Running ns-3 with:  ./ns3 run scenario4_rl_twt_ofdma --no-build -- --seed=90037 --preset=energy --segName=ev2409ck1331590037 --enableOfdma=false --enableTwt=true --loadStepAtS=-1.0 --loadStepMult=2.0 --sleepGuardUs=0 --spAligned=true
+ns3ai_utils: Killing subprocesses...
+ns3ai_utils: Experiment destroyed
+seed 90037: E=96.2 J tput=20.91 fair=0.434 ofdma=0% wall=100s
+2026-12-03 12:50:38.444567: I external/local_xla/xla/tsl/cuda/cudart_stub.cc:32] Could not find cuda drivers on your machine, GPU will not be used.
+2026-12-03 12:50:38.449066: I external/local_xla/xla/tsl/cuda/cudart_stub.cc:32] Could not find cuda drivers on your machine, GPU will not be used.
+2026-12-03 12:50:38.464625: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:477] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+E0000 00:00:1796320238.491571 1403812 cuda_dnn.cc:8310] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+E0000 00:00:1796320238.499728 1403812 cuda_blas.cc:1418] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+2026-12-03 12:50:38.526670: I tensorflow/core/platform/cpu_feature_guard.cc:210] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+[Reward] Loaded normalization config from /home/shuvo/NS3-project/ns-allinone-3.44/ns-3.44/contrib/ai/examples/MobiCom/twt/wifi6-twt-online/code/vendor/normalization_config.json
+[Reward] Scales: efficiency=0.02452, energy=563.5, total_energy=9060, system_eff_target=0.004279
+policy SB3Policy(a2c, deterministic=True, normalised=False, ck13315.zip)  seed 90041
+ns3ai_utils: Experiment initialized
+ns3ai_utils: Running ns-3 with:  ./ns3 run scenario4_rl_twt_ofdma --no-build -- --seed=90039 --preset=energy --segName=ev3514ck1331590039 --enableOfdma=false --enableTwt=true --loadStepAtS=65.61 --loadStepMult=2.5 --sleepGuardUs=0 --spAligned=true
+ns3ai_utils: Killing subprocesses...
+ns3ai_utils: Experiment destroyed
+seed 90039: E=100.8 J tput=23.39 fair=0.388 ofdma=0% wall=94s
+ns3ai_utils: Experiment initialized
+ns3ai_utils: Running ns-3 with:  ./ns3 run scenario4_rl_twt_ofdma --no-build -- --seed=90038 --preset=energy --segName=ev3485ck1331590038 --enableOfdma=false --enableTwt=true --loadStepAtS=35.44 --loadStepMult=2.5 --sleepGuardUs=0 --spAligned=true
+ns3ai_utils: Killing subprocesses...
+ns3ai_utils: Experiment destroyed
+seed 90038: E=108.4 J tput=27.03 fair=0.447 ofdma=0% wall=100s
+2026-12-03 12:50:54.430040: I external/local_xla/xla/tsl/cuda/cudart_stub.cc:32] Could not find cuda drivers on your machine, GPU will not be used.
+2026-12-03 12:50:54.434306: I external/local_xla/xla/tsl/cuda/cudart_stub.cc:32] Could not find cuda drivers on your machine, GPU will not be used.
+2026-12-03 12:50:54.448949: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:477] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+E0000 00:00:1796320254.474724 1403873 cuda_dnn.cc:8310] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+E0000 00:00:1796320254.482201 1403873 cuda_blas.cc:1418] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+2026-12-03 12:50:54.505911: I tensorflow/core/platform/cpu_feature_guard.cc:210] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+2026-12-03 12:50:54.570135: I external/local_xla/xla/tsl/cuda/cudart_stub.cc:32] Could not find cuda drivers on your machine, GPU will not be used.
+2026-12-03 12:50:54.574579: I external/local_xla/xla/tsl/cuda/cudart_stub.cc:32] Could not find cuda drivers on your machine, GPU will not be used.
+2026-12-03 12:50:54.589909: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:477] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+E0000 00:00:1796320254.616040 1403869 cuda_dnn.cc:8310] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+E0000 00:00:1796320254.623556 1403869 cuda_blas.cc:1418] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+2026-12-03 12:50:54.648652: I tensorflow/core/platform/cpu_feature_guard.cc:210] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+[Reward] Loaded normalization config from /home/shuvo/NS3-project/ns-allinone-3.44/ns-3.44/contrib/ai/examples/MobiCom/twt/wifi6-twt-online/code/vendor/normalization_config.json
+[Reward] Scales: efficiency=0.02452, energy=563.5, total_energy=9060, system_eff_target=0.004279
+policy SB3Policy(a2c, deterministic=True, normalised=False, ck13315.zip)  seed 90043
+[Reward] Loaded normalization config from /home/shuvo/NS3-project/ns-allinone-3.44/ns-3.44/contrib/ai/examples/MobiCom/twt/wifi6-twt-online/code/vendor/normalization_config.json
+[Reward] Scales: efficiency=0.02452, energy=563.5, total_energy=9060, system_eff_target=0.004279
+policy SB3Policy(a2c, deterministic=True, normalised=False, ck13315.zip)  seed 90042
+ns3ai_utils: Experiment initialized
+ns3ai_utils: Running ns-3 with:  ./ns3 run scenario4_rl_twt_ofdma --no-build -- --seed=90040 --preset=energy --segName=ev3651ck1331590040 --enableOfdma=false --enableTwt=true --loadStepAtS=-1.0 --loadStepMult=2.0 --sleepGuardUs=0 --spAligned=true
+ns3ai_utils: Killing subprocesses...
+ns3ai_utils: Experiment destroyed
+seed 90040: E=90.8 J tput=19.60 fair=0.418 ofdma=0% wall=94s
+2026-12-03 12:51:35.034428: I external/local_xla/xla/tsl/cuda/cudart_stub.cc:32] Could not find cuda drivers on your machine, GPU will not be used.
+2026-12-03 12:51:35.041371: I external/local_xla/xla/tsl/cuda/cudart_stub.cc:32] Could not find cuda drivers on your machine, GPU will not be used.
+2026-12-03 12:51:35.068430: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:477] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+E0000 00:00:1796320295.115645 1404029 cuda_dnn.cc:8310] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+E0000 00:00:1796320295.129843 1404029 cuda_blas.cc:1418] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+2026-12-03 12:51:35.171395: I tensorflow/core/platform/cpu_feature_guard.cc:210] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+[Reward] Loaded normalization config from /home/shuvo/NS3-project/ns-allinone-3.44/ns-3.44/contrib/ai/examples/MobiCom/twt/wifi6-twt-online/code/vendor/normalization_config.json
+[Reward] Scales: efficiency=0.02452, energy=563.5, total_energy=9060, system_eff_target=0.004279
+policy SB3Policy(a2c, deterministic=True, normalised=False, ck13315.zip)  seed 90044
+ns3ai_utils: Experiment initialized
+ns3ai_utils: Running ns-3 with:  ./ns3 run scenario4_rl_twt_ofdma --no-build -- --seed=90041 --preset=energy --segName=ev3812ck1331590041 --enableOfdma=false --enableTwt=true --loadStepAtS=67.4 --loadStepMult=2.0 --sleepGuardUs=0 --spAligned=true
+ns3ai_utils: Killing subprocesses...
+ns3ai_utils: Experiment destroyed
+seed 90041: E=89.3 J tput=17.92 fair=0.400 ofdma=0% wall=85s
+2026-12-03 12:52:12.819648: I external/local_xla/xla/tsl/cuda/cudart_stub.cc:32] Could not find cuda drivers on your machine, GPU will not be used.
+2026-12-03 12:52:12.823847: I external/local_xla/xla/tsl/cuda/cudart_stub.cc:32] Could not find cuda drivers on your machine, GPU will not be used.
+2026-12-03 12:52:12.839676: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:477] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+E0000 00:00:1796320332.866786 1404157 cuda_dnn.cc:8310] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+E0000 00:00:1796320332.874660 1404157 cuda_blas.cc:1418] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+2026-12-03 12:52:12.900272: I tensorflow/core/platform/cpu_feature_guard.cc:210] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+[Reward] Loaded normalization config from /home/shuvo/NS3-project/ns-allinone-3.44/ns-3.44/contrib/ai/examples/MobiCom/twt/wifi6-twt-online/code/vendor/normalization_config.json
+[Reward] Scales: efficiency=0.02452, energy=563.5, total_energy=9060, system_eff_target=0.004279
+policy SB3Policy(a2c, deterministic=True, normalised=False, ck13315.zip)  seed 90045
+ns3ai_utils: Experiment initialized
+ns3ai_utils: Running ns-3 with:  ./ns3 run scenario4_rl_twt_ofdma --no-build -- --seed=90042 --preset=energy --segName=ev3869ck1331590042 --enableOfdma=false --enableTwt=true --loadStepAtS=48.31 --loadStepMult=2.0 --sleepGuardUs=0 --spAligned=true
+ns3ai_utils: Killing subprocesses...
+ns3ai_utils: Experiment destroyed
+seed 90042: E=93.0 J tput=17.56 fair=0.438 ofdma=0% wall=85s
+2026-12-03 12:52:28.941361: I external/local_xla/xla/tsl/cuda/cudart_stub.cc:32] Could not find cuda drivers on your machine, GPU will not be used.
+2026-12-03 12:52:28.945865: I external/local_xla/xla/tsl/cuda/cudart_stub.cc:32] Could not find cuda drivers on your machine, GPU will not be used.
+2026-12-03 12:52:28.961304: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:477] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+E0000 00:00:1796320348.987982 1404225 cuda_dnn.cc:8310] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+E0000 00:00:1796320348.995884 1404225 cuda_blas.cc:1418] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+2026-12-03 12:52:29.020934: I tensorflow/core/platform/cpu_feature_guard.cc:210] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+[Reward] Loaded normalization config from /home/shuvo/NS3-project/ns-allinone-3.44/ns-3.44/contrib/ai/examples/MobiCom/twt/wifi6-twt-online/code/vendor/normalization_config.json
+[Reward] Scales: efficiency=0.02452, energy=563.5, total_energy=9060, system_eff_target=0.004279
+policy SB3Policy(a2c, deterministic=True, normalised=False, ck13315.zip)  seed 90046
+ns3ai_utils: Experiment initialized
+ns3ai_utils: Running ns-3 with:  ./ns3 run scenario4_rl_twt_ofdma --no-build -- --seed=90043 --preset=energy --segName=ev3873ck1331590043 --enableOfdma=false --enableTwt=true --loadStepAtS=31.75 --loadStepMult=2.0 --sleepGuardUs=0 --spAligned=true
+ns3ai_utils: Killing subprocesses...
+ns3ai_utils: Experiment destroyed
+seed 90043: E=109.2 J tput=25.07 fair=0.386 ofdma=0% wall=100s
+2026-12-03 12:52:44.989682: I external/local_xla/xla/tsl/cuda/cudart_stub.cc:32] Could not find cuda drivers on your machine, GPU will not be used.
+2026-12-03 12:52:44.994184: I external/local_xla/xla/tsl/cuda/cudart_stub.cc:32] Could not find cuda drivers on your machine, GPU will not be used.
+2026-12-03 12:52:45.009260: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:477] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+E0000 00:00:1796320365.034946 1404290 cuda_dnn.cc:8310] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+E0000 00:00:1796320365.042546 1404290 cuda_blas.cc:1418] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+2026-12-03 12:52:45.066556: I tensorflow/core/platform/cpu_feature_guard.cc:210] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+[Reward] Loaded normalization config from /home/shuvo/NS3-project/ns-allinone-3.44/ns-3.44/contrib/ai/examples/MobiCom/twt/wifi6-twt-online/code/vendor/normalization_config.json
+[Reward] Scales: efficiency=0.02452, energy=563.5, total_energy=9060, system_eff_target=0.004279
+policy SB3Policy(a2c, deterministic=True, normalised=False, ck13315.zip)  seed 90047
+ns3ai_utils: Experiment initialized
+ns3ai_utils: Running ns-3 with:  ./ns3 run scenario4_rl_twt_ofdma --no-build -- --seed=90044 --preset=energy --segName=ev4029ck1331590044 --enableOfdma=false --enableTwt=true --loadStepAtS=-1.0 --loadStepMult=2.0 --sleepGuardUs=0 --spAligned=true
+ns3ai_utils: Killing subprocesses...
+ns3ai_utils: Experiment destroyed
+seed 90044: E=78.6 J tput=18.09 fair=0.433 ofdma=0% wall=93s
+2026-12-03 12:53:17.290556: I external/local_xla/xla/tsl/cuda/cudart_stub.cc:32] Could not find cuda drivers on your machine, GPU will not be used.
+2026-12-03 12:53:17.295069: I external/local_xla/xla/tsl/cuda/cudart_stub.cc:32] Could not find cuda drivers on your machine, GPU will not be used.
+2026-12-03 12:53:17.310463: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:477] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+E0000 00:00:1796320397.337508 1404421 cuda_dnn.cc:8310] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+E0000 00:00:1796320397.345630 1404421 cuda_blas.cc:1418] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+2026-12-03 12:53:17.372738: I tensorflow/core/platform/cpu_feature_guard.cc:210] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+[Reward] Loaded normalization config from /home/shuvo/NS3-project/ns-allinone-3.44/ns-3.44/contrib/ai/examples/MobiCom/twt/wifi6-twt-online/code/vendor/normalization_config.json
+[Reward] Scales: efficiency=0.02452, energy=563.5, total_energy=9060, system_eff_target=0.004279
+policy SB3Policy(a2c, deterministic=True, normalised=False, ck13315.zip)  seed 90048
+ns3ai_utils: Experiment initialized
+ns3ai_utils: Running ns-3 with:  ./ns3 run scenario4_rl_twt_ofdma --no-build -- --seed=90045 --preset=energy --segName=ev4157ck1331590045 --enableOfdma=false --enableTwt=true --loadStepAtS=63.11 --loadStepMult=1.5 --sleepGuardUs=0 --spAligned=true
+ns3ai_utils: Killing subprocesses...
+ns3ai_utils: Experiment destroyed
+seed 90045: E=101.3 J tput=20.39 fair=0.403 ofdma=0% wall=93s
+2026-12-03 12:53:55.311914: I external/local_xla/xla/tsl/cuda/cudart_stub.cc:32] Could not find cuda drivers on your machine, GPU will not be used.
+2026-12-03 12:53:55.318228: I external/local_xla/xla/tsl/cuda/cudart_stub.cc:32] Could not find cuda drivers on your machine, GPU will not be used.
+2026-12-03 12:53:55.342461: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:477] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+E0000 00:00:1796320435.384353 1404526 cuda_dnn.cc:8310] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+E0000 00:00:1796320435.396763 1404526 cuda_blas.cc:1418] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+2026-12-03 12:53:55.434424: I tensorflow/core/platform/cpu_feature_guard.cc:210] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+[Reward] Loaded normalization config from /home/shuvo/NS3-project/ns-allinone-3.44/ns-3.44/contrib/ai/examples/MobiCom/twt/wifi6-twt-online/code/vendor/normalization_config.json
+[Reward] Scales: efficiency=0.02452, energy=563.5, total_energy=9060, system_eff_target=0.004279
+policy SB3Policy(a2c, deterministic=True, normalised=False, ck13315.zip)  seed 90049
+ns3ai_utils: Experiment initialized
+ns3ai_utils: Running ns-3 with:  ./ns3 run scenario4_rl_twt_ofdma --no-build -- --seed=90046 --preset=energy --segName=ev4225ck1331590046 --enableOfdma=false --enableTwt=true --loadStepAtS=31.14 --loadStepMult=2.0 --sleepGuardUs=0 --spAligned=true
+ns3ai_utils: Killing subprocesses...
+ns3ai_utils: Experiment destroyed
+seed 90046: E=112.4 J tput=27.62 fair=0.419 ofdma=0% wall=98s
+ns3ai_utils: Experiment initialized
+ns3ai_utils: Running ns-3 with:  ./ns3 run scenario4_rl_twt_ofdma --no-build -- --seed=90047 --preset=energy --segName=ev4290ck1331590047 --enableOfdma=false --enableTwt=true --loadStepAtS=58.06 --loadStepMult=2.5 --sleepGuardUs=0 --spAligned=true
+ns3ai_utils: Killing subprocesses...
+ns3ai_utils: Experiment destroyed
+seed 90047: E=107.1 J tput=25.49 fair=0.436 ofdma=0% wall=101s
+ns3ai_utils: Experiment initialized
+ns3ai_utils: Running ns-3 with:  ./ns3 run scenario4_rl_twt_ofdma --no-build -- --seed=90048 --preset=energy --segName=ev4421ck1331590048 --enableOfdma=false --enableTwt=true --loadStepAtS=61.14 --loadStepMult=1.5 --sleepGuardUs=0 --spAligned=true
+ns3ai_utils: Killing subprocesses...
+ns3ai_utils: Experiment destroyed
+seed 90048: E=93.6 J tput=18.03 fair=0.406 ofdma=0% wall=80s
+ns3ai_utils: Experiment initialized
+ns3ai_utils: Running ns-3 with:  ./ns3 run scenario4_rl_twt_ofdma --no-build -- --seed=90049 --preset=energy --segName=ev4526ck1331590049 --enableOfdma=false --enableTwt=true --loadStepAtS=-1.0 --loadStepMult=2.0 --sleepGuardUs=0 --spAligned=true
+ns3ai_utils: Killing subprocesses...
+ns3ai_utils: Experiment destroyed
+seed 90049: E=93.0 J tput=19.91 fair=0.433 ofdma=0% wall=96s

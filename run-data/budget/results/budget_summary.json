@@ -1,0 +1,377 @@
+{
+  "generated": "2026-12-02 19:17:18",
+  "target_decisions": 13312,
+  "n_actions": 760,
+  "max_entropy_nats": 6.6333,
+  "published_3328": {
+    "a2c": {
+      "final_tag": "ck03330",
+      "final": {
+        "n_worlds": 50,
+        "J_per_Mbps": 5.679,
+        "distinct_actions": 1.0,
+        "ofdma_share": 0.0,
+        "fairness": 0.418
+      },
+      "entropy_nats": {
+        "first": 6.5188,
+        "last": 0.0862,
+        "max_possible": 6.6333
+      },
+      "top_action_prob": {
+        "first": 0.04452,
+        "last": 0.99317
+      }
+    },
+    "dqn": {
+      "final_tag": "ck03328",
+      "final": {
+        "n_worlds": 50,
+        "J_per_Mbps": 20.749,
+        "distinct_actions": 9.04,
+        "ofdma_share": 0.799,
+        "fairness": 0.416
+      },
+      "entropy_nats": null,
+      "top_action_prob": null
+    },
+    "ppo": {
+      "final_tag": "ck03328",
+      "final": {
+        "n_worlds": 50,
+        "J_per_Mbps": 6.151,
+        "distinct_actions": 1.36,
+        "ofdma_share": 0.008,
+        "fairness": 0.408
+      },
+      "entropy_nats": {
+        "first": 6.6326,
+        "last": 6.5686,
+        "max_possible": 6.6333
+      },
+      "top_action_prob": {
+        "first": 0.00291,
+        "last": 0.02974
+      }
+    }
+  },
+  "cells": {
+    "a2c_ent001_s42": {
+      "training": {
+        "episodes": 317,
+        "episodes_ok": 317,
+        "energy_J": 39542.2,
+        "done": true,
+        "decisions": 13315,
+        "wall_h": 9.82,
+        "ep_reward_last10": -23.29
+      },
+      "tb": {
+        "train/entropy_loss": {
+          "first": -6.5188,
+          "last": -0.0024,
+          "n": 26,
+          "last_step": 13000
+        },
+        "train/explained_variance": {
+          "first": -0.0801,
+          "last": 0.4814,
+          "n": 26,
+          "last_step": 13000
+        },
+        "rollout/ep_rew_mean": {
+          "first": -66.7184,
+          "last": -23.2296,
+          "n": 26,
+          "last_step": 13000
+        },
+        "train/value_loss": {
+          "first": 4.816,
+          "last": 0.1408,
+          "n": 26,
+          "last_step": 13000
+        },
+        "entropy_nats": {
+          "first": 6.5188,
+          "last": 0.0024,
+          "max_possible": 6.6333
+        },
+        "top_action_prob": {
+          "first": 0.04452,
+          "last": 0.99985
+        }
+      },
+      "scores": {
+        "ck01664": {
+          "n_worlds": 50,
+          "J_per_Mbps": 8.339,
+          "distinct_actions": 1.1,
+          "ofdma_share": 0.0,
+          "fairness": 0.397
+        },
+        "ck03328": {
+          "n_worlds": 50,
+          "J_per_Mbps": 5.679,
+          "distinct_actions": 1.0,
+          "ofdma_share": 0.0,
+          "fairness": 0.418
+        },
+        "ck06656": {
+          "n_worlds": 50,
+          "J_per_Mbps": 5.679,
+          "distinct_actions": 1.0,
+          "ofdma_share": 0.0,
+          "fairness": 0.418
+        },
+        "ck09984": {
+          "n_worlds": 50,
+          "J_per_Mbps": 5.679,
+          "distinct_actions": 1.0,
+          "ofdma_share": 0.0,
+          "fairness": 0.418
+        },
+        "ck13315": {
+          "n_worlds": 50,
+          "J_per_Mbps": 5.679,
+          "distinct_actions": 1.0,
+          "ofdma_share": 0.0,
+          "fairness": 0.418
+        }
+      }
+    },
+    "a2c_ent010_s42": {
+      "training": {
+        "episodes": 317,
+        "episodes_ok": 317,
+        "energy_J": 45583.0,
+        "done": true,
+        "decisions": 13315,
+        "wall_h": 10.14,
+        "ep_reward_last10": -1.77
+      },
+      "tb": {
+        "train/entropy_loss": {
+          "first": -6.5106,
+          "last": -0.4211,
+          "n": 26,
+          "last_step": 13000
+        },
+        "train/explained_variance": {
+          "first": 0.1588,
+          "last": -0.4471,
+          "n": 26,
+          "last_step": 13000
+        },
+        "rollout/ep_rew_mean": {
+          "first": -66.3686,
+          "last": -14.5957,
+          "n": 26,
+          "last_step": 13000
+        },
+        "train/value_loss": {
+          "first": 6.0097,
+          "last": 0.298,
+          "n": 26,
+          "last_step": 13000
+        },
+        "entropy_nats": {
+          "first": 6.5106,
+          "last": 0.4211,
+          "max_possible": 6.6333
+        },
+        "top_action_prob": {
+          "first": 0.0468,
+          "last": 0.96123
+        }
+      },
+      "scores": {
+        "ck01664": {
+          "n_worlds": 50,
+          "J_per_Mbps": 8.142,
+          "distinct_actions": 1.9,
+          "ofdma_share": 0.0,
+          "fairness": 0.401
+        },
+        "ck03328": {
+          "n_worlds": 50,
+          "J_per_Mbps": 5.654,
+          "distinct_actions": 1.14,
+          "ofdma_share": 0.0,
+          "fairness": 0.418
+        },
+        "ck06656": {
+          "n_worlds": 50,
+          "J_per_Mbps": 4.42,
+          "distinct_actions": 1.0,
+          "ofdma_share": 0.0,
+          "fairness": 0.427
+        },
+        "ck09984": {
+          "n_worlds": 50,
+          "J_per_Mbps": 4.429,
+          "distinct_actions": 1.1,
+          "ofdma_share": 0.0,
+          "fairness": 0.427
+        },
+        "ck13315": {
+          "n_worlds": 50,
+          "J_per_Mbps": 4.42,
+          "distinct_actions": 1.0,
+          "ofdma_share": 0.0,
+          "fairness": 0.427
+        }
+      }
+    },
+    "dqn_stock_s42": {
+      "training": {
+        "episodes": 316,
+        "episodes_ok": 316,
+        "energy_J": 125461.6,
+        "done": true,
+        "decisions": 13312,
+        "wall_h": 16.11,
+        "ep_reward_last10": -98.47
+      },
+      "tb": {
+        "rollout/ep_rew_mean": {
+          "first": -67.5374,
+          "last": -97.3901,
+          "n": 79,
+          "last_step": 13272
+        },
+        "rollout/exploration_rate": {
+          "first": 0.96,
+          "last": 0.05,
+          "n": 79,
+          "last_step": 13272
+        }
+      },
+      "scores": {
+        "ck01664": {
+          "n_worlds": 50,
+          "J_per_Mbps": 20.696,
+          "distinct_actions": 6.6,
+          "ofdma_share": 0.831,
+          "fairness": 0.419
+        },
+        "ck03328": {
+          "n_worlds": 50,
+          "J_per_Mbps": 20.866,
+          "distinct_actions": 11.0,
+          "ofdma_share": 0.731,
+          "fairness": 0.419
+        },
+        "ck06656": {
+          "n_worlds": 50,
+          "J_per_Mbps": 21.032,
+          "distinct_actions": 11.06,
+          "ofdma_share": 0.849,
+          "fairness": 0.419
+        },
+        "ck09984": {
+          "n_worlds": 50,
+          "J_per_Mbps": 20.922,
+          "distinct_actions": 12.02,
+          "ofdma_share": 0.84,
+          "fairness": 0.418
+        },
+        "ck13312": {
+          "n_worlds": 50,
+          "J_per_Mbps": 20.939,
+          "distinct_actions": 11.58,
+          "ofdma_share": 0.88,
+          "fairness": 0.416
+        }
+      }
+    },
+    "ppo_ent001_s42": {
+      "training": {
+        "episodes": 316,
+        "episodes_ok": 316,
+        "energy_J": 65056.5,
+        "done": true,
+        "decisions": 13312,
+        "wall_h": 10.83,
+        "ep_reward_last10": -63.59
+      },
+      "tb": {
+        "train/entropy_loss": {
+          "first": -6.6326,
+          "last": -6.3492,
+          "n": 51,
+          "last_step": 13312
+        },
+        "train/explained_variance": {
+          "first": -0.0432,
+          "last": 0.0067,
+          "n": 51,
+          "last_step": 13312
+        },
+        "rollout/ep_rew_mean": {
+          "first": -64.4081,
+          "last": -64.2707,
+          "n": 52,
+          "last_step": 13312
+        },
+        "train/value_loss": {
+          "first": 106.8762,
+          "last": 33.4552,
+          "n": 51,
+          "last_step": 13312
+        },
+        "train/clip_fraction": {
+          "first": 0.1984,
+          "last": 0.4336,
+          "n": 51,
+          "last_step": 13312
+        },
+        "entropy_nats": {
+          "first": 6.6326,
+          "last": 6.3492,
+          "max_possible": 6.6333
+        },
+        "top_action_prob": {
+          "first": 0.00291,
+          "last": 0.08732
+        }
+      },
+      "scores": {
+        "ck01664": {
+          "n_worlds": 50,
+          "J_per_Mbps": 6.896,
+          "distinct_actions": 4.62,
+          "ofdma_share": 0.046,
+          "fairness": 0.406
+        },
+        "ck03328": {
+          "n_worlds": 50,
+          "J_per_Mbps": 6.38,
+          "distinct_actions": 1.74,
+          "ofdma_share": 0.009,
+          "fairness": 0.408
+        },
+        "ck06656": {
+          "n_worlds": 50,
+          "J_per_Mbps": 17.036,
+          "distinct_actions": 4.46,
+          "ofdma_share": 0.25,
+          "fairness": 0.406
+        },
+        "ck09984": {
+          "n_worlds": 50,
+          "J_per_Mbps": 9.658,
+          "distinct_actions": 1.72,
+          "ofdma_share": 0.061,
+          "fairness": 0.41
+        },
+        "ck13312": {
+          "n_worlds": 50,
+          "J_per_Mbps": 9.999,
+          "distinct_actions": 3.64,
+          "ofdma_share": 0.032,
+          "fairness": 0.391
+        }
+      }
+    }
+  }
+}

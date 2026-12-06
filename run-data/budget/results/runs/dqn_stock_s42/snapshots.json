@@ -1,0 +1,82 @@
+[
+  {
+    "tag": "ck00832",
+    "decisions": 832,
+    "agent_steps": 832,
+    "episodes": 19,
+    "why": "scheduled",
+    "path": "/home/shuvo/NS3-project/ns-allinone-3.44/ns-3.44/contrib/ai/examples/MobiCom/twt/wifi6-twt-online/budget/results/runs/dqn_stock_s42/ck00832.zip"
+  },
+  {
+    "tag": "ck01664",
+    "decisions": 1664,
+    "agent_steps": 1664,
+    "episodes": 39,
+    "why": "scheduled",
+    "path": "/home/shuvo/NS3-project/ns-allinone-3.44/ns-3.44/contrib/ai/examples/MobiCom/twt/wifi6-twt-online/budget/results/runs/dqn_stock_s42/ck01664.zip"
+  },
+  {
+    "tag": "ck02496",
+    "decisions": 2496,
+    "agent_steps": 2496,
+    "episodes": 59,
+    "why": "scheduled",
+    "path": "/home/shuvo/NS3-project/ns-allinone-3.44/ns-3.44/contrib/ai/examples/MobiCom/twt/wifi6-twt-online/budget/results/runs/dqn_stock_s42/ck02496.zip"
+  },
+  {
+    "tag": "ck03328",
+    "decisions": 3328,
+    "agent_steps": 3328,
+    "episodes": 79,
+    "why": "scheduled",
+    "path": "/home/shuvo/NS3-project/ns-allinone-3.44/ns-3.44/contrib/ai/examples/MobiCom/twt/wifi6-twt-online/budget/results/runs/dqn_stock_s42/ck03328.zip"
+  },
+  {
+    "tag": "ck04992",
+    "decisions": 4992,
+    "agent_steps": 4992,
+    "episodes": 118,
+    "why": "scheduled",
+    "path": "/home/shuvo/NS3-project/ns-allinone-3.44/ns-3.44/contrib/ai/examples/MobiCom/twt/wifi6-twt-online/budget/results/runs/dqn_stock_s42/ck04992.zip"
+  },
+  {
+    "tag": "ck06656",
+    "decisions": 6656,
+    "agent_steps": 6656,
+    "episodes": 158,
+    "why": "scheduled",
+    "path": "/home/shuvo/NS3-project/ns-allinone-3.44/ns-3.44/contrib/ai/examples/MobiCom/twt/wifi6-twt-online/budget/results/runs/dqn_stock_s42/ck06656.zip"
+  },
+  {
+    "tag": "ck08320",
+    "decisions": 8320,
+    "agent_steps": 8320,
+    "episodes": 198,
+    "why": "scheduled",
+    "path": "/home/shuvo/NS3-project/ns-allinone-3.44/ns-3.44/contrib/ai/examples/MobiCom/twt/wifi6-twt-online/budget/results/runs/dqn_stock_s42/ck08320.zip"
+  },
+  {
+    "tag": "ck09984",
+    "decisions": 9984,
+    "agent_steps": 9984,
+    "episodes": 237,
+    "why": "scheduled",
+    "path": "/home/shuvo/NS3-project/ns-allinone-3.44/ns-3.44/contrib/ai/examples/MobiCom/twt/wifi6-twt-online/budget/results/runs/dqn_stock_s42/ck09984.zip"
+  },
+  {
+    "tag": "ck11648",
+    "decisions": 11648,
+    "agent_steps": 11648,
+    "episodes": 277,
+    "why": "scheduled",
+    "path": "/home/shuvo/NS3-project/ns-allinone-3.44/ns-3.44/contrib/ai/examples/MobiCom/twt/wifi6-twt-online/budget/results/runs/dqn_stock_s42/ck11648.zip"
+  },
+  {
+    "tag": "ck13312",
+    "decisions": 13312,
+    "agent_steps": 13312,
+    "episodes": 316,
+    "why": "final",
+    "path": "/home/shuvo/NS3-project/ns-allinone-3.44/ns-3.44/contrib/ai/examples/MobiCom/twt/wifi6-twt-online/budget/results/runs/dqn_stock_s42/ck13312.zip"
+  }
+]

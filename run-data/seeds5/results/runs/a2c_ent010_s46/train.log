@@ -1,0 +1,10 @@
+2026-12-02 20:39:16 [env] seed pool rotated by 0
+2026-12-02 20:39:18 [ent] ent_coef 0.01 -> 0.1
+2026-12-02 20:39:18 [init] a2c reward=eq1 seed=46 gamma=0.95 net_arch=[128, 128] target=13312 resumed=False
+2026-12-02 20:39:18 [snap] remaining thresholds [3328, 6656, 9984] (+ a final snapshot)
+2026-12-02 23:19:52 [snap] ck03328 at 3328 decisions (3328 steps, 79 episodes)
+2026-12-03 01:36:31 [snap] ck06656 at 6656 decisions (6656 steps, 158 episodes)
+2026-12-03 03:52:52 [snap] ck09984 at 9984 decisions (9984 steps, 237 episodes)
+2026-12-03 06:06:07 [snap] ck13315 at 13315 decisions (13315 steps, 317 episodes)
+2026-12-03 06:06:08 [save] decisions=13315 episodes=317 failures=0 wall=34011s
+2026-12-03 06:06:08 [done] RUN_DONE written

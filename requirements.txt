@@ -1,0 +1,27 @@
+# Python packages for the online-RL half of this project.
+#
+# These are the exact versions the reported results were produced with, pinned
+# because Stable-Baselines3 has changed its default hyperparameters between
+# minor releases before, and a changed default would quietly alter a result.
+#
+#   python3 -m venv venv
+#   ./venv/bin/pip install -r requirements.txt
+#
+# Python 3.11 is what this was run on. The CPU build of PyTorch is deliberate:
+# the networks here are two hidden layers of 128 units, so the simulator is the
+# bottleneck by a wide margin and a GPU buys nothing at all.
+
+stable_baselines3==2.9.2
+gymnasium==1.2.3
+torch==2.11.0
+cloudpickle==3.1.2
+
+# analysis, tables and figures
+numpy==2.0.2
+scipy==1.17.1
+pandas==3.0.2
+matplotlib==3.10.8
+openpyxl==3.1.5
+
+# training diagnostics -- the entropy traces in Section IV-D are read from here
+tensorboard==2.18.0

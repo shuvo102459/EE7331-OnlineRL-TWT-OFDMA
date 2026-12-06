@@ -1,0 +1,16 @@
+verify_identity.py: all checks passed
+
+  SCENARIOS: 17 scenarios in defined order
+  WORLDS: every arm covers seeds 90000-90049, no repeats
+  WORLD_EQ: one seed->world mapping across all 17 arms (31 non-stationary, 19 stationary)
+  CODEPATH: one scorer, md5 ea136ad5e509, byte-identical in both trees
+  CONSTANTS: joint action space 760 (= 2 OFDMA x 20 TWT x 19 groups), state dim 130
+  CONSTANTS: both trees state NUM_STA = 16 (1 AP, 16 STA)
+  ISOLATION: wifi6-twt-ofdma-v2/results/final untouched, newest file 2026-10-27 07:57, before the online project's 2026-11-17 04:42
+  ISOLATION: wifi6-twt-ofdma-v2/code untouched, newest file 2026-11-04 06:28, before the online project's 2026-11-17 04:42
+  ISOLATION: release-20261115/results/raw-evaluations untouched, newest file 2026-11-14 15:38, before the online project's 2026-11-17 04:42
+  ISOLATION: wifi6-twt-ofdma mode 555 (informational; untouched is checked above)
+  ISOLATION: wifi6-twt-ofdma-v2 mode 775 (informational; untouched is checked above)
+  ISOLATION: wifi6-twt-ofdma-matched mode 775 (informational; untouched is checked above)
+  ISOLATION: release-20261115 mode 555 (informational; untouched is checked above)
+  CROSSCHECK: all 17 energy means reproduce the published table to within 0.1 J

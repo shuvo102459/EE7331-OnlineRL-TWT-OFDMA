@@ -1,0 +1,36 @@
+{
+  "_source": "/home/shuvo/NS3-project/ns-allinone-3.44/ns-3.44/contrib/ai/examples/MobiCom/twt/release-20261115/data/datasets/matched_stat_e2.npz",
+  "_source_md5": "885546af12dd997630b31546e604aee9",
+  "_n_transitions": 85890,
+  "_note": "Eq. (1) frozen on the offline TRAIN split. r = k*(0.30*z_e(-tanh(E/8000)) + 0.55*z_s(r_sum) + 0.15*z_f(r_fair)) + b. Refit by freeze_reward_constants.py; proven by verify/gate1_reward_identity.py. Do not hand-edit.",
+  "e_scale": 8000.0,
+  "weights": {
+    "energy": 0.3,
+    "sum": 0.55,
+    "fair": 0.15
+  },
+  "z": {
+    "e": [
+      -0.512952884135513,
+      0.18373229661404417
+    ],
+    "s": [
+      -1.8969041109085083,
+      1.2001453638076782
+    ],
+    "f": [
+      0.6460095047950745,
+      0.1399427354335785
+    ]
+  },
+  "affine": {
+    "k": 1.1420196497641057,
+    "b": -1.156959670776399
+  },
+  "_observed": {
+    "energy_mj_min": 1342.5764808654785,
+    "energy_mj_max": 13459.4345703125,
+    "reward_mean": -1.1569597721099854,
+    "reward_sd": 0.8341090679168699
+  }
+}

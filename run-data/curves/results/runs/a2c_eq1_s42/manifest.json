@@ -1,0 +1,63 @@
+{
+  "algo": "a2c",
+  "reward": "eq1",
+  "seed": 42,
+  "hold": 1,
+  "target_decisions": 3328,
+  "decisions_done": 3330,
+  "agent_steps_done": 3330,
+  "episodes_done": 79,
+  "env_failures": 0,
+  "wall_s": 8916.3,
+  "snapshots": [
+    {
+      "tag": "ck00640",
+      "decisions": 640,
+      "agent_steps": 640,
+      "episodes": 15,
+      "why": "scheduled",
+      "path": "/home/shuvo/NS3-project/ns-allinone-3.44/ns-3.44/contrib/ai/examples/MobiCom/twt/wifi6-twt-online/curves/results/runs/a2c_eq1_s42/ck00640.zip"
+    },
+    {
+      "tag": "ck01280",
+      "decisions": 1280,
+      "agent_steps": 1280,
+      "episodes": 30,
+      "why": "scheduled",
+      "path": "/home/shuvo/NS3-project/ns-allinone-3.44/ns-3.44/contrib/ai/examples/MobiCom/twt/wifi6-twt-online/curves/results/runs/a2c_eq1_s42/ck01280.zip"
+    },
+    {
+      "tag": "ck01920",
+      "decisions": 1920,
+      "agent_steps": 1920,
+      "episodes": 45,
+      "why": "scheduled",
+      "path": "/home/shuvo/NS3-project/ns-allinone-3.44/ns-3.44/contrib/ai/examples/MobiCom/twt/wifi6-twt-online/curves/results/runs/a2c_eq1_s42/ck01920.zip"
+    },
+    {
+      "tag": "ck02560",
+      "decisions": 2560,
+      "agent_steps": 2560,
+      "episodes": 60,
+      "why": "scheduled",
+      "path": "/home/shuvo/NS3-project/ns-allinone-3.44/ns-3.44/contrib/ai/examples/MobiCom/twt/wifi6-twt-online/curves/results/runs/a2c_eq1_s42/ck02560.zip"
+    },
+    {
+      "tag": "ck03200",
+      "decisions": 3200,
+      "agent_steps": 3200,
+      "episodes": 76,
+      "why": "scheduled",
+      "path": "/home/shuvo/NS3-project/ns-allinone-3.44/ns-3.44/contrib/ai/examples/MobiCom/twt/wifi6-twt-online/curves/results/runs/a2c_eq1_s42/ck03200.zip"
+    },
+    {
+      "tag": "ck03330",
+      "decisions": 3330,
+      "agent_steps": 3330,
+      "episodes": 79,
+      "why": "final",
+      "path": "/home/shuvo/NS3-project/ns-allinone-3.44/ns-3.44/contrib/ai/examples/MobiCom/twt/wifi6-twt-online/curves/results/runs/a2c_eq1_s42/ck03330.zip"
+    }
+  ],
+  "note": "re-measurement at the published configuration; NOT a replay of the published weights"
+}

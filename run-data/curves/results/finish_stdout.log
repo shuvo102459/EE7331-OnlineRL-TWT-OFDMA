@@ -1,0 +1,40 @@
+2026-11-30 19:16:38 finisher armed; waiting for the pipeline
+2026-12-01 02:45:42 CURVES_DONE seen
+GUARD-FIX: pattern not found; left unchanged
+2026-12-01 02:45:43 guard fix applied, syntax ok (rc=2)
+2026-12-01 02:45:43 syncing generated artefacts into report/
+  fig   Fig3_scenario_comparison.pdf
+  fig   Fig4_energy_throughput_plane.pdf
+  fig   Fig1_learning_curves.pdf
+  fig   Fig2_exploration_cost.pdf
+  table table_17_scenarios.tex
+  table table_online.tex
+synced 6 artefact(s) into report/
+2026-12-01 02:45:44 report rebuilt: exit=0 pages=8 overfull=0
+======================================================================
+  33/33 numeric claims match the data
+======================================================================
+ALL REPORT CLAIMS MATCH THE DATA
+verifying the instrumented curve run under /home/shuvo/NS3-project/ns-allinone-3.44/ns-3.44/contrib/ai/examples/MobiCom/twt/wifi6-twt-online/curves/results/runs
+  grid   ppo a2c dqn x eq1 x s42 = 3 cells
+  target 3328 decisions/run, hold=1
+
+  [PASS] GRID every promised cell has a manifest -- 3/3 present
+  [PASS] BUDGET every cell credited >= 3328 decisions -- min=3328
+  [PASS] HOLD every manifest records hold=1 -- 3 cells
+  [PASS] HOLD_ARITH decisions_done == agent_steps_done (exact at hold=1) -- 3 cells agree
+  [PASS] ENERGY_ROWS every cell logged one row per training episode -- a2c_eq1_s42=79, dqn_eq1_s42=79, ppo_eq1_s42=79
+  [PASS] ENERGY_UNITS per-episode energy within [40.0,800.0] J -- n=237 min=102.0 max=474.7 mean=240.9 J
+  [PASS] EPISODE_COUNT manifest episodes_done == rows in episodes.jsonl -- 3 cells agree
+  [PASS] SNAPSHOTS present, increasing, and ending at the final budget -- a2c_eq1_s42=6, dqn_eq1_s42=6, ppo_eq1_s42=6
+  [PASS] EVAL_COUNT every snapshot scored on all 50 reserved worlds -- 900/900 episodes
+  [PASS] EVAL_RESERVED seeds distinct and exactly the reserved range -- 900/900 episodes
+  [PASS] EVAL_MODEL every episode scored its OWN snapshot's weights -- 900/900 episodes
+  [PASS] EVAL_HOLD every episode scored at hold=1 -- 900/900 episodes
+  [PASS] EVAL_STEPS every episode ran 42 decisions -- 900/900 episodes
+  [PASS] FRESHNESS every score newer than the snapshot it scored -- 900/900 episodes
+  [PASS] OFFLINE_ANCHOR logging cost recomputed from the sealed data -- 101052 transitions, 2406 episodes, 499,176 J
+  [PASS] ISOLATION the published grid and the hold=10 arm are untouched -- parent 60 cells (want 60) / 3000 json (want 3000); hold10 9 cells (want 9) / 450 json (want 450)
+
+RESULT: ALL 16 CHECKS PASSED -- the curves are reportable
+2026-12-01 02:45:44 FINISHED

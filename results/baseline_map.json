@@ -1,0 +1,21 @@
+{
+  "_note": "The 9 Table I baseline arms, located 2026-11-17 by matching each directory's mean energy against the PUBLISHED Table I value to within 1 J, not by guessing from directory names. Paths are relative to the twt/ root and are READ ONLY. Every one carries `fairness`, so energy+throughput+fairness for all baselines needs no re-running.",
+  "_verified_against_table1": true,
+  "baselines": [
+    {"label": "No TWT, no OFDMA",          "E_J": 441.1, "dir": "wifi6-twt-ofdma-v2/results/final/main/notwt"},
+    {"label": "Static TWT",                "E_J": 173.3, "dir": "wifi6-twt-ofdma-v2/results/final/main/static_s11"},
+    {"label": "Static TWT + OFDMA",        "E_J": 282.2, "dir": "wifi6-twt-ofdma-v2/results/final/rows/r3_static_ofdma"},
+    {"label": "Random TWT",                "E_J": 171.1, "dir": "wifi6-twt-ofdma-v2/results/final/main/random"},
+    {"label": "Random TWT + OFDMA",        "E_J": 228.5, "dir": "wifi6-twt-ofdma-v2/results/final/rows/r5_random_ofdma"},
+    {"label": "OFDMA only, no TWT",        "E_J": 477.8, "dir": "wifi6-twt-ofdma-v2/results/final/rows/r6_ofdma_no_twt"},
+    {"label": "Random joint action",       "E_J": 198.8, "dir": "wifi6-twt-ofdma-v2/results/final/rows/r7_rand_no_twt"},
+    {"label": "Hand-designed, OFDMA on",   "E_J": 265.5, "dir": "wifi6-twt-ofdma-v2/results/final/heur2/eval_ofdma_on"},
+    {"label": "Hand-designed, free choice","E_J": 166.5, "dir": "wifi6-twt-ofdma-v2/results/final/heur2/eval_free",
+     "reference": true}
+  ],
+  "offline": {
+    "_note": "5 algorithms x 4 rewards. Eq.(1) rows come from the matched retrain; the 3 preset rows from the presets10 run. Both already in the release.",
+    "eq1":        "release-20261115/results/raw-evaluations/seeds10_matched",
+    "presets_dir": "release-20261115/results/raw-evaluations/presets10"
+  }
+}

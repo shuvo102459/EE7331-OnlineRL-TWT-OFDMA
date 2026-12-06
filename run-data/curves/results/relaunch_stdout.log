@@ -1,0 +1,29 @@
+2026-11-30 19:16:02 [curves] === STAGE 1: instrumented training, 3 cells in parallel ===
+2026-11-30 19:16:02 [curves] algos=[ppo a2c dqn] reward=eq1 seed=42 target=3328 snaps=640,1280,1920,2560,3200
+2026-11-30 19:16:02 [curves]   ppo: already trained -- skip
+2026-11-30 19:16:02 [curves]   dqn: already trained -- skip
+2026-11-30 19:16:02 [curves]   a2c: already trained -- skip
+2026-11-30 19:16:02 [curves] === STAGE 1 COMPLETE ===
+2026-11-30 19:16:02 [curves] === STAGE 2: evaluating every snapshot on seeds 90000-90049 ===
+2026-11-30 19:36:46 [curves]   launched 50 evaluations so far (latest ppo/ck03200/s90046)
+2026-11-30 19:58:01 [curves]   launched 100 evaluations so far (latest ppo/ck03328/s90046)
+2026-11-30 20:19:16 [curves]   launched 150 evaluations so far (latest a2c/ck00640/s90046)
+2026-11-30 20:41:36 [curves]   launched 200 evaluations so far (latest a2c/ck01280/s90046)
+2026-11-30 21:03:09 [curves]   launched 250 evaluations so far (latest a2c/ck01920/s90046)
+2026-11-30 21:24:29 [curves]   launched 300 evaluations so far (latest a2c/ck02560/s90046)
+2026-11-30 21:45:46 [curves]   launched 350 evaluations so far (latest a2c/ck03200/s90046)
+2026-11-30 22:06:44 [curves]   launched 400 evaluations so far (latest a2c/ck03330/s90046)
+2026-11-30 22:31:18 [curves]   launched 450 evaluations so far (latest dqn/ck00640/s90046)
+2026-11-30 23:07:04 [curves]   launched 500 evaluations so far (latest dqn/ck01280/s90046)
+2026-11-30 23:58:02 [curves]   launched 550 evaluations so far (latest dqn/ck01920/s90046)
+2026-12-01 00:52:18 [curves]   launched 600 evaluations so far (latest dqn/ck02560/s90046)
+2026-12-01 01:43:29 [curves]   launched 650 evaluations so far (latest dqn/ck03200/s90046)
+2026-12-01 02:37:00 [curves]   launched 700 evaluations so far (latest dqn/ck03328/s90046)
+2026-12-01 02:43:58 [curves] === STAGE 2 COMPLETE: launched 703 evaluation processes ===
+2026-12-01 02:43:58 [curves] evaluation json on disk: 900
+2026-12-01 02:43:58 [curves] === STAGE 3: gates ===
+2026-12-01 02:43:59 [curves] all gates passed
+2026-12-01 02:43:59 [curves] === STAGE 4: figures and table ===
+2026-12-01 02:44:03 [curves] wrote the figures
+2026-12-01 02:44:03 [curves] wrote results/table_online.tex
+2026-12-01 02:44:03 [curves] === CURVES COMPLETE ===
