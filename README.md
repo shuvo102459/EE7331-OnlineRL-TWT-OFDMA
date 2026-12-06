@@ -351,22 +351,24 @@ Four findings worth stating plainly:
 
 ## 8. The verification gates
 
-Four gates and a claim checker. They are not decoration — two of them changed
+Five gates and a claim checker. They are not decoration — two of them changed
 what this project was able to claim, and one of them caught a bug that would
 have invalidated everything.
 
 ```bash
-./run_all.sh --gates     # all four; no full training run, but see the timing note
+./run_all.sh --gates     # all five; no full training run, but see the timing note
 ```
 
 | Gate | What it proves | Why it blocks the pipeline |
 |---|---|---|
+| **0** | every file can import what it needs | this repository was published with `train_online.py` unable to import at all, while every check of the finished results stayed green |
 | **1** | the online reward reproduces the offline one, value for value | if it does not, the two halves optimise different objectives and no amount of careful evaluation repairs it |
 | **1b** | the same, for the three preset rewards | a preset that does not reproduce is a column that must not be reported |
 | **2** | the environment *is* the published MDP — determinism, state encoding, episode length, action decoding | an action-index mismatch leaves every number plausible and every conclusion wrong |
 | **3** | a budget that is not a whole number of episodes still terminates | this exact case livelocked the grid for 2.5 days |
 
-Gates 1 and 1b are arithmetic on stored arrays and finish in seconds. Gates 2
+Gate 0 reads every file and takes about a second. Gates 1 and 1b are
+arithmetic on stored arrays and also finish in seconds. Gates 2
 and 3 drive the real simulator -- Gate 2 replays episodes to prove the
 environment is the published MDP, Gate 3 runs a short training job to prove a
 non-episode-aligned budget terminates -- so allow tens of minutes for the pair,
@@ -381,6 +383,7 @@ failure exits 1 and stops the run.
 
 | Gate | Needs | Without it |
 |---|---|---|
+| 0 | nothing; it reads files rather than running them | always runs. Skips the handful of files needing gymnasium or stable-baselines3 and says which |
 | 1, 1b | the offline study's `.npz` datasets (several hundred MB) | exits 3 and names the path it searched; set `OFFLINE_DATASETS` to point at them |
 | 2 | the Python environment and the built ns-3 scenario | reports what is missing and how to install it |
 | 3 | the same, and it runs a short training job | as above |
@@ -485,7 +488,7 @@ they are the part most likely to be useful to someone else.
 .
 ├── README.md                       this file
 ├── README-reproduce.md             step-by-step reproduction
-├── CODE-GUIDE.md                   all 75 code files, in plain language
+├── CODE-GUIDE.md                   all 82 code files, in plain language
 ├── run_all.sh                      the one-stop pipeline
 ├── requirements.txt                pinned Python dependencies
 ├── twt-ofdma-online-simulation.cc  the ns-3 scenario (shared with the offline study)

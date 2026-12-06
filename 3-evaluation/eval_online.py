@@ -66,6 +66,21 @@ import time
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 
+# --- find the project's other code folders -------------------------------
+# This repository groups modules by role, so a sibling folder's module is not
+# importable by default. project_paths.py at the repository root is the single
+# place that knows the layout; this walks up to find it and lets it do the
+# work. See that file for why this is not done per-script.
+_d = os.path.dirname(os.path.abspath(__file__))
+while _d != os.path.dirname(_d) and not os.path.exists(
+        os.path.join(_d, "project_paths.py")):
+    _d = os.path.dirname(_d)
+if _d not in sys.path:
+    sys.path.insert(0, _d)
+import project_paths as _pp  # noqa: E402
+_pp.add_code_paths()
+# -------------------------------------------------------------------------
+
 EVAL_LO, EVAL_HI = 90000, 90050
 
 

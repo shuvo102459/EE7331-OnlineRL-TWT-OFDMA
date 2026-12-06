@@ -80,6 +80,11 @@ run_gate(){
 gates(){
   say "verification gates"
   SKIPPED=0
+  # Gate 0 first, because it is the cheapest and because the repository was
+  # once published with its own entry point unable to import. It reads every
+  # file rather than running it.
+  run_gate 6-verification/gate0_imports.py "Gate 0" \
+    "a file cannot import a module this repository already contains."
   run_gate 6-verification/gate1_reward_identity.py  "Gate 1" \
     "the online reward does not reproduce the offline one. Nothing downstream is comparable."
   run_gate 6-verification/gate1b_preset_identity.py "Gate 1b" \

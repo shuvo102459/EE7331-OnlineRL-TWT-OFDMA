@@ -1,12 +1,14 @@
 # Code guide
 
-Every one of the 79 code files in this repository, in pipeline order, with what it is and why it exists.
+Every one of the 82 code files in this repository, in pipeline order, with what it is and why it exists.
 
 Each file also carries this description as a banner at the top of itself, followed by the original engineering note recording the measurements and the bugs behind its design. If you are reading the code, you do not need this page — but if you want the shape of the project before you open anything, start here.
 
 ---
 
 ## The pipeline
+
+**[`project_paths.py`](project_paths.py)** — the single answer to "where does everything live?". Every script that needs a module from a sibling folder asks this, so the layout is written down once. Two copies of that answer had already drifted apart and produced a false alarm from the very gate meant to prevent false confidence.
 
 **[`run_all.sh`](run_all.sh)** — the whole study in one command, in dependency order: gates, training, evaluation, analysis, report. It is also the quickest way to find out what your machine can and cannot do, because every stage announces whether it ran or skipped and why. `--gates` runs just the verification gates; `--analysis` just rebuilds the tables and re-checks the report, which needs nothing but NumPy.
 
@@ -213,6 +215,10 @@ These are the files that decide whether the study is a comparison or a
 coincidence. Two of them changed what this project was able to claim.
 
 **[`check_report_claims.py`](6-verification/check_report_claims.py)** — re-derives every number printed in the report from the stored run data, and fails if any of them disagrees.
+
+**[`gate0_imports.py`](6-verification/gate0_imports.py)** — imports every Python file in the repository and fails if any of them cannot find a module that is sitting right there in the tree. It exists because this repository was published with its own entry point unable to import: grouping the files by role broke 26 cross-folder imports, `train_online.py` died instantly on a fresh clone, and every check of the finished results stayed green throughout.
+
+**[`_gate0_probe.py`](6-verification/_gate0_probe.py)** — the subprocess half of Gate 0. It truncates a file to its imports and runs only those, so the test is real without executing modules that write things. A gate must not modify the tree it is checking.
 
 **[`gate_paths.py`](6-verification/gate_paths.py)** — tells the gates where the project's modules and the offline datasets are. The gates were written when every module lived in one folder; this repository groups them by role, and each gate used to work the path out for itself, which is how three end up right and one stays broken.
 
