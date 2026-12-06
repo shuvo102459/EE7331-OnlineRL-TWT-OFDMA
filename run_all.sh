@@ -38,7 +38,9 @@
 #
 # ```bash
 # ./run_all.sh            # everything
-# ./run_all.sh --gates    # just the verification gates (minutes, no training)
+# ./run_all.sh --gates    # just the verification gates. Gates 1 and 1b are
+#                         # seconds; 2 and 3 drive the simulator, so allow
+#                         # tens of minutes. Both skip without it.
 # ./run_all.sh --analysis # just rebuild tables, figures and report (seconds)
 # ```
 # ---------------------------------------------------------------------------

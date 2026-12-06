@@ -6,6 +6,12 @@ Each file also carries this description as a banner at the top of itself, follow
 
 ---
 
+## The pipeline
+
+**[`run_all.sh`](run_all.sh)** — the whole study in one command, in dependency order: gates, training, evaluation, analysis, report. It is also the quickest way to find out what your machine can and cannot do, because every stage announces whether it ran or skipped and why. `--gates` runs just the verification gates; `--analysis` just rebuilds the tables and re-checks the report, which needs nothing but NumPy.
+
+---
+
 ## The MDP — the simulator as a learning environment
 
 These files define *the problem*. Together they turn the ns-3 simulator into

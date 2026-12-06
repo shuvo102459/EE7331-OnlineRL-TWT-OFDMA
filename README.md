@@ -340,7 +340,7 @@ what this project was able to claim, and one of them caught a bug that would
 have invalidated everything.
 
 ```bash
-./run_all.sh --gates     # all four, minutes, no training
+./run_all.sh --gates     # all four; no full training run, but see the timing note
 ```
 
 | Gate | What it proves | Why it blocks the pipeline |
@@ -349,6 +349,12 @@ have invalidated everything.
 | **1b** | the same, for the three preset rewards | a preset that does not reproduce is a column that must not be reported |
 | **2** | the environment *is* the published MDP — determinism, state encoding, episode length, action decoding | an action-index mismatch leaves every number plausible and every conclusion wrong |
 | **3** | a budget that is not a whole number of episodes still terminates | this exact case livelocked the grid for 2.5 days |
+
+Gates 1 and 1b are arithmetic on stored arrays and finish in seconds. Gates 2
+and 3 drive the real simulator -- Gate 2 replays episodes to prove the
+environment is the published MDP, Gate 3 runs a short training job to prove a
+non-episode-aligned budget terminates -- so allow tens of minutes for the pair,
+not minutes. On a clone without the simulator both skip immediately.
 
 #### What each gate needs, and what a skip means
 
