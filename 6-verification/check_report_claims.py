@@ -394,12 +394,27 @@ def entropy_checks():
         # the original project layout first, then in this repository's own
         # experiment folder, so the gate works from either tree.
         _GATEDIR = os.path.dirname(os.path.abspath(__file__))
-        for _c in (os.path.join(ONLINE, "seeds5"),
-                   os.path.join(_GATEDIR, "..", "4-experiments",
-                                "3-five-seed-confirmation")):
-            if os.path.exists(os.path.join(_c, "summarize_seeds5.py")):
+        _SS = "summarize_seeds5.py"
+        for _c in (
+            # the live project: the module sits with the run it summarises
+            os.path.join(ONLINE, "seeds5"),
+            # this repository, reached from the gate or from the data folder
+            os.path.join(_GATEDIR, "..", "4-experiments",
+                         "3-five-seed-confirmation"),
+            os.path.join(ONLINE, "..", "4-experiments",
+                         "3-five-seed-confirmation"),
+            # the submission folder, where code is grouped by role
+            os.path.join(_GATEDIR, "..", "2-code", "experiments", "4-seeds5"),
+            os.path.join(ONLINE, "..", "2-code", "experiments", "4-seeds5"),
+        ):
+            if os.path.exists(os.path.join(_c, _SS)):
                 sys.path.insert(0, os.path.abspath(_c))
                 break
+        else:
+            raise SystemExit(
+                "check_report_claims: cannot find %s, which this gate imports "
+                "rather than reimplementing so the paper and the check cannot "
+                "disagree. Put it on PYTHONPATH." % _SS)
         from summarize_seeds5 import load_cell as _lc, score as _sc
 
         def _dir(arm, s):
