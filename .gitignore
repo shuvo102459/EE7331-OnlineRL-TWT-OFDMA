@@ -50,6 +50,14 @@ report/extended-version/*.synctex.gz
 !report/report.pdf
 !report/extended-version/report-extended.pdf
 
+# ---------------------------------------------------- scratch output of a gate
+# Gate 3 proves that a budget which is not a whole number of episodes still
+# terminates, and the only way to prove that is to run a short training job.
+# It writes its output here. That is scratch, not evidence -- so running
+# `./run_all.sh --gates` on a fresh clone must not leave the working tree
+# looking modified. It did, before this entry.
+results/gate3_nonaligned/
+
 # ----------------------------------------------------------- editor / OS cruft
 .DS_Store
 .vscode/

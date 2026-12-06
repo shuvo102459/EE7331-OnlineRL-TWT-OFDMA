@@ -388,6 +388,9 @@ failure exits 1 and stops the run.
 | 2 | the Python environment and the built ns-3 scenario | reports what is missing and how to install it |
 | 3 | the same, and it runs a short training job | as above |
 
+Gate 3's training job writes to `results/gate3_nonaligned/`, which is in
+`.gitignore` — running the gates does not leave your clone looking modified.
+
 None of them is needed to check the report. `bash report/verify.sh` reads only
 the frozen data committed here.
 
