@@ -98,7 +98,30 @@ import os
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-DEFAULT_CONSTANTS = os.path.join(HERE, "..", "data", "reward_constants.json")
+
+
+def _find_constants():
+    """Locate reward_constants.json.
+
+    It was `data/reward_constants.json` in the live project and is
+    `results/reward_constants.json` in this repository, where the generated
+    artefacts are grouped together. Both are checked, plus whatever
+    REWARD_CONSTANTS points at, so the module works in either tree. The
+    returned path may not exist: callers that need the file say so themselves,
+    with a better message than an open() traceback.
+    """
+    env = os.environ.get("REWARD_CONSTANTS")
+    if env:
+        return env
+    cands = (os.path.join(HERE, "..", "data", "reward_constants.json"),
+             os.path.join(HERE, "..", "results", "reward_constants.json"))
+    for c in cands:
+        if os.path.exists(c):
+            return c
+    return cands[0]
+
+
+DEFAULT_CONSTANTS = _find_constants()
 
 # Layout of the 130-d state, identical to build_energy_v2.py:60-62.
 N_STA = 16

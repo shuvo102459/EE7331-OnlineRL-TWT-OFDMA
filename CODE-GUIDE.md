@@ -1,6 +1,6 @@
 # Code guide
 
-Every one of the 76 code files in this repository, in pipeline order, with what it is and why it exists.
+Every one of the 79 code files in this repository, in pipeline order, with what it is and why it exists.
 
 Each file also carries this description as a banner at the top of itself, followed by the original engineering note recording the measurements and the bugs behind its design. If you are reading the code, you do not need this page — but if you want the shape of the project before you open anything, start here.
 
@@ -195,12 +195,20 @@ the same value in a figure have one origin.
 
 ---
 
+**[`paths.py`](5-analysis/paths.py)** — works out where the comparison data is, once, so the analysis scripts cannot disagree about it. The data sits in a different place in a clone of this repository than it did in the live project.
+
+**[`sync_to_report.sh`](5-analysis/sync_to_report.sh)** — copies the generated tables and figures into `report/`, so the report never holds a number anyone typed.
+
+---
+
 ## Verification — the gates that can stop the project
 
 These are the files that decide whether the study is a comparison or a
 coincidence. Two of them changed what this project was able to claim.
 
 **[`check_report_claims.py`](6-verification/check_report_claims.py)** — re-derives every number printed in the report from the stored run data, and fails if any of them disagrees.
+
+**[`gate_paths.py`](6-verification/gate_paths.py)** — tells the gates where the project's modules and the offline datasets are. The gates were written when every module lived in one folder; this repository groups them by role, and each gate used to work the path out for itself, which is how three end up right and one stays broken.
 
 **[`gate1_reward_identity.py`](6-verification/gate1_reward_identity.py)** — proves the online reward function reproduces, exactly, the reward every offline policy was trained on. Nothing else runs until it passes.
 
@@ -214,11 +222,13 @@ coincidence. Two of them changed what this project was able to claim.
 
 ---
 
-## The simulator
+## The simulator and its Python binding
 
 **[`twt-ofdma-online-simulation.cc`](twt-ofdma-online-simulation.cc)** — the ns-3 scenario: the 802.11ax network, its TWT schedules and OFDMA allocation, and the shared-memory bridge the Python side drives it through.
 
-This is the one file in the repository without a plain-language banner, on
+**[`scenario4_py_binding.cc`](1-environment/vendor/scenario4_py_binding.cc)** — the pybind11 module that lets Python read and write the two shared-memory structs the scenario exposes. Training cannot start without it: `scenario4_collect.py` imports it by name, and an import error here looks like a missing Python package rather than a missing build target. `CMakeLists.txt` builds it into `1-environment/vendor/`, which is the first directory on the path that module searches.
+
+These are the two files in the repository without a plain-language banner, on
 purpose. It is byte-identical to the simulator the offline half of the study
 used, and that identity is the thing that makes the two halves comparable — so
 it is shipped exactly as it was compiled, down to the md5, rather than improved
@@ -254,7 +264,7 @@ Every code file opens with the same four-part banner:
 # ## How to run it           a command you can paste
 ```
 
-One file, the ns-3 scenario, deliberately has no banner; the section above
-says why.
+Two files, both C++ and both shipped byte-identical to the copies the results
+were produced with, deliberately have no banner; the section above says why.
 
 Below the banner is the file's original engineering note. Those notes are terser and more technical, and they are kept deliberately: they record what was measured, what broke, and why a decision went the way it did. Where a note contradicts the banner above it, the note is the older text and the banner is current.

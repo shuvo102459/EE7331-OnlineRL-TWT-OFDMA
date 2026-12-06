@@ -75,10 +75,48 @@ TABLE = os.path.join(BASE, "results", "tables", "table_all_s5_round_3328.json")
 COMPARE = os.path.join(BASE, "comparison", "results", "comparison_17.json")
 DATASETS = os.path.join(os.path.dirname(BASE), "release-20261115",
                         "data", "datasets")
-SKILL = ("/home/shuvo/.claude/skills/synced/"
-         "1b1bde05-ce8f-4e90-a3d6-ff85a404c902_"
-         "1f05eca2-4370-4ebc-bc22-9901657b4721/journal-figures/scripts")
-sys.path.insert(0, SKILL)
+
+# ---------------------------------------------------------------------------
+# Finding the figure-styling helper.
+#
+# These plots are styled by `fig_helpers.py`, which sets the journal's fonts,
+# embeds them as TrueType, and writes the vector PDF, the 600 dpi TIFF and the
+# source-data workbook together. It is a local tool, not a PyPI package, so the
+# path to it cannot be pinned in requirements.txt.
+#
+# Point FIG_HELPERS_DIR at the directory containing fig_helpers.py to
+# regenerate the figures. If you only want to *read* the figures, you do not
+# need it at all: the built PDF, TIFF and PNG of every figure are committed
+# under figures/ and report/figures/.
+# ---------------------------------------------------------------------------
+def _add_fig_helpers_to_path():
+    import os as _os
+    import sys as _sys
+    cands = [c for c in (
+        _os.environ.get("FIG_HELPERS_DIR"),
+        _os.path.join(_os.path.dirname(_os.path.abspath(__file__)),
+                      "fig_helpers"),
+    ) if c]
+    for c in cands:
+        if _os.path.exists(_os.path.join(c, "fig_helpers.py")):
+            _sys.path.insert(0, c)
+            return
+    raise SystemExit(
+        "\n".join((
+            "Cannot find fig_helpers.py, which styles and exports the figures.",
+            "",
+            "This script REGENERATES the figures. The figures themselves are",
+            "already committed -- see figures/ and report/figures/ -- so if you",
+            "are reproducing the report rather than redrawing it, you do not",
+            "need this step.",
+            "",
+            "To redraw them, set the directory holding fig_helpers.py:",
+            "    FIG_HELPERS_DIR=/path/to/journal-figures/scripts \\",
+            "        python3 " + __file__,
+        )))
+
+
+_add_fig_helpers_to_path()
 from fig_helpers import (MM, save_figure, save_source_data,       # noqa: E402
                          set_journal_style)
 

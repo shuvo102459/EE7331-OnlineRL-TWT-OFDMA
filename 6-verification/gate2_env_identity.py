@@ -63,8 +63,12 @@ import sys
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-CODE = os.path.join(HERE, "..", "code")
-sys.path.insert(0, CODE)
+# Where the modules live depends on the layout; gate_paths.py decides, once,
+# for all four gates. See that file.
+sys.path.insert(0, HERE)
+import gate_paths  # noqa: E402
+gate_paths.add_code_paths()
+CODE = os.path.join(gate_paths.repo_root(), "1-environment")
 
 from online_reward import OnlineReward                 # noqa: E402
 from twt_online_env import TwtOnlineEnv                # noqa: E402

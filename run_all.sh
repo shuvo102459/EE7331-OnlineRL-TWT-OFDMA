@@ -52,13 +52,46 @@ die(){ printf '\nSTOPPED: %s\n' "$*" >&2; exit 1; }
 
 # The gates come first and they are allowed to stop the run. That ordering is
 # the whole point: each one proves a property that every later stage assumes.
+# A gate has three outcomes, not two, and conflating them is how a clone of
+# this repository looks broken when it is merely incomplete:
+#
+#   0  the property holds
+#   3  the inputs this gate needs are not on this machine  -> skip, say why
+#   *  the property does NOT hold                          -> stop the run
+#
+# Exit 3 is defined in 6-verification/gate_paths.py. Gates 1 and 1b need the
+# offline study's datasets, which are hundreds of megabytes and are not
+# shipped here; without them there is nothing to compare against, which is a
+# different thing from a failed comparison.
+run_gate(){
+  local script="$1" name="$2" why="$3"
+  $PY "$script"
+  local rc=$?
+  case "$rc" in
+    0) return 0 ;;
+    3) printf '  %s SKIPPED -- its inputs are not on this machine\n' "$name"
+       SKIPPED=$((SKIPPED + 1)); return 0 ;;
+    *) die "$name failed: $why" ;;
+  esac
+}
+
 gates(){
   say "verification gates"
-  $PY 6-verification/gate1_reward_identity.py  || die "Gate 1 failed: the online reward does not reproduce the offline one. Nothing downstream is comparable."
-  $PY 6-verification/gate1b_preset_identity.py || die "Gate 1b failed: a preset reward does not reproduce its stored array."
-  $PY 6-verification/gate2_env_identity.py     || die "Gate 2 failed: the environment is not the MDP the published results came from."
-  $PY 6-verification/gate3_nonaligned_target.py|| die "Gate 3 failed: a budget that is not a whole number of episodes does not terminate."
-  echo "all gates passed"
+  SKIPPED=0
+  run_gate 6-verification/gate1_reward_identity.py  "Gate 1" \
+    "the online reward does not reproduce the offline one. Nothing downstream is comparable."
+  run_gate 6-verification/gate1b_preset_identity.py "Gate 1b" \
+    "a preset reward does not reproduce its stored array."
+  run_gate 6-verification/gate2_env_identity.py     "Gate 2" \
+    "the environment is not the MDP the published results came from."
+  run_gate 6-verification/gate3_nonaligned_target.py "Gate 3" \
+    "a budget that is not a whole number of episodes does not terminate."
+  if [ "$SKIPPED" -gt 0 ]; then
+    echo "gates: $SKIPPED skipped for missing inputs, none failed"
+    echo "       the report can still be checked: bash report/verify.sh"
+  else
+    echo "all gates passed"
+  fi
 }
 
 analysis(){
@@ -67,8 +100,12 @@ analysis(){
   ( cd report && latexmk -pdf -interaction=nonstopmode report.tex >/dev/null 2>&1 ) \
     || echo "note: LaTeX not available, skipping the PDF rebuild"
   say "checking every number in the report against the data"
-  CLAIMS_REPORT_DIR="$HERE/report" CLAIMS_DATA_DIR="$HERE/results" \
-    $PY 6-verification/check_report_claims.py || die "a number in the report no longer matches the data"
+  # Via verify.sh, which knows where the frozen run data is. Setting the two
+  # environment variables here by hand got it wrong once: the checker wants the
+  # directory that *contains* results/comparison_17.json, not the results
+  # directory itself, and the mistake only shows up as a file-not-found at the
+  # very end of a long run.
+  bash report/verify.sh || die "a number in the report no longer matches the data"
 }
 
 case "${1:-all}" in

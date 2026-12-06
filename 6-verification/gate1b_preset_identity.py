@@ -40,11 +40,17 @@ import os, sys
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, os.path.join(HERE, "..", "code"))
+# Where the modules live depends on the layout; gate_paths.py decides, once,
+# for all four gates. See that file.
+sys.path.insert(0, HERE)
+import gate_paths  # noqa: E402
+gate_paths.add_code_paths()
 from reward_presets import PRESETS, PresetReward          # noqa: E402
 
-DATA = os.path.abspath(os.path.join(
-    HERE, "..", "..", "release-20261115", "data", "datasets"))
+# See gate_paths.require_offline_datasets: found by walking up, overridable
+# with OFFLINE_DATASETS, and a clean exit 3 when absent rather than a wall of
+# "missing file" lines.
+DATA = gate_paths.require_offline_datasets("gate1b_preset_identity.py")
 TOL = 1e-5            # float32 component storage, as in Gate 1
 rc = 0
 

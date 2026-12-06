@@ -60,13 +60,19 @@ import sys
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, os.path.join(HERE, "..", "code"))
+# Where the modules live depends on the layout; gate_paths.py decides, once,
+# for all four gates. See that file.
+sys.path.insert(0, HERE)
+import gate_paths  # noqa: E402
+gate_paths.add_code_paths()
 from online_reward import OnlineReward, total_energy  # noqa: E402
 
 _tot = total_energy
 
-TWT = os.path.abspath(os.path.join(HERE, "..", ".."))
-DATA = os.path.join(TWT, "release-20261115", "data", "datasets")
+# gate_paths walks up until it finds the offline datasets, and exits with a
+# clear message if they are not on this machine. The old hard-coded "two
+# directories up" was right in the live project and wrong in this repository.
+DATA = gate_paths.require_offline_datasets("gate1_reward_identity.py")
 TRAIN = os.path.join(DATA, "matched_stat_e2.npz")
 HOLDOUT = os.path.join(DATA, "matched_stat_e2_holdout.npz")
 

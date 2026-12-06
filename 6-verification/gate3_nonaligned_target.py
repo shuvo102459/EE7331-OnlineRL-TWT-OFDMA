@@ -72,14 +72,54 @@ def check(name, ok, detail=""):
           flush=True)
 
 
+def prerequisites_present(py, trainer):
+    """True when this machine can actually run a training job.
+
+    Checked up front and on purpose. Without it, a missing gymnasium showed up
+    as "[FAIL] trainer exited 0" followed by every later check failing too --
+    eight lines of red that say the livelock fix is broken, when all they mean
+    is that the dependencies are not installed. Exit 3 is this project's code
+    for "the inputs are not here"; run_all.sh skips on it and stops on 1.
+    """
+    if not os.path.exists(trainer):
+        return False, "cannot find train_online.py"
+    probe = subprocess.run(
+        [py, "-c", "import gymnasium, stable_baselines3"],
+        capture_output=True, text=True)
+    if probe.returncode:
+        return False, "gymnasium / stable-baselines3 not installed for " + py
+    return True, ""
+
+
 def main():
     assert TARGET % EPISODE, "the gate is pointless if TARGET is episode-aligned"
     if os.path.isdir(OUT):
         shutil.rmtree(OUT)
     os.makedirs(OUT)
 
-    cmd = [os.path.join(HERE, "venv", "bin", "python"),
-           os.path.join(HERE, "code", "train_online.py"),
+    # The interpreter: the project venv if it was made, otherwise whatever is
+    # running this gate. And train_online.py lives in 2-training/ here, not in
+    # the live project's single code/ folder.
+    venv_py = os.path.join(HERE, "venv", "bin", "python")
+    py = venv_py if os.path.exists(venv_py) else sys.executable
+    trainer = os.path.join(HERE, "2-training", "train_online.py")
+    if not os.path.exists(trainer):
+        trainer = os.path.join(HERE, "code", "train_online.py")
+    ok, why = prerequisites_present(py, trainer)
+    if not ok:
+        sys.stderr.write(
+            "\nGate 3 needs a working training environment: %s\n\n"
+            "From the repository root:\n"
+            "    python3 -m venv venv\n"
+            "    ./venv/bin/pip install -r requirements.txt\n"
+            "and build the ns-3 scenario and ns3ai_scenario4_py -- see\n"
+            "README.md section 2.\n\n"
+            "This gate re-proves a livelock fix by running a short training\n"
+            "job; it is not needed to check any number in the report:\n"
+            "    bash report/verify.sh\n" % why)
+        sys.exit(3)
+
+    cmd = [py, trainer,
            "--algo", "a2c", "--reward", "eq1", "--seed", "42",
            "--target-decisions", str(TARGET), "--hold", "1",
            "--outdir", OUT, "--worker", "91", "--no-build"]

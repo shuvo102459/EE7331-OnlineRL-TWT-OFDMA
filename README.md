@@ -114,6 +114,37 @@ cp twt-ofdma-online-simulation.cc \
 cd $NS3 && ./ns3 build scenario4_rl_twt_ofdma
 ```
 
+#### You also need the Python binding
+
+This is the step that is easy to miss, because skipping it produces an error
+that looks like a missing Python package rather than a missing build target:
+
+```
+ModuleNotFoundError: No module named 'ns3ai_scenario4_py'
+```
+
+The agent does not talk to the simulator over a socket. It shares memory with
+it, through two C++ structs, and `ns3ai_scenario4_py` is the pybind11 module
+that maps those structs into Python. Its source is
+[`1-environment/vendor/scenario4_py_binding.cc`](1-environment/vendor/scenario4_py_binding.cc)
+and [`CMakeLists.txt`](CMakeLists.txt) builds it:
+
+```bash
+# add one line to the CMakeLists.txt in the twt examples directory:
+#     add_subdirectory(EE7331-OnlineRL-TWT-OFDMA)
+cd $NS3 && ./ns3 build ns3ai_scenario4_py
+```
+
+The `.so` is written into `1-environment/vendor/`, which is the first directory
+the loader searches, so nothing needs to be installed or put on a path
+afterwards.
+
+One warning that is worth repeating from the code: the binding and the scenario
+each declare their shared struct from their own compile-time station count.
+Nothing checks at runtime that the two agree. If they disagree the shared
+segment is read at the wrong stride, every observation is quietly wrong, and the
+run still reports success. Rebuild both together, never one alone.
+
 ### Python
 
 Python 3.11, in a virtual environment:
@@ -143,8 +174,11 @@ python3 -m venv venv && ./venv/bin/pip install -r requirements.txt
 # 3. check the plumbing: one episode, end to end (~2 minutes)
 ./venv/bin/python 1-environment/one_episode.py --seed 100 --reward eq1
 
-# 4. rebuild every table and figure from the frozen data (seconds, no simulator)
-./5-analysis/run_comparison.sh
+# 4. rebuild the tables from the frozen data and re-check the report
+#    (seconds, no simulator). Redrawing the figures needs a local plotting
+#    helper, so that stage reports itself skipped and the committed figure
+#    PDFs are left in place; see section 8.
+bash 5-analysis/run_comparison.sh
 
 # 5. confirm every number in the report matches the data
 bash report/verify.sh
@@ -162,8 +196,23 @@ python3 -m pip install numpy        # the only thing step 5 needs
 bash report/verify.sh               # -> 140/140 numeric claims match the data
 ```
 
-Only steps 3 and the full pipeline need the simulator, because only they
+Only step 3 and the full pipeline need the simulator, because only they
 generate *new* data.
+
+Two stages announce themselves as skipped on a fresh clone, and neither means
+anything is broken:
+
+- **the identity gate and the reduction step**, because they rebuild
+  `comparison_17.json` from roughly 3,700 raw per-episode evaluation files,
+  including the offline study's. Those are gigabytes and are not shipped; the
+  frozen json they produced is.
+- **redrawing the figures**, because the plotting helper that styles and
+  exports them is a local tool rather than a PyPI package. Set
+  `FIG_HELPERS_DIR` if you have it. The built PDF, TIFF and PNG of every figure
+  are committed either way.
+
+Everything the report is actually built from survives both skips, which is why
+all 140 of its numbers still check out.
 
 To reproduce the study from scratch — days of simulator time, resumable at any
 point — see **[README-reproduce.md](README-reproduce.md)**.
@@ -300,6 +349,22 @@ have invalidated everything.
 | **1b** | the same, for the three preset rewards | a preset that does not reproduce is a column that must not be reported |
 | **2** | the environment *is* the published MDP — determinism, state encoding, episode length, action decoding | an action-index mismatch leaves every number plausible and every conclusion wrong |
 | **3** | a budget that is not a whole number of episodes still terminates | this exact case livelocked the grid for 2.5 days |
+
+#### What each gate needs, and what a skip means
+
+The gates compare this study against the offline one, so some of them need
+inputs that are not in this repository. They say so and exit with status 3,
+which `run_all.sh` treats as a skip rather than a failure — a real identity
+failure exits 1 and stops the run.
+
+| Gate | Needs | Without it |
+|---|---|---|
+| 1, 1b | the offline study's `.npz` datasets (several hundred MB) | exits 3 and names the path it searched; set `OFFLINE_DATASETS` to point at them |
+| 2 | the Python environment and the built ns-3 scenario | reports what is missing and how to install it |
+| 3 | the same, and it runs a short training job | as above |
+
+None of them is needed to check the report. `bash report/verify.sh` reads only
+the frozen data committed here.
 
 [`check_report_claims.py`](6-verification/check_report_claims.py) then
 re-derives **all 140 numeric claims** in the report from the stored data. You

@@ -115,7 +115,20 @@ try:
     import gymnasium as gym
     from gymnasium import spaces
 except ImportError:                                    # pragma: no cover
-    raise SystemExit("gymnasium is required: use wifi6-twt-online/venv/bin/python")
+    # Exit 3, not 1. Throughout this project 1 means "the thing we checked is
+    # wrong" and 3 means "the thing we needed is not on this machine";
+    # run_all.sh skips on 3 and stops on 1. Exiting 1 here made a plain
+    # missing dependency look like a failed environment-identity proof.
+    sys.stderr.write(
+        "gymnasium is required and is not installed.\n\n"
+        "From the repository root:\n"
+        "    python3 -m venv venv\n"
+        "    ./venv/bin/pip install -r requirements.txt\n"
+        "then run this with ./venv/bin/python.\n\n"
+        "Only training and the environment gate need it. Rebuilding the\n"
+        "tables and checking every number in the report do not:\n"
+        "    bash report/verify.sh\n")
+    sys.exit(3)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
