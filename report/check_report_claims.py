@@ -774,10 +774,10 @@ for name, printed, actual, dp in CHECKS:
 # masked by the correct value elsewhere in the report.
 abstract = re.search(r"\\begin\{abstract\}(.*?)\\end\{abstract\}", PROSE, re.S)
 headline = re.search(
-    r"A2C reaches\s+(?P<a2c>\d+\.\d+)~J/Mb/s,\s+"
-    r"(?P<controller_gap>\d+\.\d+)\\% better than the hand-designed\s+"
-    r"controller and\s+(?P<iql_gap>\d+\.\d+)\\% above IQL,\s+"
-    r"the best offline method\s+\((?P<iql>\d+\.\d+)~J/Mb/s\)",
+    r"At the initial budget, A2C reaches\s+(?P<a2c>\d+\.\d+)~J/Mb/s\.\s+"
+    r"This is\s+(?P<controller_gap>\d+\.\d+)\\% less\s+"
+    r"energy per unit of throughput than the hand-designed controller and\s+"
+    r"(?P<iql_gap>\d+\.\d+)\\% more than IQL\s+\((?P<iql>\d+\.\d+)~J/Mb/s\)",
     abstract.group(1) if abstract else "",
 )
 if not headline:

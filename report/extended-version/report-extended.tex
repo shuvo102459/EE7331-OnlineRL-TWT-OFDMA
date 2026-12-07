@@ -47,11 +47,12 @@ We compare online and offline reinforcement learning for joint Target Wake
 Time (TWT) and uplink orthogonal frequency division multiple access (OFDMA)
 control in an IEEE 802.11ax simulation. We train three online algorithms with a target of 3{,}328 decisions per run. The offline policies use 85{,}890 logged
 training transitions. All policies are scored on 50 held-out worlds.
-A2C reaches 5.64~J/Mb/s, 34.9\% better than the hand-designed
-controller and 14.8\% above IQL, the best offline method (4.91~J/Mb/s).
-One instrumented A2C run used 12.8~kJ of exploration. Logging the offline
-dataset used 499~kJ. Each A2C fit used one fixed action with OFDMA off, and
-the selected TWT schedule varied across seeds. At four times the initial
+At the initial budget, A2C reaches 5.64~J/Mb/s. This is 34.9\% less
+energy per unit of throughput than the hand-designed controller and
+14.8\% more than IQL (4.91~J/Mb/s), the best offline method.
+The instrumented A2C run used 12.8~kJ of exploration, and offline logging
+used 499~kJ. Each of the five initial A2C fits used one fixed action with
+OFDMA off, with different TWT schedules across seeds. At four times the initial
 budget, two of five A2C fits at the original entropy coefficient and all five
 fits at the higher coefficient beat IQL. Coarser action timing worsened the
 A2C score to 7.90~J/Mb/s while reducing the number of optimizer updates.
@@ -415,8 +416,9 @@ partial episodes at the end of a run.
 
 Table~\ref{tab:all17} compares nine baselines, five offline methods and
 three online methods on the same 50 worlds. The energy and throughput columns
-explain the efficiency ratio. The delay and violation columns show whether
-an efficient configuration still meets the delay budget. In
+explain the efficiency ratio. A delay violation is a decision with mean station queue delay above
+3{,}000~ms. The delay and violation columns show how often efficient
+configurations miss this budget. In
 Fig.~\ref{fig:compare}, A2C has the lowest energy per throughput among the
 online methods and the highest mean fairness among the 17 scenarios. The
 horizontal intervals describe variation across evaluation worlds.
@@ -653,6 +655,9 @@ Schedule 17 with assignment 6 reproduced the lowest learned score
 (4.4093~J/Mb/s). It ranked seventh out of 24 candidates in the
 eight-world round, which retained six. The one-world screen produced
 179 distinct energy and throughput pairs among the 380 actions.
+The winner's score uses the same 50 worlds that ranked the finalists.
+Earlier rounds used subsets of these worlds. The search winner still
+needs independent evaluation.
 
 \subsection{Experimental failures}
 \label{sec:fail}
@@ -716,21 +721,18 @@ range using more simulator energy than the instrumented online run. In
 addition, A2C used less energy and delivered higher throughput than the
 hand-designed controller under the same evaluation protocol.
 
-The offline policies used a larger training set with stationary traffic
-and coarser action holds. The common scoring protocol controls evaluation,
-but these training differences remain. In the ablation, A2C worsened by
-39.2\% with longer holds and fewer updates. The experiment measures
-their combined effect. It leaves the effect of action timing at a
-fixed optimizer budget open.
+The offline policies used more data, stationary traffic, and longer
+action holds. A2C's score worsened by 39.2\% when longer holds also reduced
+the number of updates. The effect of changing the hold at a fixed update
+count remains open.
 
 \subsection{Limitations}
 
-The nominal action space contains 760 actions. In the OFDMA-off subset,
-group assignments 11 and 18 yielded identical results on all 50 worlds
-at schedules 17, 18 and 19. On the initial screening world, all 19 group
-assignments gave one outcome within each of schedules 0 to 4. We did not
-screen the OFDMA-on subset. The state also omits the device class assigned
-to each station, which limits what the policies can infer about demand.
+Of the 760 actions, we screened only those with OFDMA off. Assignments
+11 and 18 gave identical results across 50 worlds for schedules 17, 18,
+and 19. On the first search world, all 19 assignments yielded the same
+outcome within each of schedules 0 to 4. Device class is absent from the
+state, limiting what the policies can infer about demand.
 
 Online training varied network initialization and action sampling while
 keeping the world sequence fixed across seeds. The five-seed spread
@@ -739,12 +741,9 @@ PPO scored 6.15~J/Mb/s on a retraining run at seed 42, compared with
 19.04 originally and a range of 8.89 to 19.04 across the initial five
 fits. The seed 42 A2C run repeated its score of 5.679, and the
 five-seed control at the initial budget repeated the main A2C row
-on all 50 worlds. DQN repeated its seed 42 score within 0.3\%. The
-repeated A2C control uses the same conditions as the original and
-provides a reproducibility check. Two main A2C fits had different saved
-weights but identical energy and throughput on all 50 worlds. Both
-settled on the same schedule, so part of the observed seed agreement
-comes from repeated evaluation of that operating point.
+on all 50 worlds. DQN repeated its seed 42 score within 0.3\%. Two main
+A2C fits with different weights chose the same schedule and gave identical
+energy and throughput on all 50 worlds.
 
 \subsection{Project reflection}
 
@@ -775,26 +774,23 @@ all five A2C runs scored below IQL. The headline A2C fits converged to
 fixed actions. Longer action holds increased A2C energy per throughput and reduced
 the number of optimizer updates.
 
-A comparison with an offline subset matched to the online interaction
-budget would help separate the effects of sample count and acquisition
-method. Further experiments could vary the hold interval at a fixed
-update count, include a queue-aware adaptive scheduler, and measure
-trigger frames to distinguish OFDMA configuration from radio use.
+Future work could match offline and online sample counts, vary holds
+at a fixed update count, compare with a queue-aware scheduler, and
+count trigger frames to measure OFDMA use.
 
 \section*{Reproducibility}
 
-The project repository~\cite{projectrepo} contains the code, configurations,
-and frozen evaluation data. Run \texttt{bash report/verify.sh} from its root
-to check the reported values. Plotting and simulator checks require the
-plotting helper and original ns-3 inputs, respectively.
+The repository~\cite{projectrepo} contains the code, settings, and
+archived data. Run \texttt{bash report/verify.sh} to verify the values.
+Redrawing plots and running ns-3 checks require external inputs.
 
 \section*{AI Acknowledgment}
 
-The author carried out the project and made the technical decisions.
-AI assistance, including OpenAI Codex, helped refine the writing, editing,
-and concept review and supported coding, debugging, and environment setup.
-The author reviewed the text and code and takes responsibility for the
-methods, results, and final report.
+Ahmed Selim Anwar carried out the online RL course project using the
+group's earlier simulator, dataset, offline policies, and baseline.
+AI assistance, including OpenAI Codex, supported writing, editing, concept
+review, coding, debugging, and environment setup. Anwar made the technical
+decisions, reviewed the work, and takes responsibility for the final report.
 
 \begin{thebibliography}{99}
 \footnotesize
@@ -807,7 +803,8 @@ doi:10.3906/elk-2005-218.
 \bibitem{tasper}
 F.~Busacca, C.~Puligheddu, F.~Raviglione \emph{et al.}, ``Target wake time
 scheduling for time-sensitive and energy-efficient Wi-Fi networks,''
-\emph{IEEE Trans. Mobile Comput.}, 2025, doi:10.1109/TMC.2025.3617324.
+\emph{IEEE Trans. Mobile Comput.}, vol.~25, no.~3, pp.~3469--3487, 2026,
+doi:10.1109/TMC.2025.3617324.
 
 \bibitem{timely}
 R.~Roy \emph{et al.}, ``Maximization of timely throughput with target wake time

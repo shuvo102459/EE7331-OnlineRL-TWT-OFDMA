@@ -6,6 +6,8 @@ and uplink OFDMA scheduling in IEEE 802.11ax.
 ## Start here
 
 1. Read the [final report](report/extended-version/report-extended.pdf).
+   [The PDF at the original path](report/report.pdf) is the same final report.
+   The editable final source is in `report/extended-version/`.
 2. From this repository, run `bash report/verify.sh` with Python and NumPy.
    The checker compares predefined values with stored results and verifies the
    headline A2C/controller/IQL figures in the abstract.

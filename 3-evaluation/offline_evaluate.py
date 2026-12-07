@@ -1,45 +1,23 @@
 #!/usr/bin/env python3
-# ---------------------------------------------------------------------------
 # # offline_evaluate.py
 #
-# **What it is:** the published evaluation routine, copied unchanged -- the
-# single scorer both halves of the study share.
+# ## Purpose
+# Score baseline and learned policies using the same ns-3 evaluator.
 #
-# ## Why this file exists
+# ## Connections
+# Gets observations and decodes actions through `scenario4_collect.py`.
+# The training environment reuses its episode loop. The online and static
+# evaluation scripts call it to score saved policies or fixed actions.
 #
-# Everything in the results table, learned or not, online or offline, is
-# measured by the `run_episode` function in this file. Keeping one
-# byte-identical copy is what lets the report claim that all seventeen
-# scenarios were scored by the same code.
+# ## Expected result
+# One record per world with station energy, throughput, fairness, delay,
+# and action use. A delay violation occurs when mean station queue delay
+# exceeds 3,000 ms in a decision.
 #
-# Treat it as read-only. It also supplies the loop that `twt_online_env.py`
-# inverts to create the training environment, so editing it would change
-# the training problem and the measurement at the same time.
-#
-# *Below this banner is the file's original engineering note. It is kept
-#  because it records the measurements and the bugs behind each decision.*
-# ## What it reads, and what it writes
-#
-# - **Reads** a policy -- a baseline name, or a learned checkpoint -- and talks
-#   to ns-3 through the vendored bridge.
-# - **Writes** nothing itself; its caller captures the result.
-# - **Used by** `twt_online_env.py`, `eval_online.py`, `eval_static.py` and
-#   `verify_identity.py`.
-#
-# **This is the offline study's scorer, vendored unchanged**, and that is the
-# single most important fact about the comparison: every one of the seventeen
-# scenarios is scored by this same code. A separate online scorer, however
-# carefully written, would make the headline number meaningless.
-#
-#
-# ## How to run it
-#
-# Usually imported. To score one baseline directly:
-#
-# ```bash
-# python3 3-evaluation/offline_evaluate.py --policy handdesigned --seed 90000
-# ```
-# ---------------------------------------------------------------------------
+# ## Invocation notes
+# Import `run_episode` or run a baseline from the repository root:
+# `python3 3-evaluation/offline_evaluate.py --policy fixed:0:0:0 --seeds 90000`.
+# The implementation below preserves the offline study's scorer.
 
 """Evaluate a policy in ns-3 and report the metrics the paper's claims rest on.
 
