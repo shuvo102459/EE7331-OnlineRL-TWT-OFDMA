@@ -17,6 +17,17 @@
 # project is therefore built from independent processes, and this check
 # uses the same shape so that it measures something we actually run.
 #
+# ## What it reads, and what it writes
+#
+# - **Reads** nothing but its command-line arguments.
+# - **Writes** nothing; it prints one `RESULT {...}` JSON line.
+# - **Uses** `twt_online_env.py` and `offline_evaluate.py`.
+#
+# A single episode, start to finish, in one command. It is the smallest thing
+# that proves the simulator, the bridge, the environment and the reward are all
+# talking to each other -- so it is the right first thing to run on a new
+# machine, and the right thing to reach for when a long run starts failing.
+#
 # ## How to run it
 #
 # ```bash

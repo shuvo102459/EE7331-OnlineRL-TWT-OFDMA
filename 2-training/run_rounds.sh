@@ -19,6 +19,17 @@
 # to the same budget on the same number of seeds, which is a reportable
 # result.
 #
+# ## What it reads, and what it writes
+#
+# - **Reads** every run's `manifest.json` to decide what is already trained.
+# - **Writes** its own log, and drives the per-run output indirectly.
+# - **Runs** `supervise_online.sh` for training and `run_eval_stage.sh` for
+#   scoring, round by round, raising the budget each round.
+# - **Started by** `run_ppo_first.sh`, and kept alive by `relaunch.sh`.
+#
+# Stopping it is safe at any point: all progress lives in the per-run
+# manifests, so the next start picks up where this one left off.
+#
 # ## How to run it
 #
 # ```bash

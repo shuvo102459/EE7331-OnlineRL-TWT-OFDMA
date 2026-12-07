@@ -15,6 +15,18 @@
 # It is strictly read-only with respect to the offline project: it reads
 # those results where they sit and never writes back into them.
 #
+# ## What it reads, and what it writes
+#
+# - **Reads** `data/baseline_map.json` and the per-episode evaluations of every
+#   arm across all four reward variants -- the offline fits, the preset runs and
+#   the online runs.
+# - **Writes** the wide table to whatever `--out` names, and prints the same
+#   rows to the terminal with a warning beside any arm whose energy looks wrong.
+# - **Relation to `build_comparison.py`:** that script builds the seventeen rows
+#   the *report* prints, under one reward. This one is broader and looser -- all
+#   four rewards, 41 rows -- and feeds the extended version rather than the
+#   eight-page paper.
+#
 # ## How to run it
 #
 # ```bash

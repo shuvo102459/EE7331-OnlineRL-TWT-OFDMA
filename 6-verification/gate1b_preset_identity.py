@@ -14,6 +14,15 @@
 # Same logic, same consequence: if a preset does not reproduce, that whole
 # column of the results table is not comparable and should not be reported.
 #
+# ## What it reads, and what it writes
+#
+# - **Reads** the same dataset splits, and imports `reward_presets.py`.
+# - **Writes** nothing; prints PASS or FAIL per preset.
+# - **Why it is separate from gate 1:** gate 1 checks the reward the report
+#   uses. This one checks the three legacy presets the report compares against,
+#   so a claim about Eq. (1) beating them rests on all four being computed the
+#   same way.
+#
 # ## How to run it
 #
 # ```bash

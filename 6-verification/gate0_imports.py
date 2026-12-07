@@ -54,6 +54,23 @@
 # outright, which is exactly the bug that shipped. A guard has to be tested
 # against the failure it was written for, or it is decoration.
 #
+# ## What it reads, and what it writes
+#
+# - **Reads** every `.py` file git knows about, one at a time.
+# - **Writes** nothing. It prints a pass line, or names the file and the import
+#   that failed and exits non-zero.
+# - **Runs** `_gate0_probe.py` once per file, in a separate process. That
+#   separation is the whole design: importing a broken module inside the
+#   checker would take the checker down with it, and a crashed gate is
+#   indistinguishable from a gate nobody ran.
+# - **Comes first** in `run_all.sh --gates`, before the gates that need working
+#   imports to mean anything.
+#
+# ## How to run it
+#
+# ```bash
+# python3 6-verification/gate0_imports.py
+# ```
 
 import ast
 import importlib.util

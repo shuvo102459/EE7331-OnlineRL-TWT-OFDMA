@@ -21,6 +21,16 @@
 # It is resumable per world, so an interrupted evaluation carries on
 # instead of starting over. The evaluation worlds are never trained on.
 #
+# ## What it reads, and what it writes
+#
+# - **Reads** a run's `model.zip`, via `sb3_policy_adapter.py`.
+# - **Writes** one `eval_<tag>_s<seed>.json` per world into the run directory,
+#   written to a temporary name and renamed into place so a kill mid-write
+#   cannot leave a half-file that later parses as real data.
+# - **Run by** `run_eval_stage.sh`, which owns the loop over the fifty worlds.
+# - **Comes before** `5-analysis/build_comparison.py`, which reduces these
+#   files into the seventeen rows.
+#
 # ## How to run it
 #
 # ```bash

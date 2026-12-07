@@ -22,6 +22,16 @@
 # It blocks every later phase on purpose. A reward mismatch found after
 # sixty training runs would waste all of them.
 #
+# ## What it reads, and what it writes
+#
+# - **Reads** the offline dataset's train split and the holdout it never saw,
+#   from `data/*.npz`, and imports `online_reward.py`.
+# - **Writes** nothing. It prints one PASS or FAIL line per check.
+# - **What it proves:** that the online reward computes the same number as the
+#   offline pipeline's, to nine decimal places, on data the constants were
+#   fitted on *and* on data they were not. The second half is the one that
+#   matters -- agreeing on the fitting data only proves the fit ran.
+#
 # ## How to run it
 #
 # ```bash

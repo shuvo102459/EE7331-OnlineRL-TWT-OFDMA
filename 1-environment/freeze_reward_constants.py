@@ -20,6 +20,19 @@
 # The data it reads is treated as read-only; this script never writes back
 # into the offline project.
 #
+# ## What it reads, and what it writes
+#
+# - **Reads** the offline training split, `data/matched_stat_e2.npz`.
+# - **Writes** `data/reward_constants.json`, with a hash of the input beside
+#   the constants so a later run can prove which data they came from.
+# - **Comes before** everything. It is run **once**; after that the constants
+#   are frozen and `online_reward.py` only loads them.
+#
+# Refitting these on new data would silently change the objective mid-study and
+# make every earlier run incomparable, which is why this is a separate script
+# you have to choose to run rather than something the environment does on
+# startup.
+#
 # ## How to run it
 #
 # ```bash

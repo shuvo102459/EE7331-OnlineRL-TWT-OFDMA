@@ -17,6 +17,19 @@
 # of quietly rewording the sentence -- because a script that rewrites a
 # conclusion to match whatever it measured is not a verification step.
 #
+# ## What it reads, and what it writes
+#
+# - **Reads** `results/control5_summary.json` and the treatment arm's
+#   `extra_summary.json`.
+# - **Writes** `results/FINALIZE_DONE`, and refuses to write it unless
+#   `CONTROL5_DONE` is already there.
+# - **Runs** `summarize_control5.py` and then
+#   `report/check_report_claims.py`.
+#
+# This is the arm that closes the loop: it will not declare itself finished
+# until the report's own claim checker agrees with the numbers it just
+# produced.
+#
 # ## How to run it
 #
 # ```bash

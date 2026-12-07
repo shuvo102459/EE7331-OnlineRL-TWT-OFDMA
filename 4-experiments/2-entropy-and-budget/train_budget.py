@@ -15,6 +15,18 @@
 # report can say the agent stopped improving because its entropy hit 0.002
 # rather than merely observing that its score plateaued.
 #
+# ## What it reads, and what it writes
+#
+# - **Reads** `manifest.json` to resume.
+# - **Writes** `manifest.json` (written to a temp name and renamed, so a kill
+#   cannot corrupt it), `episodes.jsonl`, `progress.txt`, snapshots and
+#   `RUN_DONE`.
+# - **Builds on** `train_curves.py` and `2-training/train_online.py`.
+#
+# This is the arm that answers whether the plateau is a budget problem or an
+# exploration problem: the same algorithm at four times the budget, with the
+# entropy bonus at its published value and at ten times it.
+#
 # ## How to run it
 #
 # ```bash

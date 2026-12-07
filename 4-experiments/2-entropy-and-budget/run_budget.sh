@@ -32,6 +32,12 @@
 # 4. Scores every snapshot on the fifty evaluation worlds and summarises the
 #    grid.
 #
+# ## What it reads, and what it writes
+#
+# - **Reads** `RUN_DONE` and `progress.txt` per cell.
+# - **Writes** per-run logs, then `results/BUDGET_DONE` (or `BUDGET_FAILED`).
+# - **Runs** `train_budget.py` per cell, then `summarize_budget.py`.
+#
 # ## How to run it
 #
 # ```bash

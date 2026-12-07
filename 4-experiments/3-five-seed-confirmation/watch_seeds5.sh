@@ -11,6 +11,13 @@
 # files, and relaunches the driver if that total stops rising. An earlier
 # watcher asked only whether the driver existed, which cannot see a hang.
 #
+# ## What it reads, and what it writes
+#
+# - **Reads** `progress.txt` totals and the evaluation count.
+# - **Writes** `logs/nohup.log`.
+# - **Relaunches** `run_seeds5.sh` through `relaunch.sh`, and exits on
+#   `SEEDS5_DONE`.
+#
 # ## How to run it
 #
 # ```bash

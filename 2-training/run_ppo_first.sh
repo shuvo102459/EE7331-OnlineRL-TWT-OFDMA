@@ -16,6 +16,17 @@
 # It is kept in the repository because it is part of how the results were
 # actually produced.
 #
+# ## What it reads, and what it writes
+#
+# - **Reads** the existing run directories to see what is already done.
+# - **Writes** its launch log.
+# - **Runs** `run_eval_stage.sh`, then hands over to `run_rounds.sh` with
+#   `exec`, so there is only ever one driver process.
+# - **Checks** `pipeline_alive.sh` first and refuses to start a second copy.
+#
+# PPO goes first because it is the slowest arm and the one most likely to need
+# a second look.
+#
 # ## How to run it
 #
 # ```bash

@@ -16,6 +16,13 @@
 # The fix had to wait because bash reads a running script from disk as it
 # goes, so editing a script while it is running corrupts the run.
 #
+# ## What it reads, and what it writes
+#
+# - **Reads** `results/CURVES_DONE`, waiting for it to appear.
+# - **Writes** the rebuilt report and its `build.log`.
+# - **Runs** after `run_curves.sh`, re-armed by `2-training/relaunch.sh` if the
+#   machine restarts before the curves finish.
+#
 # ## How to run it
 #
 # ```bash

@@ -19,6 +19,14 @@
 # in opposite directions reverses the conclusion, so this script now
 # reports them separately and says so.
 #
+# ## What it reads, and what it writes
+#
+# - **Reads** both intervals' `eval_<tag>_s*.json` files and their
+#   `manifest.json`s, pairing world by world.
+# - **Writes** nothing; prints the per-algorithm comparison.
+#
+# This produces the 39.2% degradation the report quotes for A2C.
+#
 # ## How to run it
 #
 # ```bash

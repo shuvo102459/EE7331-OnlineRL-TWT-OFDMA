@@ -18,6 +18,27 @@
 #
 # *Below this banner is the file's original engineering note. It is kept
 #  because it records the measurements and the bugs behind each decision.*
+# ## What it reads, and what it writes
+#
+# - **Reads** a policy -- a baseline name, or a learned checkpoint -- and talks
+#   to ns-3 through the vendored bridge.
+# - **Writes** nothing itself; its caller captures the result.
+# - **Used by** `twt_online_env.py`, `eval_online.py`, `eval_static.py` and
+#   `verify_identity.py`.
+#
+# **This is the offline study's scorer, vendored unchanged**, and that is the
+# single most important fact about the comparison: every one of the seventeen
+# scenarios is scored by this same code. A separate online scorer, however
+# carefully written, would make the headline number meaningless.
+#
+#
+# ## How to run it
+#
+# Usually imported. To score one baseline directly:
+#
+# ```bash
+# python3 3-evaluation/offline_evaluate.py --policy handdesigned --seed 90000
+# ```
 # ---------------------------------------------------------------------------
 
 """Evaluate a policy in ns-3 and report the metrics the paper's claims rest on.

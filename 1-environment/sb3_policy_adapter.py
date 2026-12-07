@@ -23,6 +23,17 @@
 # because the action space must stay the same flat set of 760 choices the
 # offline agents ranged over.
 #
+# ## What it reads, and what it writes
+#
+# - **Reads** a Stable-Baselines3 `model.zip` when asked to load one.
+# - **Writes** nothing.
+# - **Used by** `3-evaluation/eval_online.py`.
+#
+# It exists so a trained online policy can be scored by the *offline* study's
+# evaluator without that evaluator knowing anything about SB3. Same scorer for
+# both arms is the whole basis of the comparison, so the adapter goes on the
+# policy, never on the scorer.
+#
 # ## How to run it
 #
 # ```bash

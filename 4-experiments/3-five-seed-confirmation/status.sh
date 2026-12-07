@@ -10,6 +10,13 @@
 # A safe progress check: how many decisions each seed has spent, and how
 # many evaluation files have landed.
 #
+# ## What it reads, and what it writes
+#
+# - **Reads** the stage markers and every run's `progress.txt`.
+# - **Writes** nothing; prints the stage, the per-seed state and which file
+#   changed most recently -- the quickest way to tell a slow run from a stuck
+#   one.
+#
 # ## How to run it
 #
 # ```bash

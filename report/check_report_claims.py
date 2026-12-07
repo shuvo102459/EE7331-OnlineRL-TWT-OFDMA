@@ -34,6 +34,26 @@
 #    coexisted with the correct value in the same document, which is why
 #    checking only that the right number is present is not enough.
 #
+# ## What it reads, and what it writes
+#
+# - **Reads** `report.tex` as text, and re-derives each number from
+#   `results/comparison_17.json` and the per-run evaluation files.
+# - **Writes** nothing. It prints one line per claim and a final tally.
+# - **Run by** `report/verify.sh`, which is run by `5-analysis/run_comparison.sh`
+#   and by `run_all.sh`.
+#
+# Two behaviours are worth knowing. A claim whose value disagrees with the data
+# is a **FAIL** and stops the build. A claim the checker can compute but can no
+# longer find in the text is only a **NOTE** -- that is a sentence someone cut,
+# not a wrong number. And it bans specific near-miss values outright, because a
+# wrong figure for the headline gap once sat in the prose while the correct one
+# sat in the table, and a presence check passed the pair happily.
+#
+# Two copies of this file exist on purpose, and they are byte-identical.
+# `report/` has to be checkable on its own -- somebody handed only the report
+# folder should still be able to run `verify.sh` -- and `6-verification/` is
+# where the rest of the gates live. `verify.sh` takes whichever it finds first.
+#
 # ## How to run it
 #
 # ```bash

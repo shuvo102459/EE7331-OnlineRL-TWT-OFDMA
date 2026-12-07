@@ -24,6 +24,13 @@
 #    `repo_root`, `add_code_paths`, `offline_datasets`,
 #    `require_offline_datasets`, and the `EXIT_INPUTS_ABSENT` code.
 #
+# ## What it reads, and what it writes
+#
+# - **Reads** and **writes** nothing. It is `project_paths.py` seen from the
+#   gates' folder, so a gate can import the environment and the reward without
+#   knowing where they live.
+# - **Used by** every `gate*.py` beside it.
+#
 # ## How to run it
 #
 # It is imported, not run:

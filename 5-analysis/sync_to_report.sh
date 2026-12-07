@@ -27,6 +27,21 @@
 #    missing source is skipped rather than fatal -- so this is safe to run
 #    before the curves have been generated, and again afterwards.
 #
+# ## What it reads, and what it writes
+#
+# - **Reads** each generated figure and table from wherever it was produced --
+#   `figures/`, `results/`, each script's own `results/`, or the frozen copies
+#   under `run-data/`. The first place it finds a file wins.
+# - **Writes** into `report/figures/` and `report/tables/`, overwriting.
+# - **Comes after** the table and figure scripts, and **before**
+#   `report/verify.sh`.
+#
+# Because it overwrites, anything hand-edited in `report/tables/` is lost on
+# the next run. That is the intended direction of travel: a caption or a number
+# belongs in the script that generates it. The one exception is
+# `report/tables/table_settings.tex`, which is written by hand and has no
+# generator, so this script never touches it.
+#
 # ## How to run it
 #
 # ```bash

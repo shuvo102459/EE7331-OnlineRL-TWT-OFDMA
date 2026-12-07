@@ -11,6 +11,12 @@
 # A lock held on a descriptor inherited by an orphaned child blocks every
 # later launch without any visible sign of why.
 #
+# ## What it reads, and what it writes
+#
+# - **Reads** `results/HOLD10_DONE`.
+# - **Writes** `logs/hold10_stdout.log`.
+# - **Restarts** `run_hold10.sh` if it is gone and the arm is unfinished.
+#
 # ## How to run it
 #
 # ```bash

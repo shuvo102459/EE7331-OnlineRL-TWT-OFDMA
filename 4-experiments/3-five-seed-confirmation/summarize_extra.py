@@ -10,6 +10,15 @@
 # Produces the intermediate budget rows of the report's entropy table, in
 # the same format as the main summary so the two can be read together.
 #
+# ## What it reads, and what it writes
+#
+# - **Reads** the extra cells' evaluations, reusing `summarize_seeds5.py`'s
+#   loader, and `comparison_17.json` for the reference values.
+# - **Writes** `results/extra_summary.json`, via a temp file and a rename.
+#
+# The reference numbers come out of `comparison_17.json` rather than being
+# typed, so this summary cannot drift from the report's main table.
+#
 # ## How to run it
 #
 # ```bash

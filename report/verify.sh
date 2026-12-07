@@ -33,6 +33,18 @@
 # meet the page limit. Those claims are still checked in the longer version
 # under `extended-version/`, which passes with no NOTEs at all.
 #
+# ## What it reads, and what it writes
+#
+# - **Reads** `report.tex` and `results/comparison_17.json`, plus the per-run
+#   evaluation files for the claims that need them. It hunts for both rather
+#   than assuming a layout, so it works in the live project and in a clone.
+# - **Writes** nothing. It prints the tally and its exit status is the answer:
+#   zero if every claim matches, non-zero if any does not.
+# - **Runs** `check_report_claims.py`, taking whichever copy it finds first.
+# - **Comes last**, after `sync_to_report.sh` has put the generated tables and
+#   figures in place -- checking the report before the sync would check the
+#   previous round's numbers.
+#
 # ## How to run it
 #
 # ```bash

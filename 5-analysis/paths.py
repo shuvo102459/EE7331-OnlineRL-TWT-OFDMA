@@ -26,6 +26,19 @@
 # 3. If none does, it stops with a message naming every place it looked,
 #    rather than failing later with a bare file-not-found.
 #
+# ## What it reads, and what it writes
+#
+# - **Reads** nothing itself. It only answers the question "which directory
+#   holds `comparison_17.json`?" and hands back the path.
+# - **Writes** nothing, except that `write_dir()` creates the output directory
+#   if it is missing.
+# - **Used by** `emit_table.py`, `emit_ofdma_pairs.py`,
+#   `make_comparison_figures.py` and `make_fig_compare_1col.py`. They all import
+#   it instead of working the path out themselves, which is the whole point:
+#   two scripts that compute a path separately will eventually disagree about
+#   it, and the disagreement is invisible until a number changes in one place
+#   and not the other.
+#
 # ## How to run it
 #
 # It is imported, not run. To force a particular directory:

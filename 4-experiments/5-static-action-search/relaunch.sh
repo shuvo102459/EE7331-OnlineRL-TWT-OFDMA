@@ -20,6 +20,13 @@
 # creates a sibling scope that survives the editor. That is what this
 # script does.
 #
+# ## What it reads, and what it writes
+#
+# - **Reads** `results/BANDIT_DONE`.
+# - **Writes** nothing of its own.
+# - **Restarts** `run_bandit.sh`, `watch_bandit.sh` and `progress_poker.sh`
+#   if they are missing and the arm is unfinished.
+#
 # ## How to run it
 #
 # ```bash

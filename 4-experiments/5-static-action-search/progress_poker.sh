@@ -23,6 +23,15 @@
 # its consumer's patience, and it must be counted in the unit the consumer
 # measures.
 #
+# ## What it reads, and what it writes
+#
+# - **Reads** the count of evaluation files in `results/evals/`.
+# - **Writes** nothing; it nudges the driver when the count stops moving and
+#   exits on `BANDIT_DONE`.
+#
+# Counting *files* rather than checking for a live process is the point: a
+# stalled run still has a process.
+#
 # ## How to run it
 #
 # ```bash

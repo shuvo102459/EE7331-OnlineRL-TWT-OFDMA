@@ -12,6 +12,12 @@
 # first argument and its working directory rather than on a substring of
 # the command line.
 #
+# ## What it reads, and what it writes
+#
+# - **Reads** the process table, matched on exact script paths.
+# - **Writes** nothing; prints what is running.
+# - **Used by** `relaunch_h10.sh` before it starts anything.
+#
 # ## How to run it
 #
 # ```bash

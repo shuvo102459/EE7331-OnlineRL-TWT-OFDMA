@@ -36,6 +36,14 @@
 #    path logic based on `__file__` behaves normally.
 # 5. Prints `OK`, or `MISSING <module>` naming what could not be found.
 #
+# ## What it reads, and what it writes
+#
+# - **Reads** the one file named on its command line.
+# - **Writes** nothing; it prints `OK` or the exception, and its exit status is
+#   the answer.
+# - **Run by** `gate0_imports.py`, never by hand. The leading underscore says
+#   so: it is half of another script, not a step of its own.
+#
 # ## How to run it
 #
 # Gate 0 calls it. Directly, for one file:

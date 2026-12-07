@@ -35,6 +35,22 @@
 # 4. Records what it did in `manifest.json` -- budget, seeds, energy spent
 #    -- which is the file every later stage trusts.
 #
+# ## What it reads, and what it writes
+#
+# - **Reads** `manifest.json` in the output directory if one exists, and
+#   resumes from it.
+# - **Writes**, into `--outdir`: `model.zip` (the policy), `progress.txt` (the
+#   decision count, rewritten atomically), `manifest.json` (budget, seeds,
+#   energy spent) and `episodes.jsonl`.
+# - **Uses** `twt_online_env.py` and `reward_presets.py`.
+# - **Run by** `supervise_online.sh`, which is run by `run_rounds.sh`.
+# - **Comes before** `3-evaluation/eval_online.py`, which scores the `model.zip`.
+#
+# `manifest.json` is written in a `finally` block, so it survives a kill. That
+# matters more than it sounds: a reboot once left a `model.zip` with no
+# manifest, and a resume would have silently retrained worlds it had already
+# seen and counted them twice.
+#
 # ## How to run it
 #
 # ```bash

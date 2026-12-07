@@ -16,6 +16,17 @@
 # can be interrupted and restarted freely -- it picks up where it stopped
 # rather than repeating work.
 #
+# ## What it reads, and what it writes
+#
+# - **Reads** each run's `manifest.json` and `model.zip` to decide which runs
+#   are ready to score and which worlds are still missing.
+# - **Writes** `eval.log` beside each run; the JSON files come from
+#   `eval_online.py`.
+# - **Run by** `run_rounds.sh`, and callable with `--status` to see progress.
+#
+# It is resumable by construction: an evaluation that already has its JSON is
+# skipped, so interrupting and restarting costs only the world in flight.
+#
 # ## How to run it
 #
 # ```bash

@@ -39,6 +39,20 @@
 # 4. After 42 decisions the episode ends, the child exits, and the next
 #    `reset()` draws a new world.
 #
+# ## What it reads, and what it writes
+#
+# - **Reads** the simulator through `offline_evaluate.py`, and the reward
+#   through `online_reward.py` / `reward_presets.py`.
+# - **Writes** nothing to disk itself. The training script owns all output.
+# - **Used by** `train_online.py`, every experiment's trainer under
+#   `4-experiments/`, `one_episode.py`, and
+#   `6-verification/gate2_env_identity.py`.
+#
+# This is the Gym environment: 760 discrete actions, a 130-dimensional state,
+# 42 decisions per episode. It runs each episode in a child **process**, not a
+# thread, because ns-3's Python bridge installs a signal handler and only works
+# on the main thread of its own process.
+#
 # ## How to run it
 #
 # ```bash

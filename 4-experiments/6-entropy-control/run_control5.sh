@@ -20,6 +20,18 @@
 # A control needs as many seeds as the treatment. That is the whole point
 # of this arm.
 #
+# ## What it reads, and what it writes
+#
+# - **Reads** seed 42's `RUN_DONE` first, then each seed's markers and
+#   `progress.txt`.
+# - **Writes** per-run logs and `results/CONTROL5_DONE`.
+# - **Runs** `build_gate.sh`, the trainer per seed, then
+#   `summarize_control5.py`.
+#
+# This is the control arm for the entropy result. A one-seed control once
+# looked flat and licensed two claims that five seeds then falsified, so the
+# control gets the same seed count as the treatment.
+#
 # ## How to run it
 #
 # ```bash

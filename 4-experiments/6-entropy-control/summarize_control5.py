@@ -15,6 +15,16 @@
 # two jump the whole gap, so the mean describes nothing that actually
 # happened.
 #
+# ## What it reads, and what it writes
+#
+# - **Reads** each cell's `snapshots.json` and evaluations, reusing
+#   `summarize_seeds5.py`'s loader, and `comparison_17.json` for the
+#   references.
+# - **Writes** `results/control5_summary.json`, temp file then rename.
+#
+# Because it shares the loader with the treatment arm, control and treatment
+# are scored identically by construction rather than by inspection.
+#
 # ## How to run it
 #
 # ```bash

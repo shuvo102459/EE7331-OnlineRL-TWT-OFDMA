@@ -31,6 +31,17 @@
 # 4. Round 4: the surviving 6 on all fifty worlds, then summarise and price
 #    the search.
 #
+# ## What it reads, and what it writes
+#
+# - **Reads** which `a<action>_w<world>.json` files already exist.
+# - **Writes** the missing ones through `eval_static.py`, then
+#   `results/finalists.txt` and `results/BANDIT_DONE`.
+#
+# It is a successive-halving screen: all 380 OFDMA-off actions on a few
+# worlds, then the survivors on more. That design is also its weakness, and
+# the report says so -- the screen eliminated the agent's own best action at
+# the eight-world round.
+#
 # ## How to run it
 #
 # ```bash

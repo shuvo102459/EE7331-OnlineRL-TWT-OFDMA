@@ -11,6 +11,17 @@
 # a few in flight, state recomputed every pass so a restart loses nothing.
 # The only difference is that every path points inside this arm's folder.
 #
+# ## What it reads, and what it writes
+#
+# - **Reads** each run's `progress.txt`, falling back to `manifest.json`.
+# - **Writes** `stdout.log` per run and `results/ONLINE_STAGE_DONE` -- but
+#   only once every cell has its `RUN_DONE`.
+# - **Runs** `2-training/train_online.py` at `--hold 10`.
+#
+# The marker is written only on a complete grid on purpose: an incomplete grid
+# flowing into evaluation would publish the previous round's models as if they
+# were this round's.
+#
 # ## How to run it
 #
 # ```bash

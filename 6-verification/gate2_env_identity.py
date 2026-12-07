@@ -19,6 +19,16 @@
 # conclusion wrong, and it was a suspected defect on this project before it
 # was ruled out here.
 #
+# ## What it reads, and what it writes
+#
+# - **Reads** the dataset, and imports `twt_online_env.py`, `online_reward.py`
+#   and `offline_evaluate.py` together.
+# - **Writes** nothing; prints PASS or FAIL per check.
+# - **What it proves:** that the environment the online agent trains in is the
+#   same world the offline data was logged from -- same state vector, same
+#   action decoding, same reward. Without this, the whole comparison is between
+#   two different experiments and no amount of careful statistics would fix it.
+#
 # ## How to run it
 #
 # ```bash

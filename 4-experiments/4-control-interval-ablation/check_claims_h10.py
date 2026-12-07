@@ -18,6 +18,16 @@
 # stricter reconstruction rather than deleted, because the thing it was
 # trying to verify was still worth verifying.
 #
+# ## What it reads, and what it writes
+#
+# - **Reads** each run's `manifest.json`, the `num_timesteps` recorded inside
+#   `model.zip` itself, and the evaluation JSONs.
+# - **Writes** nothing; prints problems and exits non-zero.
+#
+# It cross-checks the manifest against the model's own step count, because
+# this arm has a separate runs root and a path mix-up would otherwise score
+# the main pipeline's models and call them the ablation's.
+#
 # ## How to run it
 #
 # ```bash

@@ -17,6 +17,25 @@
 #
 # *Below this banner is the file's original engineering note. It is kept
 #  because it records the measurements and the bugs behind each decision.*
+# ## What it reads, and what it writes
+#
+# - **Reads** `data/baseline_map.json`, which says where each non-learning
+#   baseline's evaluation files live, and then the per-episode `*.json` files
+#   of every arm it is asked for.
+# - **Writes** nothing. It is a library, not a step.
+# - **Used by** `build_comparison.py`, `analysis_notebook.py` and
+#   `verify_identity.py`, so all three agree on what the seventeen scenarios
+#   are and how each one is loaded.
+#
+#
+# ## How to run it
+#
+# It is imported, not run. To see what it resolves to:
+#
+# ```bash
+# python3 -c "import sys; sys.path.insert(0,'5-analysis'); \
+#     import arms; print(len(arms.SCENARIOS), 'scenarios')"
+# ```
 # ---------------------------------------------------------------------------
 
 """

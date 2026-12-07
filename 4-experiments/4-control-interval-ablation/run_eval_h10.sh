@@ -11,6 +11,14 @@
 # results directory so the two sets of runs can never overwrite each other.
 # Resumable per world.
 #
+# ## What it reads, and what it writes
+#
+# - **Reads** each run's `manifest.json` and skips worlds that already have
+#   their `eval_h10_s<world>.json`.
+# - **Writes** the missing evaluations and `eval.log`.
+# - **Runs** `3-evaluation/eval_online.py` -- the same scorer as every other
+#   arm, which is what makes the two intervals comparable.
+#
 # ## How to run it
 #
 # ```bash

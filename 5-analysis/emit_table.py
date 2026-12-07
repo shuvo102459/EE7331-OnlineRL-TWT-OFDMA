@@ -14,6 +14,20 @@
 # another number from the rounded one has put three wrong numbers into this
 # report once already, in a single edit. Round last, and only once.
 #
+# ## What it reads, and what it writes
+#
+# - **Reads** `results/comparison_17.json`.
+# - **Writes** three renderings of the same seventeen rows:
+#   `results/table_17_scenarios.tex` (Table III of the report),
+#   `results/table_17_scenarios.csv` and `results/table_17_scenarios.md`.
+# - **Comes after** `build_comparison.py`.
+# - **Comes before** `sync_to_report.sh`, which copies the `.tex` into
+#   `report/tables/`.
+#
+# The table's caption lives in this file, not in `report/tables/`. That is
+# deliberate: a caption edited in the report folder gets silently overwritten by
+# the next sync, and it did once.
+#
 # ## How to run it
 #
 # ```bash

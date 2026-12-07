@@ -12,6 +12,12 @@
 # is generated, carries a 'do not hand-edit' banner, and is regenerated
 # whenever the numbers change.
 #
+# ## What it reads, and what it writes
+#
+# - **Reads** the grid table named by `--table` (a `table_all_*.json`).
+# - **Writes** LaTeX to `--out`.
+# - **Run by** `run_curves.sh`.
+#
 # ## How to run it
 #
 # ```bash

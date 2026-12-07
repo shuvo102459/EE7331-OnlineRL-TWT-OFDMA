@@ -16,6 +16,22 @@
 #
 # *Below this banner is the file's original engineering note. It is kept
 #  because it records the measurements and the bugs behind each decision.*
+# ## What it reads, and what it writes
+#
+# - **Reads** a reward config JSON when one is passed.
+# - **Writes** nothing.
+# - **Used by** `offline_evaluate.py` and the identity gates.
+#
+# **Vendored, not written here.** This is the offline study's own reward code,
+# copied in unchanged. It is the reference the online reward is checked
+# against, so editing it would defeat the comparison -- if it needs to change,
+# change it upstream and re-vendor.
+#
+#
+# ## How to run it
+#
+# It is imported, never run, and it is vendored -- do not edit it here.
+# `6-verification/gate1_reward_identity.py` is what exercises it.
 # ---------------------------------------------------------------------------
 
 """

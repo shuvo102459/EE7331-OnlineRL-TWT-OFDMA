@@ -16,6 +16,25 @@
 # The two differ, and mixing them would make the rows non-comparable.
 # Confidence intervals are bootstrapped over the fifty worlds.
 #
+# ## What it reads, and what it writes
+#
+# - **Reads** roughly 3,700 per-episode evaluation files, found through
+#   `arms.py` and `data/baseline_map.json`.
+# - **Writes** `results/comparison_17.json` -- the seventeen rows, each with
+#   its means, its bootstrap interval and its full list of fifty per-world
+#   values, which is what makes the paired tests downstream possible.
+# - **Comes after** `verify_identity.py`.
+# - **Comes before** everything that prints a number: `emit_table.py`,
+#   `emit_ofdma_pairs.py`, both figure scripts, `analysis_notebook.py` and
+#   `report/check_report_claims.py`. They read this file and nothing else, so a
+#   value in the report's table cannot disagree with the same value in its
+#   figure.
+#
+# The raw evaluation files are not in this repository -- they belong to the
+# earlier offline study and would add gigabytes. The JSON this script produces
+# *is* committed, which is why a fresh clone can still rebuild every table and
+# figure in the report without them.
+#
 # ## How to run it
 #
 # ```bash

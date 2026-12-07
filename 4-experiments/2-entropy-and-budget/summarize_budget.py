@@ -16,6 +16,16 @@
 # not -- and a pooled mean of a bimodal distribution hides exactly the
 # thing worth seeing.
 #
+# ## What it reads, and what it writes
+#
+# - **Reads** each cell's `eval_ck*_s*.json`, `episodes.jsonl` and TensorBoard
+#   event files -- the last of these is where the policy-entropy trace comes
+#   from.
+# - **Writes** the summary JSON named by `--out`.
+# - **Feeds** `results/budget_summary.json`, which
+#   `report/check_report_claims.py` re-derives the entropy and budget numbers
+#   from.
+#
 # ## How to run it
 #
 # ```bash

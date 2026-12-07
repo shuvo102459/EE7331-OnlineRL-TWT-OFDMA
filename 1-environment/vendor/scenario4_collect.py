@@ -20,6 +20,28 @@
 #
 # *Below this banner is the file's original engineering note. It is kept
 #  because it records the measurements and the bugs behind each decision.*
+# ## What it reads, and what it writes
+#
+# - **Reads** the ns-3 shared-memory bridge.
+# - **Writes** one `.jsonl` of transitions per spawn when run as a collector.
+# - **Used by** `offline_evaluate.py`, which imports its simulator plumbing.
+#
+# **Vendored, not written here.** This is how the 101,052-transition offline
+# dataset was logged in the first place, at a cost of 499,176 J. It is kept
+# because the online study reuses its connection to the simulator, and because
+# the logging cost the report quotes is only checkable if the logger is here.
+#
+#
+# ## How to run it
+#
+# It is imported by `offline_evaluate.py`. It can also collect, which is how
+# the offline dataset was made, but that is the earlier study's job and
+# rerunning it would cost another 499,176 J:
+#
+# ```bash
+# python3 scenario4_collect.py --seed 1000 --spawn-id 0 \
+#     --output rl-data/spawn_0.jsonl
+# ```
 # ---------------------------------------------------------------------------
 
 """

@@ -1,4 +1,66 @@
 #!/usr/bin/env python3
+# ---------------------------------------------------------------------------
+# # emit_ofdma_pairs.py
+#
+# **What it is:** works out the four controlled OFDMA comparisons -- the ones
+# that let the report say enabling uplink OFDMA costs energy, and mean it.
+#
+# ## Why this file exists
+#
+# The report used to rest that claim on a single correlation across the learned
+# arms. Two things were wrong with it. No script computed the number, so nobody
+# could check it; and the points it was computed over sit in three
+# algorithm-shaped clusters, which means the correlation cannot tell "enabling
+# OFDMA costs energy" apart from "DQN is bad". Those are different claims and
+# only one of them is about OFDMA.
+#
+# This script asks the question the controlled way instead. Four of the
+# seventeen scenarios come in pairs that are identical except for the OFDMA
+# enable bit -- same controller, same worlds, one bit different. Comparing
+# inside a pair cannot be confounded by the algorithm, because there is no
+# algorithm in it. And because both halves were scored on the same fifty
+# worlds, the comparison can be made world by world rather than on averages,
+# which is a much stronger statement: not "worse on average" but "worse in
+# every single world".
+#
+# It is. All fifty, in all four pairs.
+#
+# ## What happens when it runs, step by step
+#
+# 1. It loads the frozen comparison and indexes the rows by scenario number.
+# 2. For each of the four pairs it takes the per-world efficiency lists -- the
+#    same fifty worlds on both sides -- and asserts there really are fifty of
+#    each, so a truncated input fails loudly instead of quietly.
+# 3. It counts how many of those worlds get *worse* when OFDMA is switched on,
+#    and works out the change in the mean.
+# 4. It writes the LaTeX table and prints the same four rows to the terminal,
+#    so you can read the result without opening the .tex.
+#
+# ## What it reads, and what it writes
+#
+# - **Reads** `results/comparison_17.json` -- the one frozen file every table
+#   and figure in the report is built from. `paths.py` finds it, whether you
+#   are in the live project or a fresh clone of this repository.
+# - **Writes** `results/table_ofdma_pairs.tex`.
+# - **Comes after** `build_comparison.py`, which produces that JSON.
+# - **Comes before** `sync_to_report.sh`, which copies the table into
+#   `report/tables/`.
+#
+# The four numbers it prints (+72.7%, +66.8%, +43.1%, +11.2%) are quoted as
+# prose in Section V of the report rather than as a table, because the table
+# did not fit in eight pages. This script is still where they come from, and
+# `report/check_report_claims.py` re-derives all four from the same JSON.
+#
+# ## How to run it
+#
+# ```bash
+# python3 5-analysis/emit_ofdma_pairs.py
+# ```
+#
+# *Below this banner is the file's original engineering note. It is kept
+#  because it records the measurements and the bugs behind each decision.*
+# ---------------------------------------------------------------------------
+
 """Emit the controlled OFDMA A/B table from comparison_17.json.
 
 WHY THIS EXISTS. The report used to rest the OFDMA claim on a single Pearson r

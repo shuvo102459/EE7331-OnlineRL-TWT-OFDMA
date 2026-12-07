@@ -16,6 +16,19 @@
 # launch, invisibly, which is a failure this project has already paid for
 # once.
 #
+# ## What it reads, and what it writes
+#
+# - **Reads** each stage's done-markers and `progress.txt` files to work out
+#   what is unfinished.
+# - **Writes** relaunch log lines.
+# - **Runs** whichever driver is missing -- the curve runs, the budget sweep,
+#   the main rounds -- under `setsid nohup`.
+#
+# This is what makes the pipeline survive a reboot. It is safe to run twice: it
+# checks for a live process rather than trusting a lock file, because a
+# launcher that unlocks before `exec` lets a second launch overwrite a healthy
+# run's state.
+#
 # ## How to run it
 #
 # ```bash

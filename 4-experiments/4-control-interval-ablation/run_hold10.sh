@@ -30,6 +30,20 @@
 #    differences.
 # 4. Checks its own claims against the report.
 #
+# ## What it reads, and what it writes
+#
+# - **Reads** `results/ROUNDS_DONE` in the main pipeline and waits for it --
+#   this arm needs the GPU-free simulator to itself.
+# - **Writes** `logs/supervisor.log`, `logs/eval_stage.log` and finally
+#   `results/HOLD10_DONE`.
+# - **Runs** `supervise_h10.sh`, then `run_eval_h10.sh`, then
+#   `compare_h1_h10.py`.
+#
+# This arm re-trains all three algorithms at the coarser control interval the
+# offline data was logged at. It is the check on whether the headline survives
+# the interface the comparison is supposed to share -- and the answer is that
+# it does not, which the report says.
+#
 # ## How to run it
 #
 # ```bash

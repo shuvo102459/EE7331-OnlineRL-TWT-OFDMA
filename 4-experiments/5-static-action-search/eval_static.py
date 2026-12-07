@@ -16,6 +16,18 @@
 # across all fifty worlds. On one world, or eight, different actions
 # collide.
 #
+# ## What it reads, and what it writes
+#
+# - **Reads** nothing but its arguments: one action index, one world seed.
+# - **Writes** `results/evals/a<action>_w<world>.json`, via a temp file and a
+#   rename.
+# - **Uses** `3-evaluation/offline_evaluate.py`, the same scorer as every
+#   other arm.
+#
+# A "static action" means holding one of the 760 joint actions for the whole
+# episode -- no learning at all. This arm asks whether simply screening those
+# actions would have found what the agent found.
+#
 # ## How to run it
 #
 # ```bash

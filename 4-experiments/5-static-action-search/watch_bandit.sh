@@ -11,6 +11,12 @@
 # driver and all its simulator children can be alive while nothing
 # advances, which is the failure that cost this project three days.
 #
+# ## What it reads, and what it writes
+#
+# - **Reads** the evaluation count and `results/BANDIT_DONE`.
+# - **Writes** its watch log.
+# - **Relaunches** `run_bandit.sh` when the driver disappears.
+#
 # ## How to run it
 #
 # ```bash

@@ -16,6 +16,17 @@
 # Convert it with jupytext, or open it directly in VS Code or PyCharm,
 # which both understand the cell markers.
 #
+# ## What it reads, and what it writes
+#
+# - **Reads** `results/comparison_17.json`.
+# - **Writes** nothing. It prints, and it is meant to be read while it prints.
+# - **Uses** `arms.py` for the scenario list and `palette.py` for colours, so
+#   the walkthrough shows the same numbers and the same colours as the report.
+#
+# It is kept as a plain `.py` with `# %%` cell markers rather than as an
+# `.ipynb` because a notebook's JSON diffs badly and stores its own output,
+# which is one more copy of a number that can go stale.
+#
 # ## How to run it
 #
 # ```bash

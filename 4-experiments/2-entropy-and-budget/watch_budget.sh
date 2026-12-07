@@ -15,6 +15,13 @@
 # simulator that has stopped producing output keeps its parent alive
 # indefinitely.
 #
+# ## What it reads, and what it writes
+#
+# - **Reads** `progress.txt` and the evaluation JSON count.
+# - **Writes** `logs/driver_stdout.log`.
+# - **Relaunches** `run_budget.sh` when no driver is running and
+#   `BUDGET_DONE` is absent.
+#
 # ## How to run it
 #
 # ```bash

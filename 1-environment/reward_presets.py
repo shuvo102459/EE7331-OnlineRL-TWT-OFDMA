@@ -24,6 +24,18 @@
 # it barely rewards sleeping at all. Measured against Equation (1) its
 # correlation with energy is near zero.
 #
+# ## What it reads, and what it writes
+#
+# - **Reads** nothing directly; it builds on `online_reward.py`.
+# - **Writes** nothing.
+# - **Used by** `twt_online_env.py`, which picks a preset by name, and by
+#   `6-verification/gate1b_preset_identity.py`.
+#
+# The presets are the three legacy reward shapes the report compares Eq. (1)
+# against. Keeping them here, built from the same code path, is what makes
+# "Eq. (1) beats all three" a statement about rewards rather than about four
+# different implementations.
+#
 # ## How to run it
 #
 # ```bash

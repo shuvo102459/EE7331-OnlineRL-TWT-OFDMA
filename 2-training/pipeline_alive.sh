@@ -18,6 +18,19 @@
 # before that used `pgrep -x bash`, which never matches a script with a
 # shebang at all.
 #
+# ## What it reads, and what it writes
+#
+# - **Reads** the process table, matching against the exact paths of the five
+#   pipeline scripts.
+# - **Writes** nothing. It prints what is running; `--quiet` makes it answer
+#   with its exit status alone.
+# - **Used by** `run_ppo_first.sh` and `relaunch.sh` before they start anything.
+#
+# The matching is deliberately strict -- executable, first argument, absolute
+# path -- because a loose `pgrep -f` once counted a `bash -c` that merely
+# *mentioned* a filename as three separate running jobs, and a watcher whose
+# own command line contained a script's name counted itself.
+#
 # ## How to run it
 #
 # ```bash

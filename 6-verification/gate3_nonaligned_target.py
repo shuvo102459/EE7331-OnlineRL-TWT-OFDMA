@@ -20,6 +20,20 @@
 # terminate. It is the regression test for a bug that was invisible while
 # it was happening, because every individual component looked healthy.
 #
+# ## What it reads, and what it writes
+#
+# - **Reads** nothing up front; it starts a short real training job.
+# - **Writes** scratch output under `results/gate3_nonaligned/`, which
+#   `.gitignore` skips so that running the gates on a fresh clone does not
+#   leave the tree looking modified.
+# - **Runs** `2-training/train_online.py` in a subprocess.
+# - **What it proves:** that a decision budget which is not a whole number of
+#   episodes still terminates. It once did not -- credit was given only at an
+#   episode boundary, so a target that was not a multiple of the episode length
+#   could never be reached, and the run waited forever. That cost two and a half
+#   days and sixteen of thirty-six cells, and this gate is why it cannot come
+#   back.
+#
 # ## How to run it
 #
 # ```bash

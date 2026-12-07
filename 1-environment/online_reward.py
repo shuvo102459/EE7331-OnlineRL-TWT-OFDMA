@@ -25,6 +25,19 @@
 # That is how the offline reward was built, and matching it matters more
 # than tidying it.
 #
+# ## What it reads, and what it writes
+#
+# - **Reads** `data/reward_constants.json` -- the eight numbers that were
+#   frozen on the offline training split and must never be refitted.
+# - **Writes** nothing. It is the reward function itself.
+# - **Used by** `twt_online_env.py` (every step of every training run),
+#   `reward_presets.py`, `freeze_reward_constants.py` and the identity gates.
+#
+# This is Eq. (1) of the report. If this file and the offline pipeline ever
+# disagreed by so much as a rounding step, the whole online-versus-offline
+# comparison would be between two different objectives -- which is exactly what
+# `6-verification/gate1_reward_identity.py` exists to rule out.
+#
 # ## How to run it
 #
 # ```bash

@@ -15,6 +15,18 @@
 # the text, because a check that can no longer fail is worse than no check
 # at all.
 #
+# ## What it reads, and what it writes
+#
+# - **Reads** each run's `manifest.json` and `episodes.jsonl`, and the
+#   evaluation JSONs.
+# - **Writes** nothing; prints pass or the list of problems and exits non-zero.
+#
+# This is the learning-curve arm's own version of
+# `report/check_report_claims.py`: it refuses to let the stage be marked done
+# if the runs behind it are incomplete or empty. An empty `episodes.jsonl` is
+# called out by name, because a gate that passes on no input is worse than no
+# gate -- two of ours did exactly that until they were tested against it.
+#
 # ## How to run it
 #
 # ```bash

@@ -26,6 +26,17 @@
 # 4. Runs its own claim checker so the figures and the report cannot drift
 #    apart.
 #
+# ## What it reads, and what it writes
+#
+# - **Reads** `RUN_DONE` and `progress.txt` markers to see what is finished,
+#   and each run's `snapshots.json` to know what to evaluate.
+# - **Writes** `stdout.log` and `eval.log` per run, then
+#   `results/TRAIN_STAGE_DONE` and finally `results/CURVES_DONE`.
+# - **Runs** `train_curves.py`, then the evaluation, then `make_figures.py`
+#   and `emit_table_tex.py`.
+#
+# `CURVES_DONE` is the switch everything else watches. Delete it to re-run.
+#
 # ## How to run it
 #
 # ```bash

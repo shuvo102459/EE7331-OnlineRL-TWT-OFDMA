@@ -34,6 +34,21 @@
 # 6. Rebuilds the comparison, the figures and the report, then verifies that
 #    every number in the report still matches the data.
 #
+# ## What it reads, and what it writes
+#
+# - **Reads** the simulator source, the frozen dataset under `data/`, and
+#   whatever state earlier stages already wrote -- which is how it knows what
+#   is left to do when you restart it.
+# - **Writes** training runs and their evaluations under each stage's own
+#   `results/`, then the tables and figures, then the rebuilt `report.pdf`.
+# - **Runs, in order:** the gates in `6-verification/`, the training drivers in
+#   `2-training/` and `4-experiments/`, the evaluation in `3-evaluation/`, then
+#   `5-analysis/run_comparison.sh` and `report/verify.sh`.
+#
+# `--gates`, `--analysis` and the other flags let you run one band of that
+# chain on its own; `--analysis` is the one worth knowing, because it rebuilds
+# everything the report prints in seconds and needs no simulator.
+#
 # ## How to run it
 #
 # ```bash

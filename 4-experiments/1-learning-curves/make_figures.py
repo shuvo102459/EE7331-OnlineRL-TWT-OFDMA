@@ -16,6 +16,18 @@
 # confidence intervals over the fifty worlds, and the script also writes a
 # spreadsheet of the exact plotted values.
 #
+# ## What it reads, and what it writes
+#
+# - **Reads** each run's `snapshots.json` and its `eval_ck*_s*.json` scores,
+#   plus `comparison_17.json` for the reference lines.
+# - **Writes** `Fig1_learning_curves` and `Fig2_exploration_cost` as `.pdf`,
+#   `.tiff` and preview `.png`, with a source-data workbook.
+# - **Needs** `fig_helpers.py`; see `FIG_HELPERS_DIR`.
+#
+# Fig. 1 appears in the extended version. The eight-page report keeps its
+# numbers in prose instead -- the figure was the last thing cut to make the
+# page limit.
+#
 # ## How to run it
 #
 # ```bash

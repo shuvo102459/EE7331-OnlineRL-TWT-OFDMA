@@ -17,6 +17,22 @@
 # palette, and the bars are bootstrap confidence intervals over the fifty
 # worlds.
 #
+# ## What it reads, and what it writes
+#
+# - **Reads** `results/comparison_17.json`.
+# - **Writes** `Fig3_scenario_comparison` and `Fig4_energy_throughput_plane`,
+#   each as `.pdf`, `.tiff` and a preview `.png`, plus a source-data workbook
+#   holding the exact values plotted -- so a reader can check a point on the
+#   figure against a number without rerunning anything.
+# - **Comes after** `build_comparison.py`.
+# - **Comes before** `sync_to_report.sh`.
+# - **Needs** `fig_helpers.py`, which is not in this repository. It prints
+#   where to point `FIG_HELPERS_DIR` if it cannot find it. The built PDFs are
+#   committed, so you only need this to *redraw* them.
+#
+# These two figures appear in the extended version. The short report prints
+# Fig. 2 from `make_fig_compare_1col.py` instead, which fits one column.
+#
 # ## How to run it
 #
 # ```bash

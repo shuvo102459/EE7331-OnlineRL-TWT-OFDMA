@@ -10,6 +10,13 @@
 # The same progress-based stall test as the other arms: a number must keep
 # rising, or the driver is relaunched.
 #
+# ## What it reads, and what it writes
+#
+# - **Reads** the evaluation count and `results/CONTROL5_DONE`.
+# - **Writes** `logs/nohup.log`.
+# - **Relaunches** `run_control5.sh` through `relaunch.sh`, and exits once the
+#   arm is done.
+#
 # ## How to run it
 #
 # ```bash

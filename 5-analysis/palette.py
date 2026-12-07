@@ -18,6 +18,16 @@
 # palette is the Okabe-Ito set, which stays distinguishable for the common
 # forms of colour blindness and in greyscale.
 #
+# ## What it reads, and what it writes
+#
+# - **Reads** and **writes** nothing. It is a handful of colour constants.
+# - **Used by** `make_comparison_figures.py`, `make_fig_compare_1col.py`,
+#   `analysis_notebook.py` and the learning-curve figures in
+#   `4-experiments/1-learning-curves/`. Because every figure imports the same
+#   file, a colour means the same thing in all of them: an algorithm keeps its
+#   colour from one figure to the next, which is what lets a reader follow it
+#   across the report.
+#
 # ## How to run it
 #
 # ```bash

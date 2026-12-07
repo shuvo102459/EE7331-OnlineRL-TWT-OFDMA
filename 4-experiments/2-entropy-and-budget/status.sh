@@ -12,6 +12,13 @@
 # command line, which is a distinction that matters when a backgrounded
 # shell function inherits the parent's exact arguments.
 #
+# ## What it reads, and what it writes
+#
+# - **Reads** `progress.txt`, `RUN_DONE` and the stage markers.
+# - **Writes** nothing; it prints a table of where every cell stands and the
+#   exact command to get the numbers.
+# - **Safe to run** at any time, including mid-training.
+#
 # ## How to run it
 #
 # ```bash

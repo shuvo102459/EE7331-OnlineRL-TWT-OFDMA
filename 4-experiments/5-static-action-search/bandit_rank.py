@@ -16,6 +16,12 @@
 # pulling digits out of the whole text, which picked up a count column and
 # produced a confident, wrong claim about which actions survived.
 #
+# ## What it reads, and what it writes
+#
+# - **Reads** the `a<action>_w<world>.json` evaluations.
+# - **Writes** nothing; prints the ranking.
+# - **Used between rounds** to decide which actions survive.
+#
 # ## How to run it
 #
 # ```bash

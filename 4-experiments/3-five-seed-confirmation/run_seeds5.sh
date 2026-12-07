@@ -27,6 +27,13 @@
 # 3. Summarises per seed as well as pooled, and runs a paired significance
 #    test against the offline baseline.
 #
+# ## What it reads, and what it writes
+#
+# - **Reads** seed 42's `RUN_DONE` first -- the other four only make sense if
+#   the published cell reproduces -- then each seed's markers.
+# - **Writes** per-run logs and `results/SEEDS5_DONE`.
+# - **Runs** `build_gate.sh`, the trainer per seed, then `summarize_seeds5.py`.
+#
 # ## How to run it
 #
 # ```bash

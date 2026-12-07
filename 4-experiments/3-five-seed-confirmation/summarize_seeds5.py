@@ -15,6 +15,16 @@
 # The paired test compares the two methods world by world over the same
 # fifty worlds, which is far more sensitive than comparing two averages.
 #
+# ## What it reads, and what it writes
+#
+# - **Reads** each seed's `snapshots.json` and its `eval_<tag>_s*.json` scores.
+# - **Writes** `results/seeds5_summary.json`.
+# - **Imported by** `summarize_extra.py` and `summarize_control5.py`, so the
+#   three arms score cells the same way rather than three similar ways.
+#
+# It refuses to write `SEEDS5_DONE` over a result it cannot report, which is
+# the difference between a finished run and a run that merely stopped.
+#
 # ## How to run it
 #
 # ```bash

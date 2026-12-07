@@ -18,6 +18,14 @@
 # high-duty schedules too -- so the estimate was systematically low. It now
 # sums the actual joules from the search's own files.
 #
+# ## What it reads, and what it writes
+#
+# - **Reads** the static-action evaluations, the agent runs' `snapshots.json`
+#   and their scores, plus `comparison_17.json` and `budget_summary.json`.
+# - **Writes** `results/bandit_summary.json`.
+# - **Feeds** the report's claim that an exhaustive screen ties the agent at
+#   2.85 times the energy.
+#
 # ## How to run it
 #
 # ```bash

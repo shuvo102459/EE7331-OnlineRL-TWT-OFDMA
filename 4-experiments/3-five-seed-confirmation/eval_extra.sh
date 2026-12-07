@@ -14,6 +14,13 @@
 # Filling them cost evaluation time only. It writes new result files beside
 # the checkpoints they came from and touches nothing else.
 #
+# ## What it reads, and what it writes
+#
+# - **Reads** which `eval_<tag>_s<world>.json` files already exist, and skips
+#   those.
+# - **Writes** the missing ones, plus `eval_extra.log` and
+#   `results/EXTRA_DONE`.
+#
 # ## How to run it
 #
 # ```bash

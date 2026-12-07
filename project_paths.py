@@ -35,6 +35,15 @@
 #    continue without them: it exits 3 with an explanation rather than letting
 #    a `FileNotFoundError` surface from somewhere deeper.
 #
+# ## What it reads, and what it writes
+#
+# - **Reads** and **writes** nothing. It puts the right directories on
+#   `sys.path` and exposes them as constants.
+# - **Used by** nearly every Python file in the repository, which is the point.
+#   Twenty-six imports across this project were once broken because each file
+#   guessed at its own relative path; one file that answers the question means
+#   there is one place to fix when the layout moves.
+#
 # ## How to run it
 #
 # It is imported, never run. Any script that needs a sibling folder's module

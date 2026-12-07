@@ -19,6 +19,17 @@
 # It waits for the main search to finish before starting so the two are not
 # competing for the same workers.
 #
+# ## What it reads, and what it writes
+#
+# - **Reads** `results/BANDIT_DONE` and waits for it; refuses to start if
+#   `BANDIT_FAILED` is there instead, because the finalists would not be
+#   reportable either.
+# - **Writes** the extra `a<action>_w<world>.json` evaluations and
+#   `results/FOLLOWON_DONE`.
+#
+# It scores the finalists -- and the agent's own action -- on the full fifty
+# worlds, which is what turns the screen's shortlist into a fair comparison.
+#
 # ## How to run it
 #
 # ```bash

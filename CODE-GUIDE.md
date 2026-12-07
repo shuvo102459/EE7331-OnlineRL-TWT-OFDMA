@@ -1,8 +1,19 @@
 # Code guide
 
-Every one of the 82 code files in this repository, in pipeline order, with what it is and why it exists.
+Every one of the 83 code files in this repository, in pipeline order, with what it is and why it exists.
 
 Each file also carries this description as a banner at the top of itself, followed by the original engineering note recording the measurements and the bugs behind its design. If you are reading the code, you do not need this page — but if you want the shape of the project before you open anything, start here.
+
+### What every file's banner tells you
+
+Each `.py` and `.sh` file opens with the same four headings, so you can answer the same questions about any of them without reading the code:
+
+- **What it is** — the objective, in one or two sentences.
+- **Why this file exists** — the problem it solves, and usually the bug or measurement that forced it. This is the part worth reading; most of these files exist because something went wrong once.
+- **What it reads, and what it writes** — its inputs, its outputs, and which other files come before and after it in the chain. If you want to know what breaks when you change a file, this is the section to read.
+- **How to run it** — the actual command. Files that are imported rather than run say so here instead.
+
+Longer files add a **What happens when it runs, step by step** section between the second and third.
 
 ---
 

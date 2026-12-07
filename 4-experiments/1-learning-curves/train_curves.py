@@ -15,6 +15,18 @@
 # what makes the learning curves and the exploration-cost comparison
 # possible.
 #
+# ## What it reads, and what it writes
+#
+# - **Reads** an existing `manifest.json` and resumes from it.
+# - **Writes**, per run: `episodes.jsonl` (one row per finished episode),
+#   `snapshots.json` (which checkpoint was taken at which decision count),
+#   `ck*.zip` snapshot weights, `progress.txt`, `manifest.json` and `RUN_DONE`.
+# - **Builds on** `2-training/train_online.py` and `twt_online_env.py`.
+# - **Comes before** `run_curves.sh`'s evaluation stage and `make_figures.py`.
+#
+# The snapshots are the whole point: scoring the same run at six budgets is
+# what turns a final number into a learning curve.
+#
 # ## How to run it
 #
 # ```bash

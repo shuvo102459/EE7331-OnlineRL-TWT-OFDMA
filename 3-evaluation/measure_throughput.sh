@@ -16,6 +16,17 @@
 # per second per worker, with no useful gain past four workers -- are what
 # set the budget and explain the `Challenges` section of the report.
 #
+# ## What it reads, and what it writes
+#
+# - **Reads** nothing; it runs real episodes.
+# - **Writes** its timing results under `results/`.
+# - **Feeds** the `Challenges` section of the report and the budget choice in
+#   `2-training/`.
+#
+# Nothing else depends on it, which is why it is safe to skip. It is here
+# because the 3,328-decision budget is a *measured* constraint, and a reader
+# who doubts the measurement should be able to repeat it.
+#
 # ## How to run it
 #
 # ```bash

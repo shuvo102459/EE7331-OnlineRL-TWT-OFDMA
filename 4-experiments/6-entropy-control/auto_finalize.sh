@@ -14,6 +14,13 @@
 # It does nothing itself except wait for the completion flag and call the
 # finalizer.
 #
+# ## What it reads, and what it writes
+#
+# - **Reads** `results/CONTROL5_DONE`, waiting for it.
+# - **Writes** nothing itself.
+# - **Runs** `finalize_control5.sh` the moment the control arm lands, so the
+#   last stage does not wait for someone to notice.
+#
 # ## How to run it
 #
 # ```bash

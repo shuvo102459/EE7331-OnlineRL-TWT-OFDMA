@@ -16,6 +16,15 @@
 # earlier version sat in `/tmp`, and a reboot deleted the watchdog while
 # leaving the thing it was supposed to be watching alive.
 #
+# ## What it reads, and what it writes
+#
+# - **Reads** `progress.txt` across the runs and counts the evaluation JSONs.
+# - **Writes** its watch log.
+# - **Relaunches** `run_curves.sh` if the driver disappears, and exits once
+#   `CURVES_DONE` is there.
+#
+# It watches *progress*, not the process list. A hung run keeps its process.
+#
 # ## How to run it
 #
 # ```bash

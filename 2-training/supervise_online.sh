@@ -24,6 +24,17 @@
 # 3. Launches up to K unfinished jobs as independent processes and waits.
 # 4. Repeats until every job reports its full budget spent.
 #
+# ## What it reads, and what it writes
+#
+# - **Reads** each run's `progress.txt`, falling back to `manifest.json`.
+# - **Writes** `stdout.log` beside each run.
+# - **Runs** `train_online.py`, restarting it when it stalls.
+# - **Run by** `run_rounds.sh`.
+#
+# The stall check is based on **progress**, not on whether the process exists.
+# A hung run still has a live process, and a watchdog that only checks for one
+# will watch it hang forever -- that mistake cost three days here.
+#
 # ## How to run it
 #
 # ```bash

@@ -16,6 +16,16 @@
 # the choice of reward 0.006. At this budget, which algorithm you pick
 # matters far more than what you ask it to optimise.
 #
+# ## What it reads, and what it writes
+#
+# - **Reads** each run directory's `eval_h1_s*.json` files, and optionally a
+#   `table_all_s*_round_*.json` grid table if one is passed with `--table`.
+# - **Writes** markdown to `--out` when given; otherwise it only prints.
+# - **What it is for:** this is where the variance decomposition comes from --
+#   how much of the spread in energy is explained by which algorithm you picked
+#   against which reward you asked it to optimise. The answer the report quotes
+#   (eta-squared 0.873 against 0.006) is this script's.
+#
 # ## How to run it
 #
 # ```bash

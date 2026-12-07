@@ -1,4 +1,73 @@
 #!/usr/bin/env python3
+# ---------------------------------------------------------------------------
+# # make_fig_compare_1col.py
+#
+# **What it is:** draws Fig. 2 of the report -- all seventeen scenarios on the
+# one metric the paper's claim is about, in a single column.
+#
+# ## Why this file exists
+#
+# Two reasons, and the second is the interesting one.
+#
+# The plain reason is space. The older three-panel figure spanned the full page
+# width to show energy efficiency, throughput and fairness side by side, and a
+# full-width figure costs roughly twice its own height out of an eight-page
+# budget. Table III already gives throughput and fairness as numbers with
+# intervals, so two of those three panels were paying a page-sized price to
+# restate a table.
+#
+# The real reason is that the old figure could draw only one kind of
+# uncertainty, and there are two here that mean completely different things. A
+# bar over the fifty evaluation worlds says *how reliably one trained policy
+# scores*. The spread across training seeds says *how reliably the algorithm
+# trains at all*. For A2C and DQN these agree and nobody would notice. For PPO
+# they differ by about 25 times: the bar spans 0.65 J/Mb/s while the five seeds
+# land between 8.89 and 19.04. A reader shown only the bar would conclude PPO
+# is the steadiest arm in the study, which is the opposite of true.
+#
+# So this figure draws both. The filled dot and its bar are the world-level
+# interval; the open rings behind it are the five individual training runs.
+# Where the rings are tight you can trust the bar. Where they are not, the
+# figure tells you so without anybody having to write a caveat.
+#
+# ## What happens when it runs, step by step
+#
+# 1. It reads the frozen comparison for the seventeen means and their intervals.
+# 2. For each online algorithm it reopens that algorithm's five training runs
+#    and recomputes each seed's own score from its fifty evaluation files, so
+#    the rings are measured here rather than copied from a summary.
+# 3. It plots the seventeen rows ordered by efficiency, colours them by entity
+#    from the shared palette, and draws the IQL and hand-designed controller
+#    reference lines.
+# 4. It saves the figure as PDF, TIFF and a PNG preview.
+#
+# ## What it reads, and what it writes
+#
+# - **Reads** `results/comparison_17.json` for the seventeen rows, and
+#   `<runs>/<algo>_eq1_s<seed>/eval_h1_s*.json` for the per-seed rings. The runs
+#   live beside the training code in the live project and under `run-data/` in a
+#   clone; the script tries both, and `ONLINE_RUNS` overrides it.
+# - **Writes** `Fig2_scenario_comparison_1col` as `.pdf`, `.tiff` and a preview
+#   `.png`, into `results/figures/` by default.
+# - **Comes after** `build_comparison.py`.
+# - **Comes before** `sync_to_report.sh`, which copies the PDF into
+#   `report/figures/` where `report.tex` includes it.
+# - **Needs** `fig_helpers.py` for the journal styling and export. It is not in
+#   this repository; the script prints where to point `FIG_HELPERS_DIR` if it
+#   cannot find it, and the built PDF is committed either way, so you only need
+#   this to *redraw* the figure.
+#
+# ## How to run it
+#
+# ```bash
+# FIG_HELPERS_DIR=/path/to/journal-figures/scripts \
+#     python3 5-analysis/make_fig_compare_1col.py
+# ```
+#
+# *Below this banner is the file's original engineering note. It is kept
+#  because it records the measurements and the bugs behind each decision.*
+# ---------------------------------------------------------------------------
+
 """
 make_fig_compare_1col.py -- the main comparison figure, single column.
 

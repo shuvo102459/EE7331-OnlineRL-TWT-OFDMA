@@ -21,6 +21,18 @@
 # So now the build is proved once, up front, before any cell runs -- and if
 # the cache is corrupt, it is deleted and rebuilt rather than used.
 #
+# ## What it reads, and what it writes
+#
+# - **Reads** the simulator build state.
+# - **Writes** nothing but its own output, and its exit status is the answer.
+# - **Comes before** any training in this folder.
+#
+# It exists because a build check once sat *inside* the per-episode loop, so
+# every episode re-ran cmake and ninja; parallel cells then corrupted the build
+# cache and five hours of attempts produced zero decisions. Build once, up
+# front, and check the exit status -- not whether an output file appeared,
+# which is true even when the build failed.
+#
 # ## How to run it
 #
 # ```bash

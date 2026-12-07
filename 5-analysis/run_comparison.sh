@@ -39,6 +39,22 @@
 # 5. **Sync and check** -- copies the generated artefacts into `report/`, then
 #    re-derives all 140 numbers the report prints and fails if any disagrees.
 #
+# ## What it reads, and what it writes
+#
+# - **Reads** the raw evaluations when they are present, and otherwise the
+#   committed `results/comparison_17.json`.
+# - **Writes** the tables into `results/`, the figures into `results/figures/`,
+#   then copies both into `report/` and rebuilds nothing else.
+# - **Runs, in order:** `verify_identity.py`, `build_comparison.py`,
+#   `emit_table.py`, `emit_ofdma_pairs.py`, `make_comparison_figures.py`,
+#   `make_fig_compare_1col.py`, `sync_to_report.sh` and `report/verify.sh`.
+#
+# Stages 1 and 2 need the raw per-episode evaluations, which are not in this
+# repository. They are skipped with a notice in a fresh clone, and that is the
+# normal case -- the remaining stages work from the frozen JSON and are enough
+# to regenerate every display item in the report and re-check all 140 of its
+# numbers.
+#
 # ## How to run it
 #
 # ```bash
