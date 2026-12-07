@@ -11,6 +11,15 @@
 \usetikzlibrary{arrows.meta,positioning,fit,backgrounds}
 \usepackage[hidelinks]{hyperref}
 
+\newcommand{\ProjectRepositoryLink}{\url{https://github.com/shuvo102459/EE7331-OnlineRL-TWT-OFDMA}}
+% Put the link in the bottom margin, including on the IEEE title page.
+\AddToHook{shipout/foreground}{%
+  \put(0,-\dimexpr\paperheight-0.42in\relax){%
+    \makebox[\paperwidth][c]{\normalfont\footnotesize
+      Project repository: {\urlstyle{same}\ProjectRepositoryLink}}%
+  }%
+}
+
 \definecolor{cBASE}{HTML}{6E6E6E}
 \definecolor{cOFF}{HTML}{0072B2}
 \definecolor{cON}{HTML}{D55E00}
@@ -774,19 +783,18 @@ trigger frames to distinguish OFDMA configuration from radio use.
 
 \section*{Reproducibility}
 
-The code repository includes experiment configurations and frozen
-evaluation outputs. From its root, run \texttt{bash report/verify.sh}
-to check predefined values against
-the archived data. Redrawing the plots requires the plotting helper.
-Simulator validation requires ns-3 and the original inputs.
+The project repository~\cite{projectrepo} contains the code, configurations,
+and frozen evaluation data. Run \texttt{bash report/verify.sh} from its root
+to check the reported values. Plotting and simulator checks require the
+plotting helper and original ns-3 inputs, respectively.
 
 \section*{AI Acknowledgment}
 
-The author used AI assistance, including OpenAI Codex, for writing, editing,
-and concept review and for coding, debugging, and environment setup. The
-author carried out the project, made the technical decisions, and reviewed
-the resulting text and code. AI assistance helped refine the work. The
-author takes responsibility for the methods, results, and final report.
+The author carried out the project and made the technical decisions.
+AI assistance, including OpenAI Codex, helped refine the writing, editing,
+and concept review and supported coding, debugging, and environment setup.
+The author reviewed the text and code and takes responsibility for the
+methods, results, and final report.
 
 \begin{thebibliography}{99}
 \footnotesize
@@ -875,6 +883,10 @@ learning,'' in \emph{Proc. ICML}, 2016.
 \bibitem{dqnref}
 V.~Mnih \emph{et al.}, ``Human-level control through deep reinforcement
 learning,'' \emph{Nature}, vol.~518, pp.~529--533, 2015.
+
+\bibitem{projectrepo}
+A.~S.~Anwar, ``EE 7331 Online RL TWT OFDMA,'' GitHub repository, 2026.
+[Online]. Available: \ProjectRepositoryLink
 \end{thebibliography}
 
 \end{document}
