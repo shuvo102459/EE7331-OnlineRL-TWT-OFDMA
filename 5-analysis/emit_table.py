@@ -97,15 +97,15 @@ L = [
     # cost about a third of a page on its own. Anything a reader needs but
     # cannot find here is in Section IV.
     "\\caption{All seventeen scenarios on the fifty reserved evaluation worlds "
-    "(seeds 90000--90049) under one configuration: 1~AP, 16~STA, the 760-way "
-    "joint TWT$+$OFDMA action space, and one scorer byte-identical across both "
-    "code trees. $n$ is the number of independent training runs ($n=1$ for a "
-    "deterministic baseline). Energy efficiency is a ratio of means, "
-    "$\\overline{E}/\\overline{\\mathrm{Thr.}}$; fairness is Jain's index over "
-    "the 16 stations; Viol.\\ is the fraction of decisions missing the delay "
-    "budget. Lower is better for J/Mb/s, delay and Viol. Bold marks the best "
-    "overall and the best online method; all learned rows use the Eq.~(1) "
-    "reward.}",
+    "(seeds 90000--90049) under one configuration, scored by one byte-identical "
+    "scorer across both code trees. $n$ is the number of independent training "
+    "runs ($n=1$ for a deterministic baseline). Energy efficiency is a ratio of "
+    "means, $\\overline{E}/\\overline{\\mathrm{Thr.}}$, over a common "
+    "$T=86.016$~s window; dividing by $T$ gives J/Mb and changes no ranking. "
+    "Fairness is Jain's index over the 16 stations; Viol.\\ is the fraction of "
+    "decisions missing the delay budget; lower is better for J/Mb/s, delay and "
+    "Viol. Bold marks the best overall and the best online arm; all learned "
+    "rows use Eq.~(1).}",
     "\\label{tab:all17}",
     # scriptsize, not footnotesize: eleven columns of a full-width float
     # overflow the text block at footnotesize once the OFDMA column is

@@ -405,7 +405,7 @@ REPORT=report/extended-version bash report/verify.sh   # the longer version
 ```
 
 Both print `140/140 numeric claims match the data` in a few seconds. The short
-one also prints 18 lines marked NOTE — claims the checker can test that are no
+one also prints 34 lines marked NOTE — claims the checker can test that are no
 longer in the text, each one a passage cut to meet the page limit. The longer
 version prints none, which is the evidence those cuts removed whole claims
 rather than leaving broken ones behind. It also

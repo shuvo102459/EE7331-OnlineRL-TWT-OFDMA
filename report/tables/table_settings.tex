@@ -1,0 +1,44 @@
+% Values transcribed from code/train_online.py (PPO_KW/A2C_KW/DQN_KW) and the
+% sealed offline pipeline's run_matched_seeds10.sh. Checked by gate 4.
+\begin{table}[t]
+\caption{Complete training settings for both arms. Where the offline arm fixes
+a value the online arm matches it rather than tuning it; everything else follows
+a tuned reference configuration, Adam throughout. In the last three rows,
+rollout cycles differ by 51$\times$ but \emph{gradient steps} by only
+1.3$\times$, which is why we do not treat update cadence as the established
+cause of PPO's result.
+\textit{Shared}: $\gamma=0.95$, MLP $128\times128$, no observation or reward
+normalisation, 5 seeds (42--46), final weights, no early stop.
+\textit{Offline arm}, all five: 200 epochs, batch 512, lr $10^{-3}$, hidden
+128, $\tau=0.005$, target clip $\pm50$, CQL $\alpha=0.5$, IQL expectile
+$0.7$, 10 seeds (42--51), checkpoint by fitted-Q evaluation over milestones
+every 50 epochs --- never by evaluation-world score.}
+\label{tab:cfg}
+\label{tab:updates}
+\centering\footnotesize
+\begin{tabular}{@{}llll@{}}
+\toprule
+& \textcolor{cPPO}{PPO} & \textcolor{cA2C}{A2C} & \textcolor{cDQN}{DQN} \\
+\midrule
+Learning rate      & $3\times10^{-4}$ & $7\times10^{-4}$ & $10^{-3}$ \\
+Rollout $n$        & 256              & 5                & --- \\
+Minibatch          & 64               & ---              & 512 \\
+Epochs / rollout   & 10               & 1                & --- \\
+Clip range         & 0.2              & ---              & --- \\
+GAE $\lambda$      & 0.95             & 1.0              & --- \\
+Entropy coef.\ $\lambda_H$ & 0.01     & 0.01             & --- \\
+Value coef.        & 0.5              & 0.5              & --- \\
+Max grad.\ norm    & 0.5              & 0.5              & --- \\
+Train every        & ---              & ---              & 4 steps \\
+Learning starts    & ---              & ---              & 1{,}000 \\
+Target update      & ---              & ---              & 200; $\tau=0.005$ \\
+Exploration        & ---              & ---              & $\epsilon:1\!\to\!0.05$ \\
+                   &                  &                  & over 30\% of budget \\
+Replay buffer      & ---              & ---              & 200{,}000 \\
+\midrule
+Decisions spent    & 3{,}328          & 3{,}330          & 3{,}328 \\
+Rollout cycles     & 13               & 666              & 582 \\
+\textbf{Gradient steps} & \textbf{520} & \textbf{666} & \textbf{582} \\
+\bottomrule
+\end{tabular}
+\end{table}

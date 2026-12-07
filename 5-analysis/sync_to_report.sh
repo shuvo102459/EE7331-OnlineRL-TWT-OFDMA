@@ -48,6 +48,7 @@ n=0
 # Figures. Each line lists the places a figure might have been generated, in
 # priority order; the first one found wins.
 for base in Fig1_learning_curves Fig2_exploration_cost \
+            Fig2_scenario_comparison_1col \
             Fig3_scenario_comparison Fig4_energy_throughput_plane; do
   for src in "$REPO/figures/$base.pdf" \
              "$HERE/results/figures/$base.pdf" \
@@ -62,7 +63,7 @@ for base in Fig1_learning_curves Fig2_exploration_cost \
 done
 
 # Tables.
-for base in table_17_scenarios table_online; do
+for base in table_17_scenarios table_online table_ofdma_pairs; do
   for src in "$REPO/results/$base.tex" \
              "$HERE/results/$base.tex" \
              "$REPO/run-data/curves/results/$base.tex"; do

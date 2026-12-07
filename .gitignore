@@ -58,6 +58,14 @@ report/extended-version/*.synctex.gz
 # looking modified. It did, before this entry.
 results/gate3_nonaligned/
 
+# The figure scripts redraw into results/figures/ before sync_to_report.sh
+# copies the PDF where the report wants it. Same reasoning as the line above:
+# running `5-analysis/run_comparison.sh` on a fresh clone must not leave the
+# tree looking modified. The canonical copies are tracked, in figures/ and
+# report/figures/; the .tiff and preview .png beside them are regenerated
+# every run and are 1.5 MB that nothing reads.
+results/figures/
+
 # ----------------------------------------------------------- editor / OS cruft
 .DS_Store
 .vscode/

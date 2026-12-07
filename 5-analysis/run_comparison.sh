@@ -88,10 +88,14 @@ fi
 
 echo; echo "== 3/5  tables (tex, csv, md)"
 "$PY" "$HERE/emit_table.py"
+"$PY" "$HERE/emit_ofdma_pairs.py"
 
 echo; echo "== 4/5  figures"
 "$PY" "$HERE/make_comparison_figures.py" || {
   echo "   figures not redrawn; the committed PDFs under figures/ are unchanged"
+}
+"$PY" "$HERE/make_fig_compare_1col.py" || {
+  echo "   Fig. 2 not redrawn; the committed PDF under figures/ is unchanged"
 }
 
 echo; echo "== 5/5  sync into report/ and check every claim"

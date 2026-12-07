@@ -193,7 +193,11 @@ the same value in a figure have one origin.
 
 **[`emit_table.py`](5-analysis/emit_table.py)** — renders the comparison as LaTeX, CSV and Markdown from the JSON.
 
+**[`emit_ofdma_pairs.py`](5-analysis/emit_ofdma_pairs.py)** — pulls out the four controlled OFDMA pairs. Across the twelve online arms, efficiency and how often a policy enables uplink OFDMA are strongly correlated, but the points sit in three algorithm-shaped clusters, so that correlation cannot tell "OFDMA costs energy" apart from "DQN is bad". These four pairs can: each holds the controller fixed and moves only the OFDMA bit, and the script counts how many of the fifty worlds get worse. The answer is all fifty, in all four.
+
 **[`make_comparison_figures.py`](5-analysis/make_comparison_figures.py)** — draws the figure that compares all seventeen scenarios on the three metrics at once.
+
+**[`make_fig_compare_1col.py`](5-analysis/make_fig_compare_1col.py)** — the single-column version of that comparison, and the one the report actually prints. It draws two uncertainties that are easy to confuse: a filled dot with a bar is the mean over the fifty evaluation worlds and its bootstrap interval, which says how reliably *a trained policy* scores; the open rings behind it are the five individual training seeds, which say how reliably the *algorithm trains*. For A2C and DQN the two agree. For PPO the rings span more than ten J/Mb/s while the bar spans 0.65, which is the whole reason the rings are drawn.
 
 **[`palette.py`](5-analysis/palette.py)** — one colour scheme for every figure and table in the report.
 
