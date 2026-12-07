@@ -1,20 +1,10 @@
 # Frozen results
 
-**The report is built from these files, not from the raw runs.** Everything in
-`report/report.pdf` — all 140 numeric claims, both tables, all three figures —
-is derived from what is in this folder, which is why the whole study can be
-verified in seconds without the simulator:
-
-```bash
-cd .. && ./5-analysis/run_comparison.sh    # rebuild every table and figure
-cd .. && ./run_all.sh --analysis           # check all 140 claims
-```
-
-The per-run model weights and the DQN replay buffers are **not** in git — 194
-checkpoints and 27 replay buffers come to about 11 GB, and they reproduce from
-the code. These summaries are the reviewable artefact.
-
----
+The frozen summaries support the comparison tables and report checks. Run
+`bash report/verify.sh` and `bash 5-analysis/run_comparison.sh` from the
+repository root. The built plots are included. The
+[reproduction guide](../README-reproduce.md) lists the additional inputs
+needed to redraw plots and recompute summaries.
 
 ## The main comparison
 

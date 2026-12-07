@@ -1,6 +1,6 @@
 # Code guide
 
-Every one of the 83 code files in this repository, in pipeline order, with what it is and why it exists.
+The submission scripts in workflow order, with their purpose and entry points.
 
 Each file also carries this description as a banner at the top of itself, followed by the original engineering note recording the measurements and the bugs behind its design. If you are reading the code, you do not need this page — but if you want the shape of the project before you open anything, start here.
 
@@ -124,6 +124,8 @@ not an accident of reuse; it is what makes the comparison legitimate.
 
 **[`run_seeds5.sh`](4-experiments/3-five-seed-confirmation/run_seeds5.sh)** — repeats the winning configuration on five independent seeds, to find out whether the headline result was real or lucky.
 
+**[`sitecustomize.py`](4-experiments/3-five-seed-confirmation/sitecustomize.py)** — the fix for the most expensive bug in the project. Python imports this file by itself at interpreter start, which is the only hook that reaches a spawned child, so `--no-build` finally survives into the ns-3 subprocess. Before it, every episode ran a full build check, four parallel cells corrupted the shared build cache, and 5 h 21 min and 39 attempts produced zero decisions while the status script said "training".
+
 **[`status.sh`](4-experiments/3-five-seed-confirmation/status.sh)** — prints what this arm is doing. Read-only; changes nothing.
 
 **[`summarize_extra.py`](4-experiments/3-five-seed-confirmation/summarize_extra.py)** — summarises the extra checkpoint sets scored by `eval_extra.sh`.
@@ -157,6 +159,8 @@ not an accident of reuse; it is what makes the comparison legitimate.
 **[`bandit_rank.py`](4-experiments/5-static-action-search/bandit_rank.py)** — ranks the surviving actions after each round and prints the shortlist for the next one.
 
 **[`eval_static.py`](4-experiments/5-static-action-search/eval_static.py)** — scores one fixed action on one world, through the same evaluator every other arm uses.
+
+**[`finalize_followon.sh`](4-experiments/5-static-action-search/finalize_followon.sh)** — the unattended last step. It waits for the final duplicate-check cell, re-runs the three gates, and widens one sentence of the disclosures only if the new data agrees with it. If the data disagrees it writes nothing and says so, because rewording a claim whose truth value just changed is a judgement, not a substitution.
 
 **[`followon_a329.sh`](4-experiments/5-static-action-search/followon_a329.sh)** — scores the two actions the search eliminated early on all fifty worlds, to confirm they were the best ones.
 
@@ -212,7 +216,7 @@ the same value in a figure have one origin.
 
 **[`palette.py`](5-analysis/palette.py)** — one colour scheme for every figure and table in the report.
 
-**[`run_comparison.sh`](5-analysis/run_comparison.sh)** — rebuilds the entire comparison -- gate, data, table, figures -- in dependency order, in seconds.
+**[`run_comparison.sh`](5-analysis/run_comparison.sh)** — regenerates comparison tables from the frozen summary. Rebuilding the summary and redrawing plots require the original evaluations and plotting helper.
 
 **[`verify_identity.py`](5-analysis/verify_identity.py)** — proves the seventeen scenarios really are comparable -- same network, same worlds, same scorer -- rather than assuming it.
 
@@ -229,7 +233,9 @@ the same value in a figure have one origin.
 These are the files that decide whether the study is a comparison or a
 coincidence. Two of them changed what this project was able to claim.
 
-**[`check_report_claims.py`](6-verification/check_report_claims.py)** — re-derives every number printed in the report from the stored run data, and fails if any of them disagrees.
+**[`check_report_claims.py`](6-verification/check_report_claims.py)** — checks predefined values against the stored run data and validates the headline comparison in the abstract.
+
+**[`check_claims_online.py`](6-verification/check_claims_online.py)** — refuses to publish a training-grid table unless the manifests, the saved models and the fifty evaluation files per cell actually back every row. Each of the four things it checks has happened here: a budget misreported as 3,066 when the real interaction was 5,336, a round-2 driver about to publish round-1 models, an evaluation stage about to score a half-trained checkpoint, and a queue that starved 7 of 36 cells for three and a half days. Every check is stated over the grid the run was asked for, never over whatever is on disk, which is what the last of those cost.
 
 **[`gate0_imports.py`](6-verification/gate0_imports.py)** — imports every Python file in the repository and fails if any of them cannot find a module that is sitting right there in the tree. It exists because this repository was published with its own entry point unable to import: grouping the files by role broke 26 cross-folder imports, `train_online.py` died instantly on a fresh clone, and every check of the finished results stayed green throughout.
 
@@ -245,7 +251,7 @@ coincidence. Two of them changed what this project was able to claim.
 
 **[`gate3_nonaligned_target.py`](6-verification/gate3_nonaligned_target.py)** — proves a budget that is not a whole number of episodes can still finish -- the livelock that cost 2.5 days.
 
-**[`verify.sh`](report/verify.sh)** — the one command that fact-checks the report. It points the checker above at the frozen run data in `run-data/` and at either version of the report, so a fresh clone can verify all 140 claims without simulating anything.
+**[`verify.sh`](report/verify.sh)** — the one command that fact-checks the report. It points the checker above at the frozen run data in `run-data/` and at either version of the report, so a fresh clone can run the archived-data checks without simulating.
 
 ---
 

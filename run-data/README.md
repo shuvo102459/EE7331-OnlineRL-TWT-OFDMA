@@ -23,8 +23,8 @@ but Python and NumPy:
 bash report/verify.sh
 ```
 
-That re-derives all 140 numbers the report states and compares each one against
-the text. It takes a few seconds.
+The checker compares predefined values against the archived results and
+tests the headline comparison where it appears in the abstract.
 
 ## What is in each folder
 
@@ -73,9 +73,5 @@ bash report/verify.sh                               # the 8-page report
 REPORT=report/extended-version bash report/verify.sh  # the longer version
 ```
 
-Both print `140/140 numeric claims match the data`. The short one also prints
-18 lines marked NOTE, each naming a claim the checker knows how to test that is
-no longer in the text — those are the passages cut to meet the eight-page
-limit. The longer version prints **no** NOTEs at all, which is the evidence
-that the cuts removed whole claims cleanly rather than leaving reworded or
-broken ones behind.
+Both print a tally of the predefined numeric checks. Notes identify expected
+numbers that were absent from the source.

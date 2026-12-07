@@ -119,9 +119,13 @@ gates(){
 analysis(){
   say "rebuilding comparison, figures and report"
   ./5-analysis/run_comparison.sh || die "the comparison failed to rebuild"
-  ( cd report && latexmk -pdf -interaction=nonstopmode report.tex >/dev/null 2>&1 ) \
-    || echo "note: LaTeX not available, skipping the PDF rebuild"
-  say "checking every number in the report against the data"
+  if command -v latexmk >/dev/null; then
+    ( cd report/extended-version && latexmk -pdf -interaction=nonstopmode -halt-on-error report-extended.tex ) \
+      || die "report PDF failed to build"
+  else
+    echo "note: latexmk unavailable, keeping the built PDF"
+  fi
+  say "checking the report against archived results"
   # Via verify.sh, which knows where the frozen run data is. Setting the two
   # environment variables here by hand got it wrong once: the checker wants the
   # directory that *contains* results/comparison_17.json, not the results
@@ -149,14 +153,17 @@ say "step 4/6  scoring every policy on the fifty reserved worlds"
 ./3-evaluation/run_eval_stage.sh || die "evaluation stopped with an error"
 
 say "step 5/6  the six follow-up experiments"
-for arm in 1-learning-curves 2-entropy-and-budget 3-five-seed-confirmation \
-           4-control-interval-ablation 5-static-action-search 6-entropy-control; do
-  d="4-experiments/$arm"
-  drv="$(ls "$d"/run_*.sh 2>/dev/null | head -1)"
-  [ -n "$drv" ] || { echo "  no driver in $d, skipping"; continue; }
-  echo "  --- $arm ---"
-  ( cd "$d" && "./$(basename "$drv")" ) || echo "  $arm stopped with an error; continuing with the rest"
+for driver in \
+    1-learning-curves/run_curves.sh \
+    2-entropy-and-budget/run_budget.sh \
+    3-five-seed-confirmation/run_seeds5.sh \
+    4-control-interval-ablation/run_hold10.sh \
+    5-static-action-search/run_bandit.sh \
+    6-entropy-control/run_control5.sh; do
+  path="4-experiments/$driver"
+  echo "  --- ${driver%/*} ---"
+  ( cd "${path%/*}" && bash "${path##*/}" ) || die "${driver%/*} failed"
 done
 
 analysis
-say "done -- report/report.pdf is rebuilt and verified"
+say "done -- report/extended-version/report-extended.pdf is checked"

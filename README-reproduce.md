@@ -6,42 +6,30 @@ reported numbers, and it takes seconds.
 
 ---
 
-## Level 1 — check the results (seconds, no simulator)
+## Level 1 — check the results from archived data
 
-Everything the report prints is derived from the frozen data in
-[`results/`](results/). You do not need ns-3, a GPU or a trained model to verify
-any of it.
+From the repository root, use Python with NumPy available. To use an isolated
+Python environment:
 
 ```bash
 python3 -m venv venv
-./venv/bin/pip install -r requirements.txt
-
-# prove the seventeen scenarios are comparable, then rebuild every
-# table and figure from the stored evaluation data
-./5-analysis/run_comparison.sh
+source venv/bin/activate
+python -m pip install numpy
+bash report/verify.sh
 ```
 
-That runs the identity gate first — it refuses to assume the rows are
-comparable and checks that every arm used the same network, the same fifty
-worlds and the same scorer — and then rebuilds the comparison JSON, the LaTeX
-table and the figures.
-
-Then confirm the report agrees with the data:
-
-```bash
-./run_all.sh --analysis
-```
-
-Expect `140/140 numeric claims match the data`. If any claim disagrees, the
-script exits non-zero and names the number, the printed value and the value the
-data gives.
-
----
+The checker compares predefined values against archived results and validates
+the headline comparison in the abstract. Run `bash 5-analysis/run_comparison.sh`
+to regenerate the comparison tables and run the checker again. Recomputing
+the summary requires the original per-world evaluations. Redrawing plots
+requires the plotting helper (`FIG_HELPERS_DIR`). The archived plot PDFs can be
+used to rebuild the report with `latexmk` and a TeX distribution.
 
 ## Level 2 — verify the experimental setup (minutes, simulator needed)
 
-This is the part worth running if you are judging whether the comparison is
-sound. Four gates, no training.
+The gates check imports, reward consistency, environment behavior and
+termination at a non-aligned budget. Gates that lack input files or runtime
+dependencies report themselves as skipped.
 
 ```bash
 ./run_all.sh --gates
@@ -49,6 +37,7 @@ sound. Four gates, no training.
 
 | Gate | What it proves |
 |---|---|
+| 0 | the Python entry points can import their dependencies |
 | 1 | the online reward reproduces the offline one, value for value, over the logged dataset |
 | 1b | the same, for the three preset rewards |
 | 2 | the environment is the published MDP: determinism, state encoding, episode length, action decoding |
@@ -89,10 +78,11 @@ three-quarters of the way through.
 mkdir -p $NS3/scratch/scenario4-rl-agent
 cp twt-ofdma-online-simulation.cc \
    $NS3/scratch/scenario4-rl-agent/scenario4_rl_twt_ofdma.cc
-cd $NS3 && ./ns3 build scenario4_rl_twt_ofdma
+(cd "$NS3" && ./ns3 build scenario4_rl_twt_ofdma)
 ```
 
-Then prove it, once, before spending an attempt on it:
+Build the Python binding as described in [the prerequisites](README.md#2-prerequisites).
+Then run the build check from the repository root:
 
 ```bash
 ./4-experiments/3-five-seed-confirmation/build_gate.sh
@@ -146,16 +136,17 @@ Fifty reserved worlds (seeds 90000–90049) per policy, through the same
 
 ### 5. Run the six experiments
 
-Each is independent and each writes only inside its own folder:
+Run these drivers in order from the repository root. Some runs use the
+seed-42 outputs from the budget sweep.
 
 ```bash
-for arm in 4-experiments/*/; do ( cd "$arm" && ./run_*.sh ); done
+bash 4-experiments/1-learning-curves/run_curves.sh
+bash 4-experiments/2-entropy-and-budget/run_budget.sh
+bash 4-experiments/3-five-seed-confirmation/run_seeds5.sh
+bash 4-experiments/4-control-interval-ablation/run_hold10.sh
+bash 4-experiments/5-static-action-search/run_bandit.sh
+bash 4-experiments/6-entropy-control/run_control5.sh
 ```
-
-Or individually — see the table in
-[README.md section 6](README.md#6-the-six-experiments). Experiments 4, 5 and 6
-returned answers unfavourable to the headline; they are in the report for that
-reason.
 
 ### 6. Rebuild and verify
 
@@ -172,7 +163,7 @@ reason.
 ```
 
 It does all of the above in dependency order, stops if a gate fails, and
-finishes by rebuilding the report and checking all 140 claims against the data.
+finishes by rebuilding the available analysis artifacts and checking predefined values against the data.
 
 ---
 

@@ -2,8 +2,8 @@
 
 # # check_report_claims.py
 #
-# **What it is:** the machine that re-reads all 140 numbers in the report out
-# of the raw experiment output and shouts if any of them is wrong.
+# **What it is:** checks predefined report values against archived results
+# and validates the headline comparison where it appears in the abstract.
 #
 # ## Why this file exists
 #
@@ -814,6 +814,30 @@ for name, printed, actual, dp in CHECKS:
                      f"{actual:.6g} (rounds to {got})")
     else:
         ok += 1
+
+# Match the claims in context so an incorrect abstract value cannot be
+# masked by the correct value elsewhere in the report.
+abstract = re.search(r"\\begin\{abstract\}(.*?)\\end\{abstract\}", PROSE, re.S)
+headline = re.search(
+    r"A2C reaches\s+(?P<a2c>\d+\.\d+)~J/Mb/s,\s+"
+    r"(?P<controller_gap>\d+\.\d+)\\% better than the hand-designed\s+"
+    r"controller and\s+(?P<iql_gap>\d+\.\d+)\\% above IQL,\s+"
+    r"the best offline method\s+\((?P<iql>\d+\.\d+)~J/Mb/s\)",
+    abstract.group(1) if abstract else "",
+)
+if not headline:
+    fails.append("Abstract: expected the A2C, controller and IQL comparison.")
+else:
+    for key, label, value, decimals in (
+        ("a2c", "A2C efficiency", a["J_per_Mbps"], 2),
+        ("controller_gap", "A2C improvement over the controller", abs(hv["pct_change"]), 1),
+        ("iql_gap", "A2C gap to IQL", qv["pct_change"], 1),
+        ("iql", "IQL efficiency", i_["J_per_Mbps"], 2),
+    ):
+        expected = f"{value:.{decimals}f}"
+        if headline[key] != expected:
+            fails.append(f"Abstract {label}: report prints {headline[key]}, "
+                         f"data gives {expected}.")
 
 # Is each printed value actually IN the report text?
 # IEEEtran writes thousands as 499{,}176, so a bare-digit search finds none of

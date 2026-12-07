@@ -36,6 +36,7 @@
 \setlength{\abovedisplayskip}{4pt plus 2pt minus 2pt}
 \setlength{\belowdisplayskip}{4pt plus 2pt minus 2pt}
 
+\linespread{1.045}
 \begin{document}
 
 \title{Learning Online or Learning from Logs? Comparing PPO, A2C and DQN
@@ -46,37 +47,26 @@ Charles Wiame, and Marcelo Menezes De Carvalho}
 \IEEEauthorblockA{\textit{Department of Electrical Engineering} \\
 \textit{Texas State University}, San Marcos, TX, USA \\
 Emails: \{ahmed.selim.anwar, poy18, jjsadique, cwiame, mmcarvalho\}@txstate.edu \\
-EE 7331 Reinforcement Learning --- Final Project}}
+EE 7331 Reinforcement Learning, Final Project}}
 
 \maketitle
 
 \begin{abstract}
-Target Wake Time (TWT) and uplink OFDMA jointly determine how much energy an
-IEEE 802.11ax network spends per unit of delivered throughput, yet the two are
-usually scheduled separately and by hand. We formulate their joint control as a
-760-way discrete action over a 130-dimensional state and ask a question the
-wireless RL literature has not answered: under a \emph{small} online
-interaction budget, how close can an agent learning in the live network get to
-policies trained \emph{offline} on an existing logged dataset, and what does
-each one's training experience cost in network energy? Using ns-3.44 and a
-single evaluation configuration for every arm, we train PPO, A2C and DQN for
-3{,}328 decisions each --- 3.9\% of the 85{,}890 logged transitions the offline
-agents train on, so the budget is matched \emph{across the online algorithms},
-not between the two arms --- and score them against five published offline
-agents and nine non-learning baselines on fifty held-out worlds. A2C reaches 5.64~J/Mb/s,
-34.9\% better than a hand-designed controller and within 14.8\% of the best
-offline method (IQL, 4.91~J/Mb/s), while consuming 12.8~kJ of exploration
-against the 499~kJ spent logging the offline dataset. That 14.8\% is a property of the budget rather than of online learning: at
-four times the interaction the same algorithm reaches or beats IQL --- two of
-five seeds at the published setting, five of five at 4.48~J/Mb/s with the
-entropy bonus raised --- while still emitting a single static action. PPO and
-DQN both fail, the latter worse than disabling TWT altogether, so algorithm
-choice dominates reward choice ($\eta^2=0.873$ against $0.006$ for the variance
-in energy). We report the failures as results, and they reframe the headline: A2C's
-advantage is a collapse onto one static schedule --- TWT schedule 18, OFDMA
-disabled --- so the experiment demonstrates efficient discovery of a good
-static operating point, not adaptive joint scheduling, and the advantage
-vanishes at the coarser control interval the offline data was logged at.
+We compare online and offline reinforcement learning for joint Target Wake
+Time (TWT) and uplink OFDMA control in IEEE 802.11ax, using ns-3.44 and fifty
+held-out evaluation worlds. PPO, A2C and DQN share a target of 3{,}328
+simulator decisions, or 3.9\% of the 85{,}890 transitions used to train the
+offline policies. A2C reaches 5.64~J/Mb/s, 34.9\% better than the hand-designed
+controller and 14.8\% above IQL, the best offline method (4.91~J/Mb/s).
+The seed-42 A2C run spent 12.8~kJ on exploration, compared with 499~kJ to log
+the offline dataset. Each A2C fit settled on one action with OFDMA disabled,
+with the TWT schedule varying by seed. At four times the budget, two of five
+A2C fits beat IQL at the original entropy setting and five of five beat it
+with a higher entropy bonus, averaging 4.48~J/Mb/s. PPO was inconsistent and
+DQN scored worse than disabling TWT. At the coarser training interval, A2C
+scored 7.90~J/Mb/s and received fewer optimizer updates. The results show
+how quickly A2C discovers a good fixed operating point under the tested
+conditions and quantify the energy used to find it.
 \end{abstract}
 \begin{IEEEkeywords}
 reinforcement learning, offline reinforcement learning, IEEE 802.11ax, target
@@ -86,68 +76,55 @@ wake time, uplink OFDMA, energy efficiency, sample efficiency, ns-3
 \section{Introduction}
 
 A Wi-Fi 6 access point serving battery-powered stations has two interacting
-scheduling levers. \emph{Target Wake Time} (TWT) decides when each station may
-sleep, setting its idle-listening energy; \emph{uplink OFDMA} decides whether
-the access point solicits several stations at once in separate resource units,
-setting how much airtime each transmission costs. Choosing one well changes
-what the other should do --- waking a station to answer a trigger frame is
-worthwhile only if the resource unit it receives carries enough of its backlog
-to justify the radio energy --- yet standard practice schedules them separately
-with hand-tuned thresholds.
+scheduling levers. Target Wake Time (TWT) decides when each station may sleep,
+which sets its idle-listening energy. Uplink OFDMA decides whether the access
+point solicits several stations at once in separate resource units, which sets
+how much airtime each transmission costs. Choosing one well changes what the
+other should do. Waking a station to answer a trigger frame is worthwhile only
+if the resource unit it receives carries enough of its backlog to justify the
+radio energy. The two settings can be configured independently.
 
 We treat the pair as one control problem. The action is the Cartesian product
 of an OFDMA enable bit, twenty TWT schedules and nineteen station-to-group
-assignments, $2\times20\times19=760$ discrete joint actions; the state is a
-130-dimensional vector of per-station throughput, queue and energy features.
-Fig.~\ref{fig:concept} summarises the experiment: one simulator and one
-evaluation configuration shared by both learning paths, which differ only in
-how their training samples are chosen.
+assignments, giving $2\times20\times19=760$ discrete joint actions. The state is
+a 130-dimensional vector of per-station throughput, queue and energy features.
+Fig.~\ref{fig:concept} summarizes the comparison. Both learning paths share a
+simulator and an evaluation protocol. Their training budgets, traffic
+conditions and action-hold intervals differ.
 
 \subsection{Research questions}
 
 \begin{enumerate}
-\item[\textbf{RQ1}] Under a \emph{limited online interaction budget}, how
-  closely does an agent learning in the live network approach offline policies
-  trained on an existing logged dataset? The budget is equal across the three
-  online algorithms; it is deliberately far smaller than the dataset, and
+\item[RQ1] Under a limited online interaction budget, how closely does an
+  agent learning in the live network approach offline policies trained on an
+  existing logged dataset? The three online algorithms share a target budget. It is deliberately far smaller than the dataset, and
   \S\ref{sec:res} reports the ratio.
-\item[\textbf{RQ2}] What does the training experience \emph{cost} in network
-  energy? Online learning spends it exploring, offline spends it once on
-  logging. Which is cheaper, and by how much?
-\item[\textbf{RQ3}] Is the comparison an artefact of the \emph{control
-  interval}? The offline data was logged holding each action for ten decisions;
-  the online agents re-decide every decision.
+\item[RQ2] What does the training experience cost in network energy? Online
+  learning spends it exploring, offline spends it once on logging. Which is
+  cheaper, and by how much?
+\item[RQ3] Is the comparison an artefact of the control interval? The offline
+  data was logged holding each action for ten decisions. The online agents
+  re-decide every decision.
 \end{enumerate}
 
 \subsection{Why reinforcement learning, and why not something simpler}
 
-\textbf{Against traditional optimisation.} The classical formulations are
-model-based: Karaca~\cite{karaca} solves joint TWT assignment by Lyapunov
-drift, TASPER~\cite{tasper} by a purpose-built heuristic. Both need a model of
-the arrival process, which our environment deliberately violates: 60\% of
-episodes contain an unannounced load step at a random time in $[30,70]$~s with
-a multiplier in $\{1.5,2.0,2.5\}$, so a controller tuned for the pre-step
-regime is wrong afterwards. We should not overstate that --- Karaca's scheduler
-reacts to current queue occupancy and so never needs to observe future demand,
-which is how a classical \emph{adaptive} method evades the objection. The
-honest motivation is narrower: unknown dynamics plus a long-horizon,
-multi-objective criterion make RL a reasonable choice, not the only admissible
-one, and we did not implement an adaptive classical baseline to settle it.
+Classical approaches use explicit models or hand-designed rules.
+Karaca~\cite{karaca} uses Lyapunov optimization for TWT assignment, while
+TASPER~\cite{tasper} uses a heuristic to schedule service periods under
+freshness constraints. Our simulated traffic includes unannounced load
+steps, so a fixed schedule tuned for the initial load can become a poor
+choice. Queue-aware classical methods can also respond to load changes.
+RL lets us test whether experience in the simulator can produce a useful
+policy for the long-run trade-off among energy, throughput and fairness.
+An adaptive classical scheduler would be a stronger baseline.
 
-\textbf{Against tabular RL.} Deep RL is not a separate subject from RL; it is
-RL with a function approximator in place of the table. The substitution is
-forced here --- two bins over a 130-dimensional continuous state already give
-$2^{130}$ rows --- but it argues for \emph{approximation}, of which a network
-is one choice among several. We use networks because the offline arm did and
-parity demands it; which family is open, and Section~\ref{sec:algo} addresses
-it.
-
-\textbf{Why the question is worth asking.} Exploration on a production network
-is expensive and disruptive --- a badly chosen TWT schedule strands stations
-awake --- the standard motivation for offline RL~\cite{levine2020}. But it is
-rarely tested: if an online agent reaches a usable policy in a few thousand
-decisions and a few kilojoules, the argument weakens.
-
+Tabular RL is impractical here. Even two bins per feature would give
+$2^{130}$ state bins. PPO, A2C and DQN use neural function approximation
+and follow the two-layer architecture of the offline models. Their
+experience still has a cost: exploration can leave stations awake
+unnecessarily. We measure that energy alongside the energy spent collecting
+the offline dataset.
 
 \begin{figure*}[t]
 \centering
@@ -165,7 +142,7 @@ decisions and a few kilojoules, the argument weakens.
 % ---- the shared simulator
 \node[sim] (sim) {\textbf{ns-3.44 IEEE 802.11ax simulator}\\
   1 AP, 16 STA, 20\,MHz, 9 RUs, 4 device classes\\
-  42 decisions/episode $\cdot$ 60\% of worlds contain a load step};
+  42 decisions per episode};
 
 % ---- the joint action
 \node[box, draw=black!40, below=5mm of sim, minimum width=38mm] (act)
@@ -178,21 +155,21 @@ decisions and a few kilojoules, the argument weakens.
 \node[off, below=4mm of log, minimum width=33mm] (ds)
   {\textbf{Dataset}\\101{,}052 transitions\\\textcolor{cOFF}{\textbf{499\,176 J spent}}};
 \node[off, below=4mm of ds, minimum width=33mm] (offa)
-  {\textbf{(2) Offline RL}\\IQL, CQL, Dueling+CQL,\\DDQN, BC --- no network access};
+  {\textbf{(2) Offline RL}\\IQL, CQL, Dueling+CQL,\\DDQN, BC (no network access)};
 
 % ---- online branch
 \node[on, right=16mm of sim, yshift=11mm, minimum width=33mm] (onl)
-  {\textbf{(1) Learn in the loop}\\PPO, A2C, DQN\\3{,}328 decisions each};
+  {\textbf{(1) Learn in the loop}\\PPO, A2C, DQN\\3{,}328 target decisions};
 \node[on, below=4mm of onl, minimum width=33mm] (onc)
-  {\textbf{Exploration cost}\\12.8--27.5\,kJ per algorithm\\\textcolor{cA2C}{\textbf{18--39$\times$ cheaper}}};
+  {\textbf{Exploration cost}\\12.8 to 27.5\,kJ (seed 42)\\\textcolor{cA2C}{\textbf{18 to 39$\times$ less energy}}};
 \node[on, below=4mm of onc, minimum width=33mm] (rew)
   {\textbf{Reward, Eq.\,(1)}\\energy $+$ per-STA sum $+$ Jain fairness\\(frozen $z$-statistics)};
 
 % ---- common evaluation
 \node[ev, below=5mm of act, minimum width=92mm] (ev)
-  {\textbf{One evaluation configuration for every arm} --- frozen policy, 50 reserved worlds
-   (seeds 90000--90049), service-period aligned, sleep guard off, one decision per interval\\
-   metric: energy per unit throughput (J/Mb/s), a ratio of means};
+  {\textbf{One evaluation configuration for every arm.} Frozen policy, 50 reserved worlds
+   (seeds 90000 to 90049), service-period aligned, sleep guard off, one decision per interval.\\
+   Metric: energy per unit throughput (J/Mb/s), a ratio of means};
 
 \draw[ar] (log) -- (ds);
 \draw[ar] (ds) -- (offa);
@@ -204,115 +181,74 @@ decisions and a few kilojoules, the argument weakens.
 \draw[ar] (offa.south) -- (offa.south |- ev.north);
 \draw[ar] (rew.south) -- (rew.south |- ev.north);
 \end{tikzpicture}
-\caption{Concept map. One simulator and one evaluation configuration are shared
-by every arm, so the only difference between the two learning paths is
-\emph{how the training samples are chosen} --- logged once under a
-uniform-random policy (left), or on-policy while learning (right) --- over the
-same 760-way joint action. The energy figures are measured, not assumed.}
+\caption{Both learning paths share the simulator, action space and held-out
+evaluation protocol. The offline collector used stationary traffic and held
+each action for ten decisions. Online training targeted 3{,}328 decisions
+with load changes and could select a new action at each decision. Exploration
+costs come from the instrumented seed-42 runs.}
 \label{fig:concept}
 \end{figure*}
 
 \section{Literature Review}
 
-\subsection{Scheduling TWT, scheduling OFDMA}
+\subsection{Scheduling TWT and uplink OFDMA}
 
-Work on TWT scheduling is predominantly classical and single-lever.
-Karaca~\cite{karaca} jointly assigns TWT intervals and selects stations under a
-Lyapunov drift-plus-penalty analysis, showing that multi-user operation lets
-several stations share one interval and so enables collision-free scheduling.
-Busacca \emph{et al.}~\cite{tasper} formulate TWT acceptance as NP-hard under
-Age-of-Information constraints and solve it with the TASPER heuristic,
-reporting up to 21.2\% higher priority-weighted admission and 7.4\% energy
-saving against a shortest-first rule. Related work maximises timely throughput
-under TWT with a similar model-based treatment~\cite{timely}. All share a model
-of the traffic and a hand-derived policy structure.
+Karaca~\cite{karaca} uses Lyapunov optimization to select stations and assign
+TWT intervals. Busacca \emph{et al.}~\cite{tasper} use a heuristic to schedule
+TWT under freshness constraints. Roy \emph{et al.}~\cite{timely} connect TWT
+grouping with uplink resource allocation and power control to meet packet
+deadlines. These studies establish classical baselines and show why wake
+scheduling and uplink allocation interact.
 
-Uplink OFDMA allocation has been approached with learning. Noh \emph{et
-al.}~\cite{dhrl} tackle joint user scheduling, resource allocation and MU-MIMO
-mode selection for 802.11ax uplink under \emph{unsaturated} traffic, arguing
-that the combinatorial action space makes conventional optimisation ``nearly
-impossible'', and tailor deep hierarchical RL to it. Two findings matter here:
-they motivate RL for exactly our reason, action-space cardinality plus unknown
-demand; and \emph{factoring} the joint action rather than flattening it
-significantly improves convergence --- a direct comment on our flat 760-way
-encoding, which Section~\ref{sec:disc} returns to.
-
-
-\subsection{The cell nobody has filled}
-
-Table~\ref{tab:gap} arranges this work by lever and paradigm. Classical
-optimisation covers all three columns including the joint one~\cite{karaca};
-online RL covers TWT alone and OFDMA alone~\cite{dhrl}; offline RL in wireless
-exists~\cite{peri,yang} but on other levers entirely. The joint action under
-either learning paradigm is what our searches did not reach --- which bounds
-the novelty claim to the action space and the cost measurement, not to the
-methods, every one of which is off the shelf.
+Maksud and Carvalho~\cite{maksud} use PPO to adapt TWT scheduling to
+heterogeneous traffic in ns-3. Noh \emph{et al.}~\cite{dhrl} use hierarchical
+deep RL for uplink OFDMA and MU-MIMO under fluctuating demand. The TWT study
+motivates our PPO reference, while the OFDMA study motivates testing a
+factored action space in future work. Table~\ref{tab:gap} summarizes how
+these wireless studies map to the two control decisions.
 
 \begin{table}[t]
-\caption{Where the literature sits, by control lever and paradigm. ``Not
-identified'' records the outcome of our own search, not an established absence:
-an empty result is weak evidence, and we state it as such.}
+\caption{Related wireless work by method and control decision. The final
+row covers adjacent offline RL applications.}
 \label{tab:gap}
 \centering\footnotesize
-\setlength{\tabcolsep}{3.5pt}
-\begin{tabular}{@{}lccc@{}}
+\begin{tabular}{@{}ll@{}}
 \toprule
- & TWT only & UL OFDMA & \textbf{TWT $+$ OFDMA} \\
+Method & Control decision \\
 \midrule
-Classical opt. & \cite{karaca,tasper,timely} & \cite{dhrl} & \cite{karaca} \\
-Online RL     & \cite{timely} & \cite{dhrl} & \textbf{not identified} \\
-Offline RL    & \cite{peri,yang}$^\dagger$ & \cite{peri,yang}$^\dagger$
-              & \textbf{not identified} \\
+Classical & TWT \cite{karaca,tasper}; TWT and uplink allocation \cite{timely} \\
+Online deep RL & TWT \cite{maksud}; UL OFDMA and MU-MIMO \cite{dhrl} \\
+Offline RL & Link adaptation and resource management \cite{peri,yang} \\
 \bottomrule
-\multicolumn{4}{@{}l}{\footnotesize $^\dagger$ offline RL in wireless, but for
-link adaptation and} \\
-\multicolumn{4}{@{}l}{\footnotesize resource management --- neither lever is
-TWT or UL OFDMA.} \\
 \end{tabular}
 \end{table}
 
-\subsection{Offline RL, and how to compare it fairly}
+\subsection{Offline RL and data collection}
 
-Offline RL exists because exploration is sometimes
-unacceptable~\cite{levine2020}. Its central difficulty is distribution shift,
-addressed by constraining the policy to the data (BCQ~\cite{bcq}), penalising
-out-of-distribution value estimates (CQL~\cite{cql}), or avoiding
-out-of-distribution actions in the Bellman backup (IQL~\cite{iql}). Two
-wireless studies bear directly on this report, and both make parity with online
-RL \emph{conditional on the data}: Peri \emph{et al.}~\cite{peri} reach
-state-of-the-art online performance for downlink link adaptation --- when the
-collecting behaviour policy was well chosen --- and Yang \emph{et
-al.}~\cite{yang} show a \emph{mixture} of suboptimal behaviour policies
-recovers over 95\% of an online agent's performance without expert data. We
-inherit that contingency rather than escape it: ours comes from a \emph{single}
-uniform-random policy, the low-quality, high-coverage corner of Yang's design
-space and the opposite of the collector Peri's parity depends on, so our
-offline arm is one point, chosen because the dataset existed. What neither
-study prices, and what we measure, is the energy the collection campaign
-consumes.
+Offline RL reuses logged interactions when online exploration is costly
+\cite{levine2020}. BCQ constrains selected actions to the data, CQL
+penalizes out-of-distribution values, and IQL learns a policy from logged
+actions using advantage weighting~\cite{bcq,cql,iql}. Peri \emph{et
+al.}~\cite{peri} show that a suitable logging policy can let offline link
+adaptation match online RL. Yang \emph{et al.}~\cite{yang} show that mixing data
+from several behavior policies can approach online performance in wireless
+resource management. Both results make the choice of collector part of the
+comparison. We use a single uniform-random collector and account for the
+energy required to generate its dataset.
 
-Three methodological papers shape how we report. Henderson \emph{et
-al.}~\cite{henderson} show that varying only the seed produces statistically
-distinguishable distributions; Colas \emph{et al.}~\cite{colas} find that
-essentially every deep RL paper surveyed used at most five seeds; and Agarwal
-\emph{et al.}~\cite{agarwal} report that bootstrap intervals on
-\emph{aggregate} scores over a task suite are optimistic at three runs and
-adequate by about ten --- close enough to take the practice from (report
-intervals, not point estimates), not the seed count. We use five seeds and say
-so wherever it matters.
-
+Results also depend on how runs are sampled and summarized. We report
+training-seed variation separately from uncertainty across evaluation worlds,
+following the concerns raised by Henderson, Colas and
+Agarwal~\cite{henderson,colas,agarwal}.
 
 \subsection{Research gap}
 
-Papers \cite{karaca,tasper,timely} optimise TWT with a traffic model;
-\cite{dhrl} learns OFDMA online but not TWT; offline RL \cite{bcq,cql,iql}
-benchmarks on robotics and games; and its wireless applications
-\cite{peri,yang} make parity conditional on the logged data without pricing
-what that data cost. All four lines motivate sample efficiency, and none
-measures the quantity that decides the practical question: \textbf{how close
-does a few thousand decisions of online interaction get to offline RL on a full
-logged dataset, on the same joint action and under one evaluation configuration
---- and what does the training experience for each cost in network energy?}
+The closest scheduling studies address control performance, and the offline
+wireless studies show how performance depends on the logged data. The
+comparison left open by these studies is how closely a short online run can
+approach policies trained on a larger log for the same joint TWT and uplink
+OFDMA task, and how much station-radio energy each path spends acquiring
+experience. Our study evaluates both paths on the same reserved worlds.
 
 \section{Methodology}
 
@@ -322,25 +258,25 @@ logged dataset, on the same joint action and under one evaluation configuration
 We model one access point and $K=16$ stations as a finite-horizon MDP with 42
 decisions per episode, one every 2.048~s, so an episode spans
 $T=42\times2.048=86.016$~s. The objective is the discounted return
-$\mathbb{E}\big[\sum_{t=0}^{41}\gamma^t r_t\big]$, $\gamma=0.95$; episodes
-end only on that horizon, never on a failure condition, so every trajectory
-contributes exactly 42 transitions. The load step is drawn before the episode
-and is unobservable, so the state is \emph{not} strictly Markov: the MDP is an
-approximation and we treat it as one.
+$\mathbb{E}\big[\sum_{t=0}^{41}\gamma^t r_t\big]$ with $\gamma=0.95$.
+Episodes end only on that horizon and never on a failure condition, so every
+trajectory contributes exactly 42 transitions. The load step is drawn before
+the episode and is unobservable, so the state is not strictly Markov. The MDP
+is an approximation and we treat it as one.
 
-\emph{State} ($\mathbb{R}^{130}$): aggregate throughput and Jain fairness, then
-eight features for each of the sixteen stations --- throughput, a normalised
-demand deficit, three buffer-status quantiles, an energy efficiency ratio, MPDU
-drops, and energy.
+The state lies in $\mathbb{R}^{130}$. It holds aggregate throughput and Jain
+fairness, then eight features for each of the sixteen stations. Those eight are
+throughput, a normalised demand deficit, three buffer-status quantiles, an
+energy efficiency ratio, MPDU drops and energy.
 
-\emph{Action} (760 discrete): $a \mapsto (\lfloor a/380 \rfloor,
-\textsc{table}[a \bmod 380])$, giving an OFDMA enable bit, one of twenty TWT
-schedules and one of nineteen group assignments. The OFDMA bit is applied to the
-simulator's multi-user scheduler at every decision, not once at startup.
+The action is one of 760 discrete choices, decoded as $a \mapsto (\lfloor a/380
+\rfloor, \textsc{table}[a \bmod 380])$. That gives an OFDMA enable bit, one of
+twenty TWT schedules and one of nineteen group assignments. The OFDMA bit is
+applied to the simulator's multi-user scheduler at every decision, not once at
+startup.
 
-\emph{Reward} (Eq.~\eqref{eq:r}). Both arms optimise the same scalar. Writing
-$z_x(u)=(u-\mu_x)/\sigma_x$ for a $z$-score against statistics \emph{frozen} on
-the offline training split,
+Both arms optimise the same scalar reward. Writing $z_x(u)=(u-\mu_x)/\sigma_x$
+for a $z$-score against statistics frozen on the offline training split,
 \begin{equation}
 \label{eq:r}
 \begin{split}
@@ -354,8 +290,8 @@ r_t = k\Big[\,
 with $(w_E,w_S,w_F)=(0.30,0.55,0.15)$, $E_0=8000$~mJ, $k=1.1420$,
 $b=-1.1570$, and $(\mu,\sigma)$ of $(-0.5130,0.1837)$, $(-1.8969,1.2001)$ and
 $(0.6460,0.1399)$ for the three terms in order. There are eight frozen
-constants, not six: dropping the affine pair $(k,b)$ would put the online
-reward on a different scale from the one every offline policy was
+constants rather than six. Dropping the affine pair $(k,b)$ would put the
+online reward on a different scale from the one every offline policy was
 checkpoint-selected under, and from the $\pm50$ clip on DQN's Bellman target.
 $E_t=\sum_{i=1}^{K}s_t[2+8i+7]$ is the per-decision energy over the sixteen
 stations, in mJ, read from the state vector itself. The $\tanh$ bounds every
@@ -379,142 +315,120 @@ and $R^{\mathrm{sum}}_t=\sum_{i=1}^{K} r_i$, where $T_i$ is station $i$'s
 throughput (Mb/s), $\eta_i$ its energy-efficiency ratio, $e_i$ its energy this
 decision (mJ), $\beta^{\mu}_i,\beta^{q}_i$ the mean and above-$q$\% occupancy
 of its buffer-status report, $m_i$ its expired MPDUs, $p_i$ its PSDU timeouts
-and $d_i$ its duty cycle. The duty-cycle penalty is progressive,
+and $d_i$ its duty cycle. The duty-cycle penalty is progressive, with
 $\phi(d)=-0.6(d-0.75)^2$ for $d>0.75$, $-0.20(d-0.6)$ for $0.6<d\le0.75$,
-$-0.10(d-0.5)$ for $0.5<d\le0.6$ and $0$ below; its quadratic arm is what makes
-an always-awake schedule expensive. Fairness is Jain's index \emph{over the
-per-station reward distribution} --- not throughput, not demand satisfaction
---- so it measures how evenly the objective itself is spread:
+$-0.10(d-0.5)$ for $0.5<d\le0.6$ and $0$ below, so an always-awake schedule is
+expensive. Fairness is Jain's index over the per-station reward distribution,
+not over throughput, so it measures how evenly the objective itself is
+spread,
 \begin{equation}
 \label{eq:fair}
 R^{\mathrm{fair}}_t=\frac{\mathcal{J}-1/K}{1-1/K},
 \qquad
 \mathcal{J}=\frac{\big(\sum_i r_i\big)^2}{K\sum_i r_i^2},
 \end{equation}
-rescaled from $[1/K,1]$ to $[0,1]$, and 1 if $\sum_i r_i^2<10^{-9}$. Two
-properties of Eq.~\eqref{eq:r} matter. It is a function of $s_t$, not
-$s_{t+1}$, charging the energy of the window \emph{before} the action, so an
-action reaches the objective one step later through $\gamma V(s_{t+1})$; that
-lag is inherited from the offline pipeline and deliberately kept, since the
-offline policies were selected under it. And $r_t$ is \emph{not} the reported
-J/Mb/s metric --- it is a bounded $z$-scored proxy the agents maximise, while
-\S\ref{sec:setup} scores every arm on energy per unit throughput directly.
+rescaled from $[1/K,1]$ to $[0,1]$, and set to 1 if $\sum_i r_i^2<10^{-9}$. Two
+properties of Eq.~\eqref{eq:r} matter. It is a function of $s_t$ and not of
+$s_{t+1}$, so an action reaches the objective one step later through $\gamma
+V(s_{t+1})$. That lag is inherited from the offline pipeline and deliberately
+kept, since the offline policies were selected under it. Second, $r_t$ is not
+the reported J/Mb/s metric. It is a bounded $z$-scored proxy the agents
+maximise, while \S\ref{sec:setup} scores every arm on energy per unit
+throughput directly.
 
 \subsection{Dataset}
 
 The offline arm trains on a dataset logged from the same simulator under a
-\emph{uniform-random} policy over all 760 actions: 101{,}052 transitions across
-2{,}406 episodes, split 85{,}890 (2{,}045 episodes) for training and 15{,}162
-(361 episodes) held out. Each transition stores state, action, next state, done,
-episode id, per-step energy and the reward components, so the reward can be
-relabelled without re-simulating.
+uniform-random policy over all 760 actions. It holds 101{,}052 transitions
+across 2{,}406 episodes, split into 85{,}890 (2{,}045 episodes) for training
+and 15{,}162 (361 episodes) held out. Each transition stores state, action,
+next state, done, episode id, per-step energy and the reward components, so the
+reward can be relabelled without re-simulating.
 
-The five baselines span the ways a policy can be extracted from such a
-dataset. \textbf{BC} is not an RL method but supervised classification of the
-logged action, included to show what is reachable with no return optimisation.
-\textbf{DDQN} applies the ordinary Bellman target offline, where nothing stops
-it bootstrapping from actions the data never took. \textbf{CQL}~\cite{cql}
-adds a conservatism penalty pushing $Q$ down on out-of-distribution actions, so
-the $\max$ runs over supported values; we use it over a plain and a duelling
-head. \textbf{IQL}~\cite{iql} avoids the $\max$ entirely, fitting $V$ by
+The five baselines span the ways a policy can be extracted from such a dataset.
+BC is not an RL method at all but supervised classification of the logged
+action, included to show what is reachable with no return optimisation. DDQN
+applies the ordinary Bellman target offline, where nothing stops it
+bootstrapping from actions the data never took. CQL~\cite{cql} adds a
+conservatism penalty that pushes $Q$ down on out-of-distribution actions, so
+the $\max$ runs over supported values, and we use it over both a plain and a
+duelling head. IQL~\cite{iql} avoids the $\max$ entirely, fitting $V$ by
 expectile regression at $\tau=0.7$ and extracting the policy by
-advantage-weighted regression on logged actions --- which is why one expects it
-to win on a uniform-random dataset, and it does.
+advantage-weighted regression on logged actions. We compare their scores in Section~\ref{sec:res}.
 
-Two properties matter. The behaviour policy is uniform random, the low-quality,
-high-coverage regime in which IQL has been reported to beat CQL and BCQ, and
-our ordering reproduces that. And the dataset records energy per station per
-step, so the \emph{cost of collecting it} is computed exactly rather than
-estimated: 499{,}176~J, recomputed from the sealed dataset by the verification
-script rather than hard-coded.
+Two properties matter. The dataset records energy per station per step, so the cost of
+collecting it is computed exactly and never estimated. That cost is
+499{,}176~J, recomputed from the sealed dataset by the verification script and
+not hard-coded.
 
 \subsection{Experimental setup}
 \label{sec:setup}
 
 All experiments use ns-3.44~\cite{ns3} with the ns3-ai shared-memory bridge
-and the 802.11ax TWT and UL OFDMA features of~\cite{std}; agents are
+and the 802.11ax TWT and UL OFDMA features of~\cite{std}. The agents are
 Stable-Baselines3~\cite{sb3}. The radio is 20~MHz with nine resource units and
 four device classes (IoT sensor, camera, voice assistant, video streamer)
 assigned four-each by a seed-dependent shuffle. Training worlds come from seeds
-100--2505, evaluation from fifty reserved worlds (90000--90049) never trained
-on. Sixty per cent of worlds carry an unannounced load step --- 31 of the fifty
-evaluation worlds, and none of the offline dataset, logged under stationary
-load, so the offline rows below are also a generalisation result.
+100 to 2505, evaluation from fifty reserved worlds (90000 to 90049) never trained
+on. Sixty per cent of worlds carry an unannounced load step. That covers 31 of
+the fifty evaluation worlds and none of the offline dataset, which was logged
+under stationary load, so the offline rows below are also a generalisation
+result.
 
-Every arm here is scored by one procedure: the policy is frozen, each of the
+Every arm here is scored by one procedure. The policy is frozen, each of the
 fifty worlds is run for 42 decisions with service-period-aligned solicitation
-and the sleep guard disabled, and energy efficiency is a \emph{ratio of means}
-(mean energy over mean throughput), not a mean of per-episode ratios. The two
-differ by Jensen's inequality --- 19.04 against 19.14 for one cell --- and
+and the sleep guard disabled, and energy efficiency is a ratio of means, that
+is mean energy over mean throughput, rather than a mean of per-episode ratios.
+The two differ by Jensen's inequality, 19.04 against 19.14 for one cell, and
 mixing them would make the arms non-comparable.
 
-\textbf{What the metric is, dimensionally.} Joules over Mb/s is J/(Mb/s), a
-cost-rate ratio, \emph{not} energy per delivered megabit; we keep it because it
-is the form the offline study reported. Since every arm is scored over the same
-window $T=86.016$~s, energy per megabit is $E/(\mathrm{Thr}\times T)$ --- so
-dividing any figure here by $86.016$ converts it, rankings unchanged (IQL's
-4.91 is 57.1~mJ/Mb, A2C's 5.64 is 65.6~mJ/Mb), and no claim depends on which
-unit is used. Energy sums the sixteen stations' radios; the access point and
-all computing energy are excluded.
+One word on the metric. Joules over Mb/s is a cost-rate ratio, not energy per
+delivered megabit, and we keep that form because the offline study reported it.
+Every arm is scored over the same window $T=86.016$~s, so dividing any figure
+here by $86.016$ gives energy per megabit with rankings unchanged. IQL's 4.91
+becomes 57.1~mJ/Mb and A2C's 5.64 becomes 65.6~mJ/Mb. Energy sums the sixteen
+stations' radios, excluding the access point and all computing energy.
 
 
 \subsection{Choice of algorithm}
 \label{sec:algo}
 
-Within deep RL the first split is value-based against policy-based; we ran both.
+We chose PPO as the reference because prior TWT work used
+it~\cite{maksud,ppo}. Its clipped surrogate and repeated minibatch passes
+reuse a rollout, but a 256-step rollout postpones feedback from policy
+updates. A2C~\cite{a3c} provides a short-rollout actor--critic comparison. It
+updates on five-step rollouts, so it can react more frequently within the
+same interaction budget. Both directly learn a categorical policy over the
+760 actions. DQN~\cite{dqnref} tests whether replay and value-based updates
+help in the same discrete action space. Its $\epsilon$-greedy exploration
+must cover a large set of actions with few interactions.
 
-\textbf{Value-based (DQN).} DQN~\cite{dqnref} fits $Q_\theta$ to the Bellman
-target $r+\gamma\max_{a'}Q_{\bar\theta}(s',a')$ on replay minibatches, with
-$\bar\theta$ a slowly-tracking target network and $\epsilon$-greedy
-exploration. The action space is discrete and the offline arm's strongest
-baselines are value-based, so it is the closest like-for-like comparison.
-Against it: with 760 actions and 3{,}328 decisions the buffer sees each action
-about four times, so the $\max_{a'}$ runs over mostly untrained values, and
-$\epsilon$-greedy over a flat 760-way space is close to random for most of the
-run.
+Table~\ref{tab:updates} distinguishes rollout cycles from optimizer steps.
+PPO can run thirteen rollout cycles and up to 520 minibatch steps, compared
+with 666 optimizer steps for A2C. Saved Eq.~(1) PPO checkpoints record
+120--130 completed epochs, corresponding to 480--520 minibatch steps.
+Rollout length changes how often the policy collects fresh experience.
+We did not isolate its contribution to PPO's result. Table~\ref{tab:cfg}
+gives the training settings. Both arms use the same MLP width and discount.
 
-\textbf{Policy-based (PPO, A2C).} Both learn a categorical policy
-$\pi_\theta(a|s)$ directly and update it along an advantage estimated by a
-learned critic, which handles a large discrete action space without needing an
-accurate value for every action. A2C~\cite{a3c} takes one gradient step per short rollout, $\hat{A}_t$ from a
-5-step return, trading variance for update frequency. PPO~\cite{ppo} collects a
-long rollout then takes several minibatch epochs on a clipped surrogate, which
-bounds how far one update may move the policy: that buys stability and also
-makes it slow to move on a small budget. PPO is the wireless literature's
-default; A2C is simpler and usually treated as weaker.
-
-\textbf{What the budget does to the ranking.} The three differ sharply in
-update cadence, set by rollout length (Table~\ref{tab:updates}): A2C performs
-666 rollout cycles in the budget, PPO 13. An earlier draft of this report read
-that 51-fold gap as the explanation. It does not survive the next row --- PPO
-takes ten minibatch epochs per rollout, so \textbf{520} gradient steps against
-A2C's 666, within 22\% by the measure that counts. What we can say is that PPO
-performed poorly and inconsistently \emph{under this configuration and
-budget}, with rollout length and update scheduling plausible contributors we
-did not isolate.
-
-\textbf{Why not the offline algorithms, run online.} CQL's conservatism penalty
-regularises against actions absent from a fixed dataset; on on-policy data it
-penalises the agent's own exploration, and the shift it corrects for does not
-exist when the agent \emph{is} the behaviour policy. Table~\ref{tab:cfg} gives
-every setting; observation and reward normalisation are off, since the offline
-arms consumed raw states and normalising the reward would change the
-objective.
-
+The proposal planned 15{,}000 decisions, a factored action for PPO and A2C,
+and a DQN warm-start from the offline log. Simulator runtime led us to
+reduce the budget and compare the three algorithms on one flat action
+space. The warm-start hypothesis remains untested.
 
 \input{tables/table_settings.tex}
 
 \subsection{Challenges}
 
-\textbf{The simulator is the bottleneck, and it sets the budget.} A decision
-costs a full ns-3 step --- measured at 0.26 decisions per second per worker,
-with parallelism saturating at four workers --- so one cell takes about
-3.6~hours and the sixty-cell grid took days. That, not GPU time, is why the
-budget is 3{,}328 decisions and not $10^6$. The ns3-ai \texttt{Experiment}
-object also installs a signal handler and cannot run on a worker thread, and a
-second one in the same process raises a Boost interprocess error, so each
-episode runs in its own child \emph{process} with the policy served over a pipe
---- the usual RL loop inverted.
+The simulator is the bottleneck and it sets the budget. A decision costs a full
+ns-3 step, measured at 0.26 decisions per second per worker, with parallelism
+saturating at four workers. One cell therefore takes about 3.6~hours and the
+sixty-cell grid took days. That is why the budget is 3{,}328 decisions and not
+$10^6$. The ns3-ai \texttt{Experiment} object also installs a signal handler
+and cannot run on a worker thread, and a second one in the same process raises
+a Boost interprocess error. Each episode therefore runs in its own child
+process with the policy served over a pipe, which is the usual RL loop
+inverted.
 
 
 \section{Results}
@@ -522,54 +436,52 @@ episode runs in its own child \emph{process} with the policy served over a pipe
 
 \subsection{The seventeen scenarios}
 
-Table~\ref{tab:all17} is the whole comparison: nine non-learning baselines, five
-offline algorithms and three online algorithms, all scored on the same fifty
-worlds, in the same 1~AP / 16~STA network, over the same 760-way joint
-TWT$+$OFDMA action space, by one scorer byte-identical in both code trees.
-Fig.~\ref{fig:compare} plots the energy-efficiency column.
+Table~\ref{tab:all17} is the whole comparison. It holds nine non-learning
+baselines, five offline algorithms and three online algorithms, all scored on
+the same fifty worlds, over the same 760-way action space, by one scorer that
+is byte-identical in both code trees. Fig.~\ref{fig:compare} plots the
+energy-efficiency column.
 
-\textbf{Energy efficiency.} A2C reaches \textbf{5.64~J/Mb/s}, \textbf{34.9\%}
-better than the hand-designed controller (8.66) --- and better in \textbf{50 of
-the 50 worlds}, not merely on average (Wilcoxon signed-rank, $p<10^{-14}$). Two
-numbers should not be conflated here: that 34.9\% is the improvement in the
-energy-per-throughput \emph{ratio}, while the reduction in energy alone is
-\textbf{27.7\%} (120.3~J against 166.5~J), the remainder coming from A2C also
-delivering more throughput. It remains \textbf{14.8\%} short of the best
-offline method, IQL at 4.91, which wins in all 50 worlds. A2C gets there on
-3{,}328 online decisions against the 85{,}890 transitions the offline agents
-trained on --- 3.9\% of the data, which is the asymmetry RQ1 is posed around
-rather than a matched budget.
+A2C reaches 5.64~J/Mb/s. That is 34.9\% better than the hand-designed
+controller at 8.66, and better in 50 of the 50 worlds rather than merely on
+average (Wilcoxon signed-rank, $p<10^{-14}$). Two numbers should not be
+conflated here. The 34.9\% is the improvement in the energy-per-throughput
+ratio, while the reduction in energy alone is 27.7\%, 120.3~J against 166.5~J.
+The remainder comes from A2C also delivering more throughput. A2C still falls
+14.8\% short of the best offline method, IQL at 4.91, which wins in all 50
+worlds. It gets there on 3{,}328 online decisions against the 85{,}890
+transitions the offline agents trained on, which is 3.9\% of the data. That
+asymmetry is what RQ1 is posed around, and it is not a matched budget.
 
-\textbf{Throughput, fairness and delay.} The gain is not bought by starving
-the network or breaking latency. A2C delivers 21.33~Mb/s, \emph{above} the
-controller's 19.22 and level with IQL's 21.13; the highest throughput belongs
-to the two scenarios that never sleep, no TWT (24.95) and OFDMA-only (24.30),
-which pay 441~J and 478~J for it --- exactly the trade TWT exists to make.
-Jain's index moves over a narrow band (0.378--0.421) because the four device
-classes have genuinely different demands, and within it A2C is the
-\textbf{fairest of the seventeen} (0.421, CI [0.416,~0.426]) ahead of IQL
-(0.417) and the controller (0.404). A2C's mean delay is \textbf{2767~ms} (CI [2739,~2797]) against the
-controller's 2888 ([2867,~2911]), non-overlapping, missing the budget on
-34.9\% of decisions against 40.7\% and IQL's 36.9\%. The absolute level
-qualifies every row: delays are 2.6--3.2~s throughout and even the
-never-sleeping baseline misses on 23.9\%, these worlds being deliberately
-congested so that scheduling matters.
+The gain is not bought by starving the network or breaking latency. A2C
+delivers 21.33~Mb/s, above the controller's 19.22 and level with IQL's 21.13.
+The highest throughput belongs to the two scenarios that never sleep, no TWT at
+24.95 and OFDMA-only at 24.30, and they pay 441~J and 478~J for it. That is
+exactly the trade TWT exists to make. Jain's index moves over a narrow band of
+0.378 to 0.421, and within it A2C is the fairest of the seventeen at 0.421 with
+a CI of [0.416,~0.426], ahead of IQL at 0.417. A2C's mean delay is 2767~ms with
+a CI of [2739,~2797] against the controller's 2888 and [2867,~2911], and the
+two do not overlap. A2C misses the delay budget on 34.9\% of decisions against
+the controller's 40.7\% and IQL's 36.9\%. The absolute level qualifies every
+row. Delays run 2.6 to 3.2~s throughout and even the never-sleeping baseline
+misses on 23.9\%, because these worlds are deliberately congested.
 
-\textbf{Where PPO and DQN land.} Both fail, differently. PPO finishes at
-13.51~J/Mb/s, worse than the hand-designed controller, and is the least stable
-arm in the table --- and for PPO the two uncertainties disagree by an order of
-magnitude. Over evaluation worlds its 95\% interval is $[13.20,13.85]$; over
-\emph{training seeds} the five runs land at 19.04, 11.01, 10.97, 8.89 and
-19.02~J/Mb/s ($\sigma=4.86$, against A2C's $0.07$ and DQN's $0.20$). Every band in
-Fig.~\ref{fig:compare} is the first kind; wherever PPO's stability is the point
-we quote the second. DQN finishes at 20.53, worse than \emph{disabling TWT entirely}
-(17.68), spending 442~J for 21.5~Mb/s where the no-TWT baseline spends 441~J
-for 24.95. Both are measured negative results, not recommendations. Decomposing
-the sixty-cell grid's variance over its three factors (algorithm, reward, seed;
-one observation per cell, so the residual is the interaction) attributes
-$\eta^2=\mathbf{0.873}$ of the variance \emph{in energy} to \emph{algorithm}
-and $0.006$ to \emph{reward} ($0.819$ and $0.006$ on J/Mb/s): at this budget,
-which algorithm you pick matters more than what you ask it to optimise.
+PPO and DQN both fail, but differently. PPO finishes at 13.51~J/Mb/s, worse
+than the hand-designed controller, and it is the least stable arm in the table.
+For PPO the two uncertainties disagree by an order of magnitude. Over
+evaluation worlds its 95\% interval is $[13.20,13.85]$. Over training seeds the
+five runs land at 19.04, 11.01, 10.97, 8.89 and 19.02~J/Mb/s, with
+$\sigma=4.86$ against A2C's $0.07$ and DQN's $0.20$. Every band in
+Fig.~\ref{fig:compare} is the first kind, so wherever PPO's stability is the
+point we quote the second. DQN finishes at 20.53, worse than disabling TWT
+entirely at 17.68, spending 442~J for 21.5~Mb/s where the no-TWT baseline
+spends 441~J for 24.95. Both are measured negative results and not
+recommendations. Decomposing the sixty-cell grid's variance over its three
+factors, which are algorithm, reward and seed with one observation per cell so
+that the residual is the interaction, attributes $\eta^2=0.873$ of the variance
+in energy to algorithm and $0.006$ to reward. On J/Mb/s the same figures are
+$0.819$ and $0.006$. At this budget, which algorithm you pick matters more than
+what you ask it to optimise.
 
 
 \input{tables/table_17_scenarios.tex}
@@ -581,173 +493,152 @@ which algorithm you pick matters more than what you ask it to optimise.
 it and numbered as in Table~\ref{tab:all17}. Two different uncertainties are
 drawn and should not be confused.
 Filled dots are the mean over the fifty reserved worlds and the bar is its 95\%
-bootstrap CI (2{,}000 resamples) --- how reliably \emph{a trained policy}
-scores. Open rings are the five individual \emph{training seeds} --- how
-reliably the \emph{algorithm trains}. For A2C and DQN the two agree; for PPO
-the rings span 8.89--19.04~J/Mb/s while the bar spans 0.65, so PPO's narrow bar
-would badly overstate its stability on its own. Dashed lines mark IQL and the
-hand-designed controller. Colours follow the entity throughout the report:
-grey, no learning; blue, offline RL; and one colour per online algorithm.}
+bootstrap CI over 2{,}000 resamples, which says how reliably a trained policy
+scores. Open rings are the five individual training seeds, which say how
+reliably the algorithm trains. For A2C and DQN the two agree. For PPO the rings
+span 8.89 to 19.04~J/Mb/s while the bar spans 0.65, so PPO's narrow bar would
+badly overstate its stability on its own. Dashed lines mark IQL and the
+hand-designed controller. Colours follow the entity throughout the report, with
+grey for no learning, blue for offline RL, and one colour per online
+algorithm.}
 \label{fig:compare}
 \end{figure}
 
 \subsection{Learning curves and the cost of learning}
 
-Evaluating snapshot weights on all fifty reserved worlds at six points during
-training, A2C improves monotonically, passing the hand-designed controller
+We evaluated snapshot weights on all fifty reserved worlds at six points during
+training. A2C improves monotonically, passing the hand-designed controller
 between 640 and 1{,}280 decisions and both CQL variants before 1{,}920, where
-it reaches 5.68~J/Mb/s; DQN moves the wrong way, 13.13 at 640 decisions to
+it reaches 5.68~J/Mb/s. DQN moves the wrong way, from 13.13 at 640 decisions to
 20.75 at the end, so more interaction makes it worse. PPO's trajectory is not
-interpretable: its seed-42 snapshot ends at 6.15~J/Mb/s against a five-seed
-mean of 13.51, which is the reproducibility failure of
-Section~\ref{sec:disc}, and its seed-to-seed $\sigma$ is 25$\times$ the
-world-to-world interval around any one curve.
+interpretable. Its seed-42 snapshot ends at 6.15~J/Mb/s against a five-seed
+mean of 13.51, which is the reproducibility failure of Section~\ref{sec:disc},
+and its seed-to-seed $\sigma$ is 25$\times$ the world-to-world interval around
+any one curve.
 
-\textbf{OFDMA is the structural variable.} Across the twelve online arms
-efficiency rises with how often a policy \emph{enables} uplink OFDMA (Pearson
-$r=+0.957$, Spearman $\rho=+0.925$, $n=12$), but that correlation is
-confounded: the points sit in three algorithm-shaped clusters, so it cannot
-separate ``OFDMA costs energy'' from ``DQN is bad''. We therefore rest the claim
-on four controlled pairs of Table~\ref{tab:all17}, holding the controller fixed
-and moving only the OFDMA bit. Enabling it costs efficiency in \textbf{every
-one of the fifty worlds in all four pairs}: static TWT
-8.24$\,\to\,$14.24~J/Mb/s ($+72.7\%$), hand-designed
-8.66$\,\to\,$14.45 ($+66.8\%$), random TWT 11.83$\,\to\,$16.92
-($+43.1\%$), no TWT 17.68$\,\to\,$19.67 ($+11.2\%$). IQL enables OFDMA in
-0.0\% of its decisions and wins; online DQN enables it in 73--76\% and loses by
-a factor of four; A2C --- which trains on no offline transition, though its
-reward is scaled by eight constants fitted on that split (\S\ref{sec:form}) ---
-independently arrives at 0.0\%. The share counts actions, not trigger frames,
-so the supported claim is about decisions, not delivered traffic.
+OFDMA turns out to be the structural variable. Across the twelve online arms,
+efficiency rises with how often a policy enables uplink OFDMA (Pearson
+$r=+0.957$, Spearman $\rho=+0.925$, $n=12$). That correlation is confounded,
+because the points sit in three algorithm-shaped clusters and so cannot
+separate ``OFDMA costs energy'' from ``DQN is bad''. We therefore rest the
+claim on four controlled pairs from Table~\ref{tab:all17}, each holding the
+controller fixed and moving only the OFDMA bit. Enabling it costs efficiency in
+every one of the fifty worlds, in all four pairs. Static TWT goes from 8.24 to
+14.24~J/Mb/s ($+72.7\%$), hand-designed from 8.66 to 14.45 ($+66.8\%$), random
+TWT from 11.83 to 16.92 ($+43.1\%$), and no TWT from 17.68 to 19.67
+($+11.2\%$). IQL enables OFDMA in 0.0\% of its decisions and wins. Online DQN
+enables it in 73 to 76\% and loses by a factor of four. A2C arrives at 0.0\%
+independently, having trained on no offline transition, although its reward is
+scaled by eight constants fitted on that split (\S\ref{sec:form}). The share
+counts actions rather than trigger frames, so the claim is about decisions and
+not delivered traffic.
 
-\textbf{The successful agent succeeds by not reacting.} Counting distinct
-actions per 42-decision episode, A2C falls from 5.46 to exactly \textbf{1.00}
-by 1{,}920 decisions and stays there, emitting one action --- TWT schedule 18,
-OFDMA off --- in every decision of every world, its last four snapshots being
-four different weight files with bit-identical energy on 50/50 worlds. PPO
-collapses later and less completely (1.36 at the end); DQN never collapses,
-holding 9.04 distinct actions and 80\% OFDMA, and is the worst arm in the
-study. IQL takes \textbf{12.72} while also keeping OFDMA at 0.0\%, so the
-14.8\% separating it from A2C \emph{coincides} with a difference in
-adaptation: both find the same configuration and only the offline agent
-modulates it. We first read that coincidence as the cause;
-Section~\ref{sec:ent} shows it is not.
+In the seed-42 learning curve, A2C goes from 5.46 distinct actions per
+episode to 1.00 by 1{,}920 decisions and settles on TWT schedule 18 with
+OFDMA off. The final four checkpoints have identical energy on all fifty
+worlds. Across the five main fits, each uses one action in all fifty worlds,
+with schedules 18, 15, 16, 16 and 14. PPO and DQN finish the instrumented
+runs at 1.36 and 9.04 distinct actions, respectively. IQL averages 12.72
+actions and keeps OFDMA off. Section~\ref{sec:ent} tests whether A2C needs
+more adaptation to close the gap.
 
-\textbf{The cost of the data answers RQ2}, with the largest practical margin
-of any result here. Logging the offline dataset consumed \textbf{499{,}176~J}
-across 2{,}406 episodes. Reaching a policy
-online cost \textbf{12{,}849~J} for A2C, 16{,}775~J for PPO and 27{,}478~J for
-DQN --- between \textbf{18$\times$ and 39$\times$ less energy}, and 39$\times$
-for the arm that won. The asymmetry is structural: the dataset must cover a
-760-way space under a random policy; the online agent visits only what its own
-policy visits.
+The cost of the data answers RQ2, and with the largest margin of any
+result here. Logging the offline dataset consumed 499{,}176~J across 2{,}406
+episodes. The instrumented seed-42 runs used 12{,}849~J for A2C, 16{,}775~J for PPO
+and 27{,}478~J for DQN, which is between 18 and 39 times less energy, and
+39 times less for the arm that won. The asymmetry is structural. The dataset
+must cover a 760-way space under a random policy, while the online agent visits
+only what its own policy visits.
 
 
 
 \subsection{The control-interval ablation (RQ3)}
 
-The offline dataset was logged holding each action for ten decisions; the
-online agents re-decide every decision. If the finer interval is doing the
-work the comparison is unfair, so we retrained all three at the coarser
-interval on a matched decision budget.
+The offline dataset was logged holding each action for ten decisions.
+The online agents normally select an action every decision. We retrained
+three seeds per algorithm at the coarser interval using the same target
+budget. The last hold ends after two decisions in each 42-decision episode,
+giving five agent steps and an average hold of 8.4 decisions.
 
-The answer is unfavourable and we report it as such. On the same seeds and
-worlds A2C degrades from 5.68 to \textbf{7.90~J/Mb/s} (\textbf{+39.2\%}),
-worse in 135 of 150 paired worlds: still 8.8\% better than the hand-designed
-controller, but 60.9\% worse than IQL and no longer competitive.
-\textbf{The headline requires the finer control interval}, so the main
-comparison is between online RL and a dataset logged through a coarser
-interface. A confound travels with it --- at a matched \emph{decision} budget
-the coarser interval also takes ten times fewer gradient updates, so the
-degradation is the interval, the update count, or both, and separating them
-needs a matched-update arm we did not run. The three algorithms disagree in
-sign (A2C $+2.47$, PPO $+0.03$, DQN $-6.34$~J/Mb/s mean paired change), so no
-pooled average is reportable (Section~\ref{sec:fail}).
+On the same seeds and worlds, A2C goes from 5.68 to 7.90~J/Mb/s
+(+39.2\%) and is worse in 135 of 150 paired evaluations. It remains
+8.8\% better than the hand-designed controller and is 60.9\% above IQL.
+The coarse runs received 80 A2C optimizer steps versus 666 at the shorter
+interval, so the observed degradation combines cadence and update count.
+DQN made zero optimizer updates in the coarse runs because 396 agent steps
+fell below its 1{,}000-step warm-up. PPO used 4{,}304 decisions versus
+3{,}328 at the short interval (+29.3\%) because of rollout rounding.
+These differences limit the per-algorithm comparisons and make a pooled
+effect unsuitable (Section~\ref{sec:fail}).
 
-
-\subsection{What the 14.8\% priced: budget, bonus, and one schedule}
+\subsection{What the 14.8\% priced}
 \label{sec:ent}
 
-The collapse predicts why A2C stops improving: policy entropy falls from 6.52
-to \textbf{0.002} nats of a possible $\ln 760 = 6.633$, leaving 99.98\% of the
-mass on one action. So more budget alone should not help, and only a larger
-entropy bonus should. We ran both at four times the budget, with the entropy
-coefficient $\lambda_H$ at its published $0.01$ and at $0.10$.
+The collapse predicts why A2C stops improving. Policy entropy falls from 6.52
+to 0.002 nats out of a possible $\ln 760 = 6.633$, which leaves 99.98\% of the
+mass on one action. More budget alone should therefore not help, and only a
+larger entropy bonus should. We ran both at four times the budget, with the
+entropy coefficient $\lambda_H$ at its published $0.01$ and at $0.10$.
 
-
-\textbf{Half the prediction holds, and the half that fails is the informative
-one.} At the published coefficient the score is 5.638~J/Mb/s at both 3{,}328 and
-6{,}656 decisions, identical in all five seeds, and \textbf{5.149} at 13{,}312
+Half of that prediction holds, and the half that fails is the informative one.
+At the published coefficient the score is 5.638~J/Mb/s at both 3{,}328 and
+6{,}656 decisions, identical in all five seeds. It reaches 5.149 at 13{,}312
 only because two seeds leave the plateau and cross IQL unaided at 4.409 and
-4.535 while the other three do not move at all: the seed spread widens from
-0.068 to 0.630~J/Mb/s, so the score does not improve with budget, it becomes
-\emph{bimodal} in it (seeds below IQL: 0/5, 0/5, 2/5). At $\lambda_H=0.10$ the
-arm improves monotonically instead --- 5.562, 4.726, \textbf{4.482~J/Mb/s} and
-0/5, 4/5, \textbf{5/5} seeds below IQL --- with all five in 4.409--4.655
-(sd 0.107), better in \textbf{48 of 50} paired worlds (Wilcoxon signed-rank,
-$p=8.9\times10^{-15}$), capturing \textbf{111.4\%} of IQL's gain over the
-hand-designed controller against the matched arm's \textbf{80.6\%}, and still
-paying only 45{,}583~J of exploration against the 499{,}176~J logging campaign.
-All cells are five seeds on the same fifty worlds; the 1$\times$ control is the
-published A2C row independently relaunched.
+4.535 while the other three do not move at all. The seed spread widens from
+0.068 to 0.630~J/Mb/s as the mean improves and the outcomes split. The counts
+below IQL are 0 of 5, 0 of 5 and 2 of 5. At $\lambda_H=0.10$, the arm improves monotonically instead, reaching 5.562, 4.726
+and 4.482~J/Mb/s, with 0 of 5, 4 of 5 and then 5 of 5 seeds below IQL. All five
+land in 4.409 to 4.655 (sd 0.107) and are better in 48 of 50 paired worlds
+(Wilcoxon signed-rank, $p=8.9\times10^{-15}$). That captures 111.4\% of IQL's
+gain over the hand-designed controller, against the matched arm's 80.6\%, and
+still pays only 45{,}583~J of exploration against the 499{,}176~J logging
+campaign. All cells are five seeds on the same fifty worlds.
 
-\textbf{The bimodality is an action lottery.} All thirty cells collapse to one
-action per episode (mean \textbf{1.00} control, 1.26 treatment) and evaluation
-is deterministic once it is fixed, so the score is a function of \emph{which}
-action the run landed on: the thirty scores form two clusters with nothing
-between them, eleven beating IQL and nineteen not, reached in \textbf{9 of 15}
-treatment cells against \textbf{2 of 15} control. Crossing IQL is tier
-identification, not optimisation --- and a budgeted screen of the 380
-OFDMA-off static actions (\textbf{942} episodes, \textbf{129.9}~kJ,
-\textbf{2.85}$\times$ the agent's whole 4$\times$ training) confirms it: its
-best static action is \textbf{10.0\%} better than IQL but no better than the
-agent's ($p=0.82$), and the screen \emph{eliminated} the agent's own best
-action at the eight-world stage.
+The control averages 1.00 distinct actions per episode and the treatment
+averages 1.26. The thirty scores form two distinct clusters. The eleven
+scores that beat IQL come from 9 of 15 treatment cells and 2 of 15 control
+cells. Crossing IQL is tier
+identification rather than optimisation. A budgeted screen of the 380 OFDMA-off
+static actions confirms that, at 942 episodes and 129.9~kJ, which is 2.85 times
+the agent's whole 4$\times$ training. Its best static action is 10.0\% better
+than IQL. The paired comparison with the best learned action gave
+$p=0.82$. The screen dropped that action at the eight-world stage.
 
-\textbf{Neither knob is necessary or sufficient, which reinterprets the
-headline.} At 1$\times$ the larger bonus is worth \textbf{1.3\%} and no seed
-crosses IQL; at 4$\times$ the published coefficient crosses in two of five with
-no change to the bonus. Each raises the \emph{probability} of reaching the
-winning schedule; neither creates it. So the 14.8\% is not the price of an
-adaptation A2C failed to acquire --- the gap closes and reverses while distinct
-actions stay at 1.19 and OFDMA off in every seed --- but the price of a budget
-at which neither setting reaches that schedule. $\lambda_H=0.10$ is one untuned
-value picked from the entropy trace before any policy was evaluated: it tests a
-mechanism, not an optimum.
+Neither knob is necessary or sufficient, and that reinterprets the headline. At
+1$\times$ the larger bonus is worth 1.3\% and no seed crosses IQL. At 4$\times$
+the published coefficient crosses in two of five seeds with no change to the
+bonus. Each knob raises the probability of reaching the winning schedule.
+Neither creates it. The 14.8\% is therefore not the price of an adaptation A2C
+failed to acquire, since the gap closes and reverses while distinct actions
+stay at 1.19 and OFDMA stays off in every seed. It is the price of a budget at
+which neither setting reaches that schedule.
 
 
 \subsection{What went wrong}
 \label{sec:fail}
 
-The project's expectations were wrong in several places, and the errors were
-more instructive than the successes.
-
-\textbf{We expected PPO to be the strong arm.} It is instead the least
-\emph{reliable} of the three: its five-seed spread is $\sigma=4.86$~J/Mb/s
-against A2C's 0.07, and the seeds land at 19.04, 11.01, 10.97, 8.89 and
-19.02~J/Mb/s. On the mean it is not the worst arm --- DQN is (20.53 against
-PPO's 13.51) --- and we had that the wrong way round in an earlier draft.
-Table~\ref{tab:updates} is where we first looked for the cause, but it does not
-support one: PPO takes 520 gradient steps to A2C's 666, so it is not the case
-that PPO barely trained.
+We expected PPO to be the strong arm. It is instead the least reliable of the
+three. Its five-seed spread is $\sigma=4.86$~J/Mb/s against A2C's 0.07, and the
+seeds land at 19.04, 11.01, 10.97, 8.89 and 19.02~J/Mb/s. On the mean it is not
+the worst arm, because DQN is, at 20.53 against PPO's 13.51, and we had that
+the wrong way round in an earlier draft. Table~\ref{tab:updates} separates
+rollout frequency from optimizer steps.
 
 Four further failures were infrastructural, cost about four days, and changed
-no reported value. Three were one mistake in three disguises --- a progress
-counter in the wrong unit --- which livelocked the grid for 2.5 days and 16 of
-36 cells, would have killed every hold-10 run, and rejected nine cells of
-correct data from a gate asserting
-$\textit{decisions}=\textit{steps}\times10$ when $42\bmod10\ne0$. The fourth
-was a build check inside the per-episode loop: four parallel cells running
-\texttt{ninja} on one build directory corrupted its cache, giving 198 resets
-and zero decisions in 5~h~21~min.
+no reported value. Three were one mistake in three disguises, a progress
+counter in the wrong unit. It livelocked the grid for 2.5 days and 16 of 36
+cells, would have killed every hold-10 run, and rejected nine cells of correct
+data from a gate asserting $\textit{decisions}=\textit{steps}\times10$ when
+$42\bmod10\ne0$. The fourth was a build check left inside the per-episode loop.
+Four parallel cells running \texttt{ninja} on one build directory corrupted its
+cache, giving 198 resets and zero decisions in 5~h~21~min.
 
-\textbf{Our own analysis script reported a conclusion backwards.} It averaged
-the control-interval change over all three algorithms and printed ``the coarser
+Our own analysis script also reported a conclusion backwards. It averaged the
+control-interval change over all three algorithms and printed ``the coarser
 interval is better by $1.28$~J/Mb/s''. That pooled mean is produced entirely by
-DQN climbing off a degenerate policy; the arm the result rests on got
-\emph{worse}. Pooling across arms whose effects disagree in sign reverses the
-conclusion --- the one failure here that could have put a false claim in this
-report, and the reason every aggregate below is reported per arm.
+DQN climbing off a degenerate policy, while the arm the result rests on got
+worse. This is the one failure here that could have put a false claim in the
+report, and it is why every aggregate is reported per arm.
 
 
 \section{Discussion}
@@ -756,124 +647,110 @@ report, and the reason every aggregate below is reported per arm.
 \subsection{What I think this project actually showed}
 
 The honest summary is narrower than the headline. An online agent did reach
-within 14.8\% of the best offline method on 3.9\% of the data and $\sim$3\% of
-the energy --- an answer to RQ1 and RQ2 and, to my knowledge, the first
-measurement of it for joint TWT and OFDMA control. Three qualifications
-materially weaken it. First, \textbf{A2C wins by not scheduling}: its
-distinct-action count is
-exactly 1.0, so the correct description is ``online RL finds a good static
-operating point quickly'', not ``online RL learns to coordinate TWT and
-OFDMA'', and this survives Section~\ref{sec:ent}, where the arm that overtakes
-IQL does so at 1.19 distinct actions. Second, \textbf{the result depends on the
-control interval}, degrading 39.2\% at the interval the offline data was logged
-at, so the comparison is asymmetric on the interface axis. Third, \textbf{the
-OFDMA finding is about policies, not radios}: the bit reaches the scheduler
-every decision, but we never measured air time --- the simulator returns no
+within 14.8\% of the best offline method on 3.9\% of the data and about 3\% of
+the energy. That answers RQ1 and RQ2 for the simulator and training configurations we tested. Three qualifications
+materially weaken it. First, A2C wins by not scheduling. Its distinct-action
+count is exactly 1.0, so the correct description is that online RL finds a good
+static operating point quickly, not that it learns to coordinate TWT and OFDMA.
+That survives Section~\ref{sec:ent}, where the arm overtaking IQL does so at
+1.19 distinct actions. Second, the result depends on the control interval,
+degrading 39.2\% at the interval the offline data was logged at, so the
+comparison is asymmetric on the interface axis. Third, the OFDMA finding is
+about policies rather than radios. The bit reaches the scheduler every
+decision, but we never measured air time, because the simulator returns no
 trigger-frame counter.
 
 
 \subsection{Limitations}
 
-Beyond the three qualifications above, five limitations bound what this report
-establishes.
+The one-world screen found 179 distinct energy--throughput outcomes among
+380 OFDMA-off actions. Assignments 11 and 18 also match across fifty worlds
+at schedules 17 to 19. The total number of distinct outcomes with OFDMA
+enabled remains unknown.
 
-\textbf{The action space is degenerate.} Roughly 400 of the 760 actions are
-behaviourally distinct --- assignments 11 and 18 are bit-identical on 50 of 50
-worlds at schedules 17--19, and at schedules 0--4 all nineteen give one outcome
---- so the effective space is about half the nominal one. That sharpens the
-plateau reading without altering any cost claim.
-
-\textbf{The seed spread does not sample world-sequence variance}, the most
+The seed spread does not sample world-sequence variance, which is the most
 consequential item here. The environment fixes its world generator at
 \texttt{default\_rng(0)} and rotates the training pool by episodes already
-completed --- zero at a fresh start --- so every seed of every online arm sees
-the \emph{identical} sequence of training worlds, the seed varying only
-initialisation and action sampling. Every spread we report is therefore a lower
-bound, and our five-seed intervals are initialisation intervals, not
+completed, which is zero at a fresh start. Every seed of every online arm
+therefore sees an identical sequence of training worlds, with the seed varying
+only initialisation and action sampling. Every spread we report is a lower
+bound, and our five-seed intervals are initialisation intervals rather than
 run-to-run intervals.
 
-\textbf{PPO is not reproducible at this budget.} Retraining seed~42 from
-scratch, same hyperparameters and same 3{,}328 decisions, gave 6.15~J/Mb/s
-against the published cell's 19.04 --- outside PPO's entire five-seed spread
-(8.89--19.04), so no single PPO number here should be read as that algorithm's
-performance. A2C reproduced \emph{exactly} (seed~42 giving 5.679 twice) and DQN
-to within 0.3\%, so the defect is PPO's sensitivity, not the harness. We have
-not traced it further.
+PPO is not reproducible at this budget. Retraining seed~42 from scratch, with
+the same hyperparameters and the same 3{,}328 decisions, gave 6.15~J/Mb/s
+against the published cell's 19.04, outside PPO's entire five-seed spread of
+8.89 to 19.04. No single PPO number here should be read as that algorithm's
+performance. A2C reproduced exactly, with seed~42 giving 5.679 twice, and DQN
+to within 0.3\%, so the defect is PPO's sensitivity and not the harness.
 
-\textbf{Two constructions limit what Section~\ref{sec:ent} can mean.} Its
-1$\times$ control cell is the published A2C row reproduced, so it corroborates
-the harness rather than the result; and because the winning schedule is reached
-or missed rather than approached, its pooled means average a bimodal
-distribution, which is why the ``beat'' counts are the quantity with a stable
-interpretation.
+Two constructions limit what Section~\ref{sec:ent} can mean. Its 1$\times$
+control cell is the published A2C row reproduced, so it corroborates the
+harness rather than the result. And because the winning schedule is reached or
+missed and never approached, its pooled means average a bimodal distribution,
+which is why the counts of seeds that beat IQL are the stable quantity.
 
-\textbf{Smaller ones.} Five seeds is the field's norm and fewer than we would
-like~\cite{agarwal}; the device class driving each station's demand is shuffled
-per seed and is \emph{not} a state feature, so no method here could learn
-per-class scheduling; the flat 760-way action is one \cite{dhrl} gives direct
-reason to think is the wrong encoding; and neither entropy coefficient was
-tuned on this problem.
+Four smaller limits remain. Five seeds is the field's norm and fewer than we
+would like~\cite{agarwal}. The device class driving each station's demand is
+shuffled per seed and is not a state feature, so no method here could learn
+per-class scheduling. The flat 760-way action is one that \cite{dhrl} gives
+direct reason to think is the wrong encoding. And neither entropy coefficient
+was tuned on this problem.
 
 
 \subsection{Reflection}
 
 What I underestimated was the infrastructure. Little of the elapsed time went
-on learning algorithms; most went on making a simulator-in-the-loop experiment
+on learning algorithms. Most went on making a simulator-in-the-loop experiment
 run unattended for days without silently corrupting its own bookkeeping, and
-four livelocks cost more days than the training itself. The lesson is that in
-simulator-bound RL the harness deserves the same verification discipline as the
-results, and that a gate which has never failed is not evidence of correctness
---- two of ours passed vacuously until tested against empty input.
+four livelocks cost more days than the training itself. In simulator-bound RL
+the harness deserves the same verification discipline as the results, and a
+gate that has never failed is not evidence of correctness. Two of ours passed
+vacuously until we tested them against empty input.
 
 
 \section{Conclusion}
 
 We formulated joint TWT and uplink OFDMA scheduling as a 760-way discrete
 control problem and measured, under one evaluation configuration, how online RL
-compares with offline RL on logged data. On 3{,}328 online decisions --- 3.9\%
-of the logged transitions, a far smaller training budget and not an equal one
---- A2C reached 5.64~J/Mb/s: 34.9\% better than a hand-designed controller on
-energy per throughput (27.7\% on energy alone, 120.3~J against 166.5~J),
-within 14.8\% of the best offline agent, at about 3\% of the energy. PPO and
-DQN failed, and algorithm choice explained far more variance in energy than
-reward choice ($\eta^2 = 0.873$ against $0.006$); we could not establish
-\emph{why} PPO failed, only that it did, inconsistently.
+compares with offline RL on logged data. On 3{,}328 online decisions, which is
+3.9\% of the logged transitions and so a far smaller training budget rather
+than an equal one, A2C reached 5.64~J/Mb/s. That is 34.9\% better than a
+hand-designed controller on energy per throughput, 27.7\% better on energy
+alone at 120.3~J against 166.5~J, within 14.8\% of the best offline agent, and
+at about 3\% of the energy. PPO and DQN failed, and algorithm choice explained
+far more variance in energy than reward choice ($\eta^2 = 0.873$ against
+$0.006$).
 
 The claim must be stated at the strength the evidence supports, which is
-narrower than the title suggests: under the tested conditions online A2C
-\emph{efficiently discovered a strong, largely static TWT configuration with
-uplink OFDMA disabled}. That is operating-point discovery, not adaptive joint
-scheduling, and we have the measurement that separates them --- the winning
-policy emits 1.00 distinct actions per episode where IQL emits 12.72. A
-budgeted static screen reaches the same tier at 2.85$\times$ the energy, and
-the advantage does not survive the coarser control interval the offline data
-was logged at.
+narrower than the title suggests. Under the tested conditions, online A2C
+efficiently discovered a strong and largely static TWT configuration with
+uplink OFDMA disabled. That is operating-point discovery rather than adaptive
+joint scheduling, and we have the measurement that separates the two. The
+winning policy emits 1.00 distinct actions per episode where IQL emits 12.72. A
+budgeted static screen reaches the same tier at 2.85 times the energy, and the
+advantage does not survive the coarser control interval the offline data was
+logged at.
 
-The reading is a decision rule, not a winner. Offline RL is the better choice
-where logged data already exists, and this study prices that data at 14.8\%;
-where it does not, that same 14.8\% is the price of skipping the logging
-campaign, which still captures \textbf{80.6\%} of IQL's gain over the
-controller. The price is not fixed: at 13{,}312 decisions --- still an order of
-magnitude less energy than logging --- the agent reaches the winning schedule in
-two of five seeds at $\lambda_H=0.01$ and five of five at $\lambda_H=0.10$,
-capturing \textbf{111.4\%} of that gain. Those conditions travel with the
-result. Where interaction with the live network is cheap, logged data is worth
-less than this report's headline suggests.
+Under these simulator conditions, the full offline dataset yields the better
+score at the initial online budget. A2C captures 80.6\% of IQL's gain over
+the controller with a smaller radio-energy cost. At 13{,}312 decisions it
+surpasses IQL in two of five seeds at $\lambda_H=0.01$ and five of five at
+$\lambda_H=0.10$, capturing 111.4\% of that gain.
 
-Future work follows from the limitations: an offline arm retrained on a
-budget-matched, episode-disjoint subset, to make RQ1 genuinely matched rather
-than reframed; a short-rollout PPO arm for the cadence hypothesis; a factored
-action as in~\cite{dhrl}; and an entropy sweep on held-out worlds.
+Future work follows from the limitations. An offline arm retrained on a
+budget-matched, episode-disjoint subset would make RQ1 genuinely matched. A
+short-rollout PPO arm would test the cadence hypothesis. A factored action as
+in~\cite{dhrl} and an entropy sweep on held-out worlds remain.
 
 
 \section*{Reproducibility}
 
-All code, gates, tables and figure scripts accompany this report, and every
-display item is regenerated from the stored JSON. \texttt{verify\_identity.py}
-proves all seventeen arms share one network, fifty worlds and one scorer;
-\texttt{check\_report\_claims.py} re-derives all 140 numeric claims above. The
-extended version, the 41-row table over the other three reward variants, and
-\texttt{DISCLOSURES.md} carry what does not fit in eight pages.
+The submission repository includes an archived-data check. Run
+\texttt{bash report/verify.sh} from the repository root. The analysis script rebuilds the
+comparison tables from the frozen summary. Redrawing plots needs the
+plotting helper, and re-running the simulator checks needs the original
+inputs. The repository includes the figure PDFs and a code guide.
 
 \balance
 \def\IEEEbibitemsep{0pt plus 0.2pt}
@@ -885,8 +762,12 @@ vol.~29, 2021.
 \bibitem{tasper} F.~Busacca \emph{et al.}, ``Target wake time scheduling for
 time-sensitive and energy-efficient Wi-Fi networks,'' \emph{IEEE Trans. Mobile
 Comput.}, 2025.
-\bibitem{timely} C.~Shen \emph{et al.}, ``Maximization of timely throughput
-with target wake time in IEEE 802.11ax,'' arXiv:2302.11512, 2023.
+\bibitem{timely}
+R.~Roy \emph{et al.}, ``Maximization of timely throughput with target wake time
+in IEEE 802.11ax,'' arXiv:2302.11512, 2023.
+\bibitem{maksud}
+A.~Maksud and M.~M.~Carvalho, ``Deep reinforcement learning-based dynamic TWT
+scheduling for heterogeneous Wi-Fi networks,'' in \emph{Proc. ICCCN}, 2026.
 \bibitem{dhrl} H.~Noh \emph{et al.}, ``Joint optimization on uplink OFDMA and
 MU-MIMO for IEEE 802.11ax: deep hierarchical RL approach,'' arXiv:2404.02486,
 2024.

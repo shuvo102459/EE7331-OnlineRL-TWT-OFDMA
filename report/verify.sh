@@ -1,76 +1,10 @@
 #!/usr/bin/env bash
-# # verify.sh
+# Check predefined report values against archived results and validate the four
+# headline comparison figures in the abstract. Requires Python with NumPy.
 #
-# **What it is:** the fact-checker for the report. It re-reads every number
-# printed in `report.tex` straight out of the run data and complains if any of
-# them disagrees.
-#
-# ## Why this file exists
-#
-# A report with 140 numbers in it is a report with 140 chances to mistype
-# something. Worse, numbers go stale: you rerun an experiment, the mean shifts
-# in the third decimal, and the sentence in the paper quietly becomes false.
-# Proof-reading cannot catch that, because the sentence still *looks* right.
-#
-# So the numbers are not trusted to a human eye. This script pulls each one out
-# of the JSON the experiments wrote and compares it against the string in the
-# LaTeX source. If a number was edited by hand, or an experiment was rerun and
-# the text was not updated, you find out here instead of in the viva.
-#
-# ## What happens when it runs, step by step
-#
-# 1. It works out where it lives, so you can call it from any directory.
-# 2. It points the checker at `run-data/`, the frozen copy of the experiment
-#    output that ships inside this repository. That is what makes the check
-#    work for somebody who just cloned the repo and has run nothing yet.
-# 3. It points the checker at this `report/` folder, so the LaTeX it reads is
-#    the one sitting next to it.
-# 4. It runs the checker, which prints one line per claim it verified and a
-#    tally at the end.
-#
-# A line marked NOTE is not a failure. It means a claim the checker knows how
-# to test is no longer in the eight-page report, because that passage was cut to
-# meet the page limit. Those claims are still checked in the longer version
-# under `extended-version/`, which passes with no NOTEs at all.
-#
-# ## What it reads, and what it writes
-#
-# - **Reads** `report.tex` and `results/comparison_17.json`, plus the per-run
-#   evaluation files for the claims that need them. It hunts for both rather
-#   than assuming a layout, so it works in the live project and in a clone.
-# - **Writes** nothing. It prints the tally and its exit status is the answer:
-#   zero if every claim matches, non-zero if any does not.
-# - **Runs** `check_report_claims.py`, taking whichever copy it finds first.
-# - **Comes last**, after `sync_to_report.sh` has put the generated tables and
-#   figures in place -- checking the report before the sync would check the
-#   previous round's numbers.
-#
-# ## How to run it
-#
-# ```bash
-# bash report/verify.sh
-# ```
-#
-# Expect the last line to read `140/140 numeric claims match the data`.
-# Anything else means the report and the data have drifted apart, and the
-# report is the thing that is wrong.
-#
-# To check the longer version instead of the eight-page one:
-#
-# ```bash
-# REPORT=report/extended-version bash report/verify.sh
-# ```
-#
-# That one passes with 140/140 and *no* NOTEs, which is the point of keeping
-# it: every NOTE in the short version is a passage that was cut for the page
-# limit, not a claim that broke.
-#
-# To check against a live project tree instead of the frozen copy, override the
-# data directory:
-#
-# ```bash
-# DATA=/path/to/wifi6-twt-online/comparison bash report/verify.sh
-# ```
+# Run: bash report/verify.sh
+# REPORT can point to a different directory containing the LaTeX source.
+# DATA can point to another directory containing results/comparison_17.json.
 
 set -euo pipefail
 
@@ -93,7 +27,7 @@ pick_data() {
   return 1
 }
 DATA="${DATA:-$(pick_data || true)}"
-REPORT="${REPORT:-$HERE}"
+REPORT="${REPORT:-$HERE/extended-version}"
 # Allow REPORT to be given relative to the repository root, which is how you
 # would naturally type it from there.
 [[ -d "$REPORT" ]] || REPORT="$REPO/$REPORT"
@@ -109,15 +43,8 @@ if [[ ! -d "$REPORT" ]]; then
   exit 2
 fi
 
-# The checker itself lives in 6-verification/, with the other gates. There is
-# deliberately only one copy of it: an earlier version of this repository had
-# the same file in two places and they had already drifted apart, which is the
-# precise failure the checker exists to prevent.
-# Likewise for the checker: next to this script in the submission folder, or
-# in 6-verification/ in the repository, where it lives with the other gates.
-# There is deliberately only ONE copy of it per tree: an earlier version of
-# this repository had the same file in two places and they had already drifted
-# apart, which is the precise failure the checker exists to prevent.
+# Prefer the checker next to the report. Its copy under 6-verification is
+# available in the submission repository alongside the other checks.
 GATE=""
 for c in "$HERE/check_report_claims.py" \
          "$REPO/6-verification/check_report_claims.py"; do
