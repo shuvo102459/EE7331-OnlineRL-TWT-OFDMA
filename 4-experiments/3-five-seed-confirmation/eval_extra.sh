@@ -1,35 +1,21 @@
 #!/bin/bash
-# ---------------------------------------------------------------------------
 # # eval_extra.sh
 #
-# **What it is:** scores two checkpoint sets the main run left unscored,
-# using weights already on disk -- no retraining.
+# ## Purpose
+# Score the intermediate checkpoints needed for the five-seed comparison.
 #
-# ## Why this file exists
+# ## Connections
+# Reads models from the budget and five-seed runs and uses the shared
+# evaluation path.
 #
-# Two gaps in the table could be filled from checkpoints that already
-# existed: a mid-training budget point, and a set the main script skipped
-# because of how it chose what to score.
+# ## Expected result
+# Evaluation JSON at additional checkpoints for `summarize_extra.py`.
 #
-# Filling them cost evaluation time only. It writes new result files beside
-# the checkpoints they came from and touches nothing else.
-#
-# ## What it reads, and what it writes
-#
-# - **Reads** which `eval_<tag>_s<world>.json` files already exist, and skips
-#   those.
-# - **Writes** the missing ones, plus `eval_extra.log` and
-#   `results/EXTRA_DONE`.
-#
-# ## How to run it
-#
+# ## Invocation notes
 # ```bash
 # ./eval_extra.sh
 # ```
 #
-# *Below this banner is the file's original engineering note. It is kept
-#  because it records the measurements and the bugs behind each decision.*
-# ---------------------------------------------------------------------------
 
 # eval_extra.sh -- score two checkpoint sets that the main run left unscored.
 #

@@ -1,40 +1,22 @@
 #!/usr/bin/env python3
-# ---------------------------------------------------------------------------
 # # analyze_online_grid.py
 #
-# **What it is:** turns a finished grid into the readable summary,
-# including the analysis of algorithm choice against reward choice.
+# ## Purpose
+# Summarize how algorithm and reward settings affect the online grid.
 #
-# ## Why this file exists
+# ## Connections
+# Reads the completed grid tables and evaluation data produced by training
+# and evaluation.
 #
-# Reads the results table and the training manifests, because they answer
-# different questions -- one says how well each arm scored, the other says
-# what it cost to get there.
+# ## Expected result
+# A readable summary of the score and energy patterns across
+# configurations.
 #
-# This is where the report's variance analysis comes from: of the spread in
-# energy across the sixty cells, the choice of algorithm explains 0.873 and
-# the choice of reward 0.006. At this budget, which algorithm you pick
-# matters far more than what you ask it to optimise.
-#
-# ## What it reads, and what it writes
-#
-# - **Reads** each run directory's `eval_h1_s*.json` files, and optionally a
-#   `table_all_s*_round_*.json` grid table if one is passed with `--table`.
-# - **Writes** markdown to `--out` when given; otherwise it only prints.
-# - **What it is for:** this is where the variance decomposition comes from --
-#   how much of the spread in energy is explained by which algorithm you picked
-#   against which reward you asked it to optimise. The answer the report quotes
-#   (eta-squared 0.873 against 0.006) is this script's.
-#
-# ## How to run it
-#
+# ## Invocation notes
 # ```bash
 # python3 analyze_online_grid.py --out report.md
 # ```
 #
-# *Below this banner is the file's original engineering note. It is kept
-#  because it records the measurements and the bugs behind each decision.*
-# ---------------------------------------------------------------------------
 
 """analyze_online_grid.py -- turn a finished online table into the deliverable.
 

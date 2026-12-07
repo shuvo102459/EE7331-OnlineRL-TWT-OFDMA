@@ -1,43 +1,22 @@
 #!/bin/bash
-# ---------------------------------------------------------------------------
 # # relaunch.sh
 #
-# **What it is:** the single command that brings the pipeline back up after
-# a reboot, safe to run even if it is already running.
+# ## Purpose
+# Restart the main pipeline and continue from existing records.
 #
-# ## Why this file exists
+# ## Connections
+# Checks `pipeline_alive.sh` and starts `run_rounds.sh` in the live
+# training setup.
 #
-# After a restart there is no cron job and no service to bring the run back
-# -- so there is one script to type instead, and it has to be safe to type
-# twice.
+# ## Expected result
+# A resumed background job with a log, or a message that a driver is
+# already running.
 #
-# It is made safe by checking the process table rather than holding a lock
-# file. A lock inherited by an orphaned child keeps blocking every later
-# launch, invisibly, which is a failure this project has already paid for
-# once.
-#
-# ## What it reads, and what it writes
-#
-# - **Reads** each stage's done-markers and `progress.txt` files to work out
-#   what is unfinished.
-# - **Writes** relaunch log lines.
-# - **Runs** whichever driver is missing -- the curve runs, the budget sweep,
-#   the main rounds -- under `setsid nohup`.
-#
-# This is what makes the pipeline survive a reboot. It is safe to run twice: it
-# checks for a live process rather than trusting a lock file, because a
-# launcher that unlocks before `exec` lets a second launch overwrite a healthy
-# run's state.
-#
-# ## How to run it
-#
+# ## Invocation notes
 # ```bash
 # ./relaunch.sh
 # ```
 #
-# *Below this banner is the file's original engineering note. It is kept
-#  because it records the measurements and the bugs behind each decision.*
-# ---------------------------------------------------------------------------
 
 # =============================================================================
 # relaunch.sh -- THE command to run after a reboot. Safe to run at any time.

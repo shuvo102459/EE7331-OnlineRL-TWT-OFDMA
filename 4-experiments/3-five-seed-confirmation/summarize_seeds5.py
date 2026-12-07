@@ -1,39 +1,21 @@
 #!/usr/bin/env python3
-# ---------------------------------------------------------------------------
 # # summarize_seeds5.py
 #
-# **What it is:** summarises the five seeds, per seed and pooled, with a
-# paired test against the best offline method.
+# ## Purpose
+# Measure whether the higher-entropy result repeats across seeds.
 #
-# ## Why this file exists
+# ## Connections
+# Pools the seed 42 budget run with the additional runs from
+# `run_seeds5.sh` and compares their scores with IQL.
 #
-# Writes the JSON the report's headline number comes from. It reports how
-# many individual seeds beat the baseline, not just whether the average
-# did, because that count is the quantity with a stable meaning when
-# results are bimodal.
+# ## Expected result
+# Per-seed scores, pooled results, and the count of seeds that beat IQL.
 #
-# The paired test compares the two methods world by world over the same
-# fifty worlds, which is far more sensitive than comparing two averages.
-#
-# ## What it reads, and what it writes
-#
-# - **Reads** each seed's `snapshots.json` and its `eval_<tag>_s*.json` scores.
-# - **Writes** `results/seeds5_summary.json`.
-# - **Imported by** `summarize_extra.py` and `summarize_control5.py`, so the
-#   three arms score cells the same way rather than three similar ways.
-#
-# It refuses to write `SEEDS5_DONE` over a result it cannot report, which is
-# the difference between a finished run and a run that merely stopped.
-#
-# ## How to run it
-#
+# ## Invocation notes
 # ```bash
 # python3 summarize_seeds5.py
 # ```
 #
-# *Below this banner is the file's original engineering note. It is kept
-#  because it records the measurements and the bugs behind each decision.*
-# ---------------------------------------------------------------------------
 
 """
 summarize_seeds5.py -- aggregate A2C ent_coef=0.10 over five training seeds.

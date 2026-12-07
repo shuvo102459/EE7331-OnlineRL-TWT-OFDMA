@@ -1,37 +1,21 @@
 #!/bin/bash
-# ---------------------------------------------------------------------------
 # # finish_curves.sh
 #
-# **What it is:** carries this arm across the finish line without a human
-# present: waits for it to end, then builds the figures and rebuilds the
-# report.
+# ## Purpose
+# Finish the learning-curve analysis once training and evaluation end.
 #
-# ## Why this file exists
+# ## Connections
+# Waits for `run_curves.sh` output and calls the adjacent figure, table,
+# and verification tools.
 #
-# Everything after the last training stage is mechanical, so it should not
-# wait for someone to be awake. This waits for a completion flag, applies
-# one fix that could not be applied while the run was live, copies the
-# finished figures into the report folder and rebuilds the PDF.
+# ## Expected result
+# Figures, tables, and a completion log for the original run layout.
 #
-# The fix had to wait because bash reads a running script from disk as it
-# goes, so editing a script while it is running corrupts the run.
-#
-# ## What it reads, and what it writes
-#
-# - **Reads** `results/CURVES_DONE`, waiting for it to appear.
-# - **Writes** the rebuilt report and its `build.log`.
-# - **Runs** after `run_curves.sh`, re-armed by `2-training/relaunch.sh` if the
-#   machine restarts before the curves finish.
-#
-# ## How to run it
-#
+# ## Invocation notes
 # ```bash
 # nohup ./finish_curves.sh > logs/finish.log 2>&1 &
 # ```
 #
-# *Below this banner is the file's original engineering note. It is kept
-#  because it records the measurements and the bugs behind each decision.*
-# ---------------------------------------------------------------------------
 
 # finish_curves.sh -- carry the curves run across the finish line, unattended.
 #

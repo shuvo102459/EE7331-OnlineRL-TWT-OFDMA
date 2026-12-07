@@ -1,39 +1,21 @@
 #!/usr/bin/env python3
-# ---------------------------------------------------------------------------
 # # summarize_control5.py
 #
-# **What it is:** summarises the control arm per seed and per budget, in
-# the shape the report's entropy table needs.
+# ## Purpose
+# Compare the original entropy setting across budgets and seeds.
 #
-# ## Why this file exists
+# ## Connections
+# Combines budget-run seed 42 with the control data from
+# `run_control5.sh`.
 #
-# Produces the left-hand column of that table: three budgets, each with a
-# score and a count of how many seeds beat the offline method.
+# ## Expected result
+# Per-seed and pooled control scores with counts below the IQL reference.
 #
-# It reports the per-seed values alongside the pooled mean because this arm
-# is the clearest case of a bimodal result -- three seeds never move and
-# two jump the whole gap, so the mean describes nothing that actually
-# happened.
-#
-# ## What it reads, and what it writes
-#
-# - **Reads** each cell's `snapshots.json` and evaluations, reusing
-#   `summarize_seeds5.py`'s loader, and `comparison_17.json` for the
-#   references.
-# - **Writes** `results/control5_summary.json`, temp file then rename.
-#
-# Because it shares the loader with the treatment arm, control and treatment
-# are scored identically by construction rather than by inspection.
-#
-# ## How to run it
-#
+# ## Invocation notes
 # ```bash
 # python3 summarize_control5.py
 # ```
 #
-# *Below this banner is the file's original engineering note. It is kept
-#  because it records the measurements and the bugs behind each decision.*
-# ---------------------------------------------------------------------------
 
 """
 summarize_control5.py -- the control arm, scored exactly as the treatment was.

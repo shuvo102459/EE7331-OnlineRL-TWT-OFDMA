@@ -1,32 +1,22 @@
 #!/bin/bash
-# ---------------------------------------------------------------------------
 # # alive_h10.sh
 #
-# **What it is:** reports whether this arm is currently being driven. Exits
-# 0 for yes, 1 for no.
+# ## Purpose
+# Check whether the coarse-control experiment is running.
 #
-# ## Why this file exists
+# ## Connections
+# Used by the hold-10 supervisor and relaunch scripts to inspect the
+# driver.
 #
-# The guard the relaunch script consults, so a second launch cannot start a
-# duplicate run on top of a healthy one. It matches on the program, its
-# first argument and its working directory rather than on a substring of
-# the command line.
+# ## Expected result
+# A status and exit code indicating whether the coarse-control driver is
+# active.
 #
-# ## What it reads, and what it writes
-#
-# - **Reads** the process table, matched on exact script paths.
-# - **Writes** nothing; prints what is running.
-# - **Used by** `relaunch_h10.sh` before it starts anything.
-#
-# ## How to run it
-#
+# ## Invocation notes
 # ```bash
 # ./alive_h10.sh --quiet
 # ```
 #
-# *Below this banner is the file's original engineering note. It is kept
-#  because it records the measurements and the bugs behind each decision.*
-# ---------------------------------------------------------------------------
 
 # =============================================================================
 # pipeline_alive.sh -- is the online pipeline already being driven?

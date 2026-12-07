@@ -1,56 +1,21 @@
 #!/bin/bash
-# ---------------------------------------------------------------------------
 # # run_bandit.sh
 #
-# **What it is:** searches the 380 static actions exhaustively with a
-# successive-halving bandit, to answer 'why not just try them all?'
+# ## Purpose
+# Run the successive-halving search over the OFDMA-off fixed actions.
 #
-# ## Why this file exists
+# ## Connections
+# Calls `eval_static.py` and `bandit_rank.py` in successive rounds.
+# `summarize_bandit.py` reads the episode files.
 #
-# The report's awkward finding is that the winning agent converges on a
-# single static action. The obvious objection follows immediately: if the
-# answer is one fixed setting, why learn at all -- just measure every
-# setting and pick the best.
+# ## Expected result
+# Per-action evaluations and the finalists retained by the search.
 #
-# This arm answers that by actually doing it, rather than arguing from a
-# bound. A successive-halving bandit is what anyone would reach for in
-# practice: try all 380 actions on one world, keep the best 95 and try them
-# on three, keep 24 and try eight, then score the last six on all fifty.
-#
-# It cost 942 episodes and 129.9 kJ -- nearly three times the agent's
-# entire training -- and tied the agent rather than beating it. It also
-# eliminated the single best action in the space at the eight-world stage,
-# because eight worlds cannot separate scores that close. That is the
-# report's own power analysis happening to a method.
-#
-# ## What happens when it runs, step by step
-#
-# 1. Round 1: all 380 actions on one world each.
-# 2. Round 2: the best 95 on three worlds each.
-# 3. Round 3: the best 24 on eight worlds each.
-# 4. Round 4: the surviving 6 on all fifty worlds, then summarise and price
-#    the search.
-#
-# ## What it reads, and what it writes
-#
-# - **Reads** which `a<action>_w<world>.json` files already exist.
-# - **Writes** the missing ones through `eval_static.py`, then
-#   `results/finalists.txt` and `results/BANDIT_DONE`.
-#
-# It is a successive-halving screen: all 380 OFDMA-off actions on a few
-# worlds, then the survivors on more. That design is also its weakness, and
-# the report says so -- the screen eliminated the agent's own best action at
-# the eight-world round.
-#
-# ## How to run it
-#
+# ## Invocation notes
 # ```bash
 # ./run_bandit.sh
 # ```
 #
-# *Below this banner is the file's original engineering note. It is kept
-#  because it records the measurements and the bugs behind each decision.*
-# ---------------------------------------------------------------------------
 
 # run_bandit.sh -- successive halving over the 380 OFDMA-off static actions.
 #

@@ -1,42 +1,21 @@
 #!/usr/bin/env python3
-# ---------------------------------------------------------------------------
 # # eval_static.py
 #
-# **What it is:** scores one fixed action on one world, through the same
-# evaluator every other arm uses.
+# ## Purpose
+# Measure one fixed scheduling action on one reserved world.
 #
-# ## Why this file exists
+# ## Connections
+# Calls `offline_evaluate.py` for `run_bandit.sh` and `followon_a329.sh`.
 #
-# The bandit's unit of work. Because the action is fixed and the evaluation
-# is deterministic, the pair of numbers this returns for a given world
-# identifies that action exactly -- which is how the search was later able
-# to prove its winner was the same action the agent had found.
+# ## Expected result
+# A JSON episode result for that action and world.
 #
-# A caution learned the hard way: that fingerprint is only an identity
-# across all fifty worlds. On one world, or eight, different actions
-# collide.
-#
-# ## What it reads, and what it writes
-#
-# - **Reads** nothing but its arguments: one action index, one world seed.
-# - **Writes** `results/evals/a<action>_w<world>.json`, via a temp file and a
-#   rename.
-# - **Uses** `3-evaluation/offline_evaluate.py`, the same scorer as every
-#   other arm.
-#
-# A "static action" means holding one of the 760 joint actions for the whole
-# episode -- no learning at all. This arm asks whether simply screening those
-# actions would have found what the agent found.
-#
-# ## How to run it
+# ## Invocation notes
+# From this directory, with the simulator ready:
 #
 # ```bash
-# python3 eval_static.py --action 334 --seed 90000
+# python3 eval_static.py --action 334 --seed 90000 --outdir results/evals
 # ```
-#
-# *Below this banner is the file's original engineering note. It is kept
-#  because it records the measurements and the bugs behind each decision.*
-# ---------------------------------------------------------------------------
 
 """
 eval_static.py -- score ONE static action on ONE evaluation world.

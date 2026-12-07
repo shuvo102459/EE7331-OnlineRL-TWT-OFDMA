@@ -1,58 +1,21 @@
 #!/bin/bash
-# ---------------------------------------------------------------------------
 # # run_hold10.sh
 #
-# **What it is:** re-trains all three algorithms at the coarser control
-# interval the offline data was logged at -- the fairness check on the
-# whole comparison.
+# ## Purpose
+# Train and evaluate the ten-decision hold ablation.
 #
-# ## Why this file exists
+# ## Connections
+# Uses the shared trainer, `run_eval_h10.sh`, and the ablation checks.
 #
-# The offline dataset was recorded holding each action for ten decisions,
-# while the online agents re-decide every decision. That gives the online
-# side a finer interface, and if the finer interface is doing the work then
-# the headline comparison is unfair.
+# ## Expected result
+# Models, reserved-world scores, and a report comparing the two control
+# intervals.
 #
-# This arm removes the advantage and re-measures. The answer is
-# unfavourable and the report says so: the winning agent degrades by 39
-# percent and stops being competitive with the offline method.
-#
-# It lives in its own folder because the run directory names carry no
-# interval tag. Pointing a coarse-interval run at the main results
-# directory would silently overwrite the finished grid.
-#
-# ## What happens when it runs, step by step
-#
-# 1. Re-trains PPO, A2C and DQN at the coarser interval on a matched
-#    decision budget.
-# 2. Scores them on the same fifty evaluation worlds.
-# 3. Compares against the fine-interval runs world by world, as paired
-#    differences.
-# 4. Checks its own claims against the report.
-#
-# ## What it reads, and what it writes
-#
-# - **Reads** `results/ROUNDS_DONE` in the main pipeline and waits for it --
-#   this arm needs the GPU-free simulator to itself.
-# - **Writes** `logs/supervisor.log`, `logs/eval_stage.log` and finally
-#   `results/HOLD10_DONE`.
-# - **Runs** `supervise_h10.sh`, then `run_eval_h10.sh`, then
-#   `compare_h1_h10.py`.
-#
-# This arm re-trains all three algorithms at the coarser control interval the
-# offline data was logged at. It is the check on whether the headline survives
-# the interface the comparison is supposed to share -- and the answer is that
-# it does not, which the report says.
-#
-# ## How to run it
-#
+# ## Invocation notes
 # ```bash
 # ./run_hold10.sh
 # ```
 #
-# *Below this banner is the file's original engineering note. It is kept
-#  because it records the measurements and the bugs behind each decision.*
-# ---------------------------------------------------------------------------
 
 # run_hold10.sh -- the hold=10 ablation, start to finished report, unattended.
 #

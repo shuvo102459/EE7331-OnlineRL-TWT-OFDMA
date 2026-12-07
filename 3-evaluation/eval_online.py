@@ -1,45 +1,26 @@
 #!/usr/bin/env python3
-# ---------------------------------------------------------------------------
 # # eval_online.py
 #
-# **What it is:** scores one trained policy on the fifty reserved
-# evaluation worlds, using the published evaluation path.
+# ## Purpose
+# Evaluate a saved online policy on a requested world.
 #
-# ## Why this file exists
+# ## Connections
+# Adapts a Stable-Baselines3 checkpoint through `sb3_policy_adapter.py`
+# and calls `offline_evaluate.py`. Evaluation drivers call it once per
+# world.
 #
-# This is where an online policy becomes a row in the results table. It
-# hands the trained model to the same evaluation routine the offline
-# methods went through, on the same fifty worlds, with the same settings --
-# so the numbers it writes are directly comparable with the twelve thousand
-# evaluation files already on disk.
+# ## Expected result
+# An evaluation JSON file with energy, throughput, fairness, delay, and
+# action statistics.
 #
-# One world per process invocation, and that is forced rather than chosen:
-# starting a second simulator in the same process fails in Boost shared
-# memory. The loop over worlds therefore lives in the shell script, which
-# is the same pattern the published evaluator used.
-#
-# It is resumable per world, so an interrupted evaluation carries on
-# instead of starting over. The evaluation worlds are never trained on.
-#
-# ## What it reads, and what it writes
-#
-# - **Reads** a run's `model.zip`, via `sb3_policy_adapter.py`.
-# - **Writes** one `eval_<tag>_s<seed>.json` per world into the run directory,
-#   written to a temporary name and renamed into place so a kill mid-write
-#   cannot leave a half-file that later parses as real data.
-# - **Run by** `run_eval_stage.sh`, which owns the loop over the fifty worlds.
-# - **Comes before** `5-analysis/build_comparison.py`, which reduces these
-#   files into the seventeen rows.
-#
-# ## How to run it
+# ## Invocation notes
+# From the repository root, using a trained model:
 #
 # ```bash
-# python3 eval_online.py --run-dir ../results/runs/a2c_eq1_s42 --seed 90000
+# python3 3-evaluation/eval_online.py \
+#     --model results/runs/a2c_eq1_s42/model.zip \
+#     --outdir results/runs/a2c_eq1_s42 --seed 90000
 # ```
-#
-# *Below this banner is the file's original engineering note. It is kept
-#  because it records the measurements and the bugs behind each decision.*
-# ---------------------------------------------------------------------------
 
 """
 eval_online.py -- score a trained online policy by the PUBLISHED protocol.
@@ -94,6 +75,8 @@ _pp.add_code_paths()
 EVAL_LO, EVAL_HI = 90000, 90050
 
 
+# ## Evaluation entry point
+# Load the checkpoint, score one world, and save its metrics.
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", required=True, help="path to model.zip")

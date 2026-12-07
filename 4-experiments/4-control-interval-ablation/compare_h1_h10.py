@@ -1,41 +1,21 @@
 #!/usr/bin/env python3
-# ---------------------------------------------------------------------------
 # # compare_h1_h10.py
 #
-# **What it is:** compares the two control intervals as paired per-world
-# differences, and refuses to pool algorithms that disagree in sign.
+# ## Purpose
+# Compare fine and coarse control for the same algorithm, training seed,
+# and evaluation world.
 #
-# ## Why this file exists
+# ## Connections
+# Pairs results from the main grid with `run_eval_h10.sh` output.
 #
-# Pairing matters: the same fifty worlds are scored under both intervals,
-# so the comparison is a per-world difference rather than two independent
-# averages.
+# ## Expected result
+# A per-algorithm comparison and paired statistics for the report.
 #
-# The refusal matters more. An earlier version of this analysis averaged
-# the change across all three algorithms and printed that the coarser
-# interval was *better* -- the exact opposite of the truth. That average
-# was produced entirely by DQN climbing off a broken policy, while the
-# algorithm the result rests on got worse. Pooling arms whose effects point
-# in opposite directions reverses the conclusion, so this script now
-# reports them separately and says so.
-#
-# ## What it reads, and what it writes
-#
-# - **Reads** both intervals' `eval_<tag>_s*.json` files and their
-#   `manifest.json`s, pairing world by world.
-# - **Writes** nothing; prints the per-algorithm comparison.
-#
-# This produces the 39.2% degradation the report quotes for A2C.
-#
-# ## How to run it
-#
+# ## Invocation notes
 # ```bash
 # python3 compare_h1_h10.py
 # ```
 #
-# *Below this banner is the file's original engineering note. It is kept
-#  because it records the measurements and the bugs behind each decision.*
-# ---------------------------------------------------------------------------
 
 """Matched hold=1 vs hold=10 comparison for Eq.(1).
 

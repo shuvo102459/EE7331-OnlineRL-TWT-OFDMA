@@ -1,3 +1,16 @@
+# # CMakeLists.txt
+#
+# ## Purpose
+# Register the simulator scenario and Python binding with ns-3.
+#
+# ## Connections
+# The parent project includes this file. Its targets are used by the
+# native scenario and `scenario4_collect.py`.
+#
+# ## Expected result
+# Build targets for the scenario and `ns3ai_scenario4_py`.
+#
+
 # ---------------------------------------------------------------------------
 # CMakeLists.txt -- registers this study's two native targets with ns-3.
 #

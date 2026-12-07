@@ -1,44 +1,21 @@
 #!/bin/bash
-# ---------------------------------------------------------------------------
 # # run_rounds.sh
 #
-# **What it is:** drives the training grid in stages so that an
-# interruption always leaves a complete, fair table rather than a
-# half-filled one.
+# ## Purpose
+# Train and evaluate the main grid in budget and seed phases.
 #
-# ## Why this file exists
+# ## Connections
+# Coordinates `supervise_online.sh`, `run_eval_stage.sh`, and aggregation.
+# It uses saved run records to resume phases.
 #
-# A grid that is filled job-by-job is useless if it stops halfway: you end
-# up with three seeds of one algorithm and one of another, which cannot
-# honestly be compared. This script fills the grid in two nested stages
-# instead.
+# ## Expected result
+# Verified phase outputs and completion markers for the grid.
 #
-# The outer stage adds seeds -- first three for every arm, then five. The
-# inner stage brings every run to the same decision count before any run
-# goes further. At any moment you can stop and still have every arm trained
-# to the same budget on the same number of seeds, which is a reportable
-# result.
-#
-# ## What it reads, and what it writes
-#
-# - **Reads** every run's `manifest.json` to decide what is already trained.
-# - **Writes** its own log, and drives the per-run output indirectly.
-# - **Runs** `supervise_online.sh` for training and `run_eval_stage.sh` for
-#   scoring, round by round, raising the budget each round.
-# - **Started by** `run_ppo_first.sh`, and kept alive by `relaunch.sh`.
-#
-# Stopping it is safe at any point: all progress lives in the per-run
-# manifests, so the next start picks up where this one left off.
-#
-# ## How to run it
-#
+# ## Invocation notes
 # ```bash
 # ./run_rounds.sh
 # ```
 #
-# *Below this banner is the file's original engineering note. It is kept
-#  because it records the measurements and the bugs behind each decision.*
-# ---------------------------------------------------------------------------
 
 # =============================================================================
 # run_rounds.sh -- drive the online grid to completion, unattended.

@@ -1,41 +1,22 @@
 #!/bin/bash
-# ---------------------------------------------------------------------------
 # # run_eval_stage.sh
 #
-# **What it is:** finds every trained model and scores it on all fifty
-# evaluation worlds, unattended and resumably.
+# ## Purpose
+# Score the trained main-grid models on the reserved evaluation seeds.
 #
-# ## Why this file exists
+# ## Connections
+# Reads checkpoints from the training grid, calls `eval_online.py`, and
+# supplies files to aggregation and verification.
 #
-# Evaluation is thousands of simulator episodes, so like training it has to
-# run on its own. This walks the results directory, and for each trained
-# model loops over the fifty reserved worlds, invoking the scorer once per
-# world.
+# ## Expected result
+# Per-world JSON for completed model and seed pairs, with existing
+# evaluations reused where applicable.
 #
-# Because the scorer skips a world it has already written, the whole stage
-# can be interrupted and restarted freely -- it picks up where it stopped
-# rather than repeating work.
-#
-# ## What it reads, and what it writes
-#
-# - **Reads** each run's `manifest.json` and `model.zip` to decide which runs
-#   are ready to score and which worlds are still missing.
-# - **Writes** `eval.log` beside each run; the JSON files come from
-#   `eval_online.py`.
-# - **Run by** `run_rounds.sh`, and callable with `--status` to see progress.
-#
-# It is resumable by construction: an evaluation that already has its JSON is
-# skipped, so interrupting and restarting costs only the world in flight.
-#
-# ## How to run it
-#
+# ## Invocation notes
 # ```bash
 # ./run_eval_stage.sh
 # ```
 #
-# *Below this banner is the file's original engineering note. It is kept
-#  because it records the measurements and the bugs behind each decision.*
-# ---------------------------------------------------------------------------
 
 # =============================================================================
 # run_eval_stage.sh -- evaluate every trained online policy, unattended.

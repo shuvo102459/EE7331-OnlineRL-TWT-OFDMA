@@ -1,42 +1,24 @@
 #!/usr/bin/env python3
-# ---------------------------------------------------------------------------
 # # arms.py
 #
-# **What it is:** the list of the seventeen scenarios in one place, plus
-# the loader every analysis script uses to find their results.
+# ## Purpose
+# Define the seventeen comparison scenarios and their evaluation inputs.
 #
-# ## Why this file exists
+# ## Connections
+# Used by the comparison builder, identity check, and walkthrough to load
+# the expected fitted models and worlds.
 #
-# The full results set mixes seventeen scenarios with four reward variants.
-# The headline comparison is one column of that, and it is exactly these
-# seventeen rows: nine non-learning baselines, five offline algorithms and
-# three online ones.
+# ## Expected result
+# A consistent scenario list and evaluation records for callers.
 #
-# Writing that ordering down once, here, is what stops a figure, a table
-# and a verification gate from disagreeing about which row is row seven.
-#
-# *Below this banner is the file's original engineering note. It is kept
-#  because it records the measurements and the bugs behind each decision.*
-# ## What it reads, and what it writes
-#
-# - **Reads** `data/baseline_map.json`, which says where each non-learning
-#   baseline's evaluation files live, and then the per-episode `*.json` files
-#   of every arm it is asked for.
-# - **Writes** nothing. It is a library, not a step.
-# - **Used by** `build_comparison.py`, `analysis_notebook.py` and
-#   `verify_identity.py`, so all three agree on what the seventeen scenarios
-#   are and how each one is loaded.
-#
-#
-# ## How to run it
-#
+# ## Invocation notes
 # It is imported, not run. To see what it resolves to:
 #
 # ```bash
 # python3 -c "import sys; sys.path.insert(0,'5-analysis'); \
 #     import arms; print(len(arms.SCENARIOS), 'scenarios')"
 # ```
-# ---------------------------------------------------------------------------
+#
 
 """
 arms.py -- the 17 scenarios, in the order the project defines them, and the

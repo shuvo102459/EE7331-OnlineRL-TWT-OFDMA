@@ -1,42 +1,21 @@
 #!/usr/bin/env python3
-# ---------------------------------------------------------------------------
 # # make_figures.py
 #
-# **What it is:** draws the learning-curve and exploration-cost figures
-# from the stored JSON.
+# ## Purpose
+# Draw the learning curves and cumulative acquisition-energy plots.
 #
-# ## Why this file exists
+# ## Connections
+# Reads the checkpoint scores and episode energy logged by
+# `train_curves.py`. The report uses the exported figures.
 #
-# Figures are generated from data, never drawn by hand, so the report and
-# the results cannot disagree. Re-running this after a re-evaluation
-# updates the figures automatically.
+# ## Expected result
+# Plots and their source data for the learning-curve and energy panels.
 #
-# Colours come from the shared palette module, so a given method is the
-# same colour in every figure of the report. Error bands are bootstrap
-# confidence intervals over the fifty worlds, and the script also writes a
-# spreadsheet of the exact plotted values.
-#
-# ## What it reads, and what it writes
-#
-# - **Reads** each run's `snapshots.json` and its `eval_ck*_s*.json` scores,
-#   plus `comparison_17.json` for the reference lines.
-# - **Writes** `Fig1_learning_curves` and `Fig2_exploration_cost` as `.pdf`,
-#   `.tiff` and preview `.png`, with a source-data workbook.
-# - **Needs** `fig_helpers.py`; see `FIG_HELPERS_DIR`.
-#
-# Fig. 1 appears in the extended version. The eight-page report keeps its
-# numbers in prose instead -- the figure was the last thing cut to make the
-# page limit.
-#
-# ## How to run it
-#
+# ## Invocation notes
 # ```bash
 # python3 make_figures.py
 # ```
 #
-# *Below this banner is the file's original engineering note. It is kept
-#  because it records the measurements and the bugs behind each decision.*
-# ---------------------------------------------------------------------------
 
 """make_figures.py -- the two figures ROADMAP.md section 5 promises and the
 finished grid cannot produce.

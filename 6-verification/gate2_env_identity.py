@@ -1,43 +1,23 @@
 #!/usr/bin/env python3
-# ---------------------------------------------------------------------------
 # # gate2_env_identity.py
 #
-# **What it is:** proves the training environment is the same problem that
-# produced the published results, not a convincing lookalike.
+# ## Purpose
+# Check that the training wrapper reproduces the shared evaluator for a
+# fixed action sequence.
 #
-# ## Why this file exists
+# ## Connections
+# Runs `twt_online_env.py` and `offline_evaluate.py` against ns-3 and
+# checks timing, reward components, and held actions.
 #
-# Four separate claims, each measured rather than argued. That the
-# environment is deterministic -- the same seed and the same actions give
-# the same episode twice. That its state encoding matches the logged one.
-# That its episode length and control interval match. And that the action
-# decoding maps an index to the same schedule and grouping the offline
-# agents meant by it.
+# ## Expected result
+# A pass or mismatch report for observations, rewards, and episode
+# results.
 #
-# The last of those is not hypothetical. An action-index mismatch is
-# exactly the kind of error that leaves every number plausible and every
-# conclusion wrong, and it was a suspected defect on this project before it
-# was ruled out here.
-#
-# ## What it reads, and what it writes
-#
-# - **Reads** the dataset, and imports `twt_online_env.py`, `online_reward.py`
-#   and `offline_evaluate.py` together.
-# - **Writes** nothing; prints PASS or FAIL per check.
-# - **What it proves:** that the environment the online agent trains in is the
-#   same world the offline data was logged from -- same state vector, same
-#   action decoding, same reward. Without this, the whole comparison is between
-#   two different experiments and no amount of careful statistics would fix it.
-#
-# ## How to run it
-#
+# ## Invocation notes
 # ```bash
 # python3 gate2_env_identity.py
 # ```
 #
-# *Below this banner is the file's original engineering note. It is kept
-#  because it records the measurements and the bugs behind each decision.*
-# ---------------------------------------------------------------------------
 
 """
 GATE 2 -- environment identity. Blocks phases 3 onward.

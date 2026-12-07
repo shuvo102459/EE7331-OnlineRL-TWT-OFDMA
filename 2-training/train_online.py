@@ -1,66 +1,23 @@
 #!/usr/bin/env python3
-# ---------------------------------------------------------------------------
 # # train_online.py
 #
-# **What it is:** trains one combination of (algorithm, reward, seed) and
-# can be stopped and resumed at any point.
+# ## Purpose
+# Train or resume one online policy for a specified decision budget.
 #
-# ## Why this file exists
+# ## Connections
+# Uses `twt_online_env.py` and `reward_presets.py`. The training
+# supervisor launches it and `eval_online.py` reads its model.
 #
-# Every training run in the study goes through this file. It takes an
-# algorithm, a reward, a seed and a budget measured in decisions, and it
-# trains until that budget is spent.
+# ## Expected result
+# A saved policy and run records for the seed, decisions, and episode
+# energy.
 #
-# One run per process, deliberately. Raising the number of parallel
-# environments would change PPO's internal batch structure, which would
-# make a parallel PPO a different algorithm from a single-environment one
-# and add a confound to the comparison. Where the offline agents fixed a
-# hyperparameter -- the discount factor, the network size -- this matches
-# them; where there is no offline counterpart, it uses tuned values from a
-# reference implementation.
-#
-# Resumability is a requirement rather than a convenience, because runs are
-# later extended to two and four times the original budget. A checkpoint
-# therefore stores the optimiser state and the environment's episode
-# counter as well as the weights, so a resumed run draws fresh worlds
-# instead of silently replaying ones it has already trained on.
-#
-# ## What happens when it runs, step by step
-#
-# 1. Builds the environment and the agent from the command-line arguments.
-# 2. Loads an existing checkpoint if one is present, and works out how many
-#    decisions are still owed.
-# 3. Trains, writing a snapshot and updating `progress.txt` as it goes so a
-#    watchdog can tell work from a hang.
-# 4. Records what it did in `manifest.json` -- budget, seeds, energy spent
-#    -- which is the file every later stage trusts.
-#
-# ## What it reads, and what it writes
-#
-# - **Reads** `manifest.json` in the output directory if one exists, and
-#   resumes from it.
-# - **Writes**, into `--outdir`: `model.zip` (the policy), `progress.txt` (the
-#   decision count, rewritten atomically), `manifest.json` (budget, seeds,
-#   energy spent) and `episodes.jsonl`.
-# - **Uses** `twt_online_env.py` and `reward_presets.py`.
-# - **Run by** `supervise_online.sh`, which is run by `run_rounds.sh`.
-# - **Comes before** `3-evaluation/eval_online.py`, which scores the `model.zip`.
-#
-# `manifest.json` is written in a `finally` block, so it survives a kill. That
-# matters more than it sounds: a reboot once left a `model.zip` with no
-# manifest, and a resume would have silently retrained worlds it had already
-# seen and counted them twice.
-#
-# ## How to run it
-#
+# ## Invocation notes
 # ```bash
 # python3 train_online.py --algo a2c --reward eq1 --seed 42 \
 #     --target-decisions 3328 --outdir ../results/runs/a2c_eq1_s42
 # ```
 #
-# *Below this banner is the file's original engineering note. It is kept
-#  because it records the measurements and the bugs behind each decision.*
-# ---------------------------------------------------------------------------
 
 """
 train_online.py -- one online run: (algorithm, reward, seed), resumable.
@@ -143,6 +100,8 @@ DQN_KW = dict(learning_rate=1e-3, batch_size=512, tau=0.005, train_freq=4,
               exploration_fraction=0.3, exploration_final_eps=0.05)
 
 
+# ## Episode recovery
+# Handle failed simulator episodes at the training boundary.
 class ResilientEnv(gym.Wrapper):
     """Turns an env failure into a truncated episode instead of a dead run.
 
@@ -238,6 +197,8 @@ class ResilientEnv(gym.Wrapper):
             pass
 
 
+# ## Checkpoints and progress
+# Save training state and report simulator decisions to the supervisor.
 class LiveProgress:
     """Writes decisions-so-far and periodically checkpoints, DURING learn().
 
@@ -311,6 +272,8 @@ class LiveProgress:
         self.cb = _CB()
 
 
+# ## Algorithm setup
+# Use the project settings for the chosen learner.
 def build_model(algo, env, seed, tb=None):
     from stable_baselines3 import PPO, A2C, DQN
     pk = dict(net_arch=NET_ARCH)
@@ -327,6 +290,8 @@ def build_model(algo, env, seed, tb=None):
     raise ValueError(algo)
 
 
+# ## Training entry point
+# Read the settings, resume if possible, and save the final run record.
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--algo", required=True, choices=ALGOS)

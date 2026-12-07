@@ -1,42 +1,21 @@
 #!/usr/bin/env python3
-# ---------------------------------------------------------------------------
 # # emit_table.py
 #
-# **What it is:** renders the comparison as LaTeX, CSV and Markdown from
-# the JSON.
+# ## Purpose
+# Render the seventeen-scenario comparison in formats a reviewer can read.
 #
-# ## Why this file exists
+# ## Connections
+# Reads `comparison_17.json` and supplies files to `run_comparison.sh` and
+# report assembly.
 #
-# Nothing is retyped. Every figure in the printed table is formatted from
-# the full-precision value at the moment of printing.
+# ## Expected result
+# Matching Markdown, CSV, and LaTeX comparison tables.
 #
-# That rule was learned the hard way: rounding a value and then deriving
-# another number from the rounded one has put three wrong numbers into this
-# report once already, in a single edit. Round last, and only once.
-#
-# ## What it reads, and what it writes
-#
-# - **Reads** `results/comparison_17.json`.
-# - **Writes** three renderings of the same seventeen rows:
-#   `results/table_17_scenarios.tex` (Table III of the report),
-#   `results/table_17_scenarios.csv` and `results/table_17_scenarios.md`.
-# - **Comes after** `build_comparison.py`.
-# - **Comes before** `sync_to_report.sh`, which copies the `.tex` into
-#   `report/tables/`.
-#
-# The table's caption lives in this file, not in `report/tables/`. That is
-# deliberate: a caption edited in the report folder gets silently overwritten by
-# the next sync, and it did once.
-#
-# ## How to run it
-#
+# ## Invocation notes
 # ```bash
 # python3 emit_table.py
 # ```
 #
-# *Below this banner is the file's original engineering note. It is kept
-#  because it records the measurements and the bugs behind each decision.*
-# ---------------------------------------------------------------------------
 
 """
 emit_table.py -- the 17-scenario comparison as LaTeX, CSV and Markdown.

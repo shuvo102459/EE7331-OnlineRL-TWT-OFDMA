@@ -1,31 +1,21 @@
 #!/bin/bash
-# ---------------------------------------------------------------------------
 # # watch_bandit.sh
 #
-# **What it is:** a progress-based watchdog for the search.
+# ## Purpose
+# Watch the fixed-action search for a lack of progress.
 #
-# ## Why this file exists
+# ## Connections
+# Uses the marker maintained by `progress_poker.sh` and can restart
+# `run_bandit.sh`.
 #
-# It reads the episode count out of a progress file and relaunches the
-# driver if that count stops moving. Process existence is not health: the
-# driver and all its simulator children can be alive while nothing
-# advances, which is the failure that cost this project three days.
+# ## Expected result
+# A log of observed progress and recovery attempts.
 #
-# ## What it reads, and what it writes
-#
-# - **Reads** the evaluation count and `results/BANDIT_DONE`.
-# - **Writes** its watch log.
-# - **Relaunches** `run_bandit.sh` when the driver disappears.
-#
-# ## How to run it
-#
+# ## Invocation notes
 # ```bash
 # nohup ./watch_bandit.sh > logs/watch.log 2>&1 &
 # ```
 #
-# *Below this banner is the file's original engineering note. It is kept
-#  because it records the measurements and the bugs behind each decision.*
-# ---------------------------------------------------------------------------
 
 # watch_bandit.sh -- progress-based watchdog for the bandit run.
 #

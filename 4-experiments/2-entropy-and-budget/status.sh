@@ -1,33 +1,21 @@
 #!/bin/bash
-# ---------------------------------------------------------------------------
 # # status.sh
 #
-# **What it is:** prints where this arm has got to. Read-only and safe to
-# run at any time.
+# ## Purpose
+# Show progress for the budget and entropy experiment.
 #
-# ## Why this file exists
+# ## Connections
+# Reads the manifests, process state, and evaluation files produced by
+# `run_budget.sh`.
 #
-# A quick way to see progress without touching anything. It reports the
-# real driver process rather than one of the subshells that share its
-# command line, which is a distinction that matters when a backgrounded
-# shell function inherits the parent's exact arguments.
+# ## Expected result
+# A terminal summary of the state of each experiment cell.
 #
-# ## What it reads, and what it writes
-#
-# - **Reads** `progress.txt`, `RUN_DONE` and the stage markers.
-# - **Writes** nothing; it prints a table of where every cell stands and the
-#   exact command to get the numbers.
-# - **Safe to run** at any time, including mid-training.
-#
-# ## How to run it
-#
+# ## Invocation notes
 # ```bash
 # ./status.sh
 # ```
 #
-# *Below this banner is the file's original engineering note. It is kept
-#  because it records the measurements and the bugs behind each decision.*
-# ---------------------------------------------------------------------------
 
 # status.sh -- where the 4x-budget run has got to. Read-only, safe any time.
 set -u

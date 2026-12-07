@@ -1,45 +1,22 @@
 #!/usr/bin/env python3
-# ---------------------------------------------------------------------------
 # # verify_identity.py
 #
-# **What it is:** proves the seventeen scenarios really are comparable --
-# same network, same worlds, same scorer -- rather than assuming it.
+# ## Purpose
+# Check the raw comparison's scenario coverage, world mapping, and shared
+# scorer.
 #
-# ## Why this file exists
+# ## Connections
+# Uses `arms.py` and the original evaluation inputs. `run_comparison.sh`
+# calls it when those inputs are present.
 #
-# The report's central claim divides a number from one row by a number from
-# another. That is only legitimate if every row was produced in the same
-# network, on the same fifty worlds, by the same code. This script refuses
-# to take any of those three on trust.
+# ## Expected result
+# An identity check report and a success marker when all checks pass.
 #
-# It checks that every arm used one access point and sixteen stations, that
-# all of them were scored on exactly seeds 90000 to 90049, and that the
-# scorer is byte-identical across both code trees. It is run *first* in the
-# analysis chain, because if it fails nothing downstream is worth building.
-#
-# It writes a flag file on success, and the table builder refuses to run
-# without it.
-#
-# ## What it reads, and what it writes
-#
-# - **Reads** every arm's evaluation files through `arms.py`, plus the
-#   simulator source and the environment module, which it hashes.
-# - **Writes** `results/IDENTITY_OK`, a short receipt listing what it checked.
-#   If any check fails it writes nothing and exits non-zero.
-# - **Comes before** `build_comparison.py`. That order matters: a comparison
-#   table built from arms that are not the same experiment is worse than no
-#   table at all, because it looks finished. `run_comparison.sh` runs this
-#   first and stops the chain if it fails.
-#
-# ## How to run it
-#
+# ## Invocation notes
 # ```bash
 # python3 verify_identity.py
 # ```
 #
-# *Below this banner is the file's original engineering note. It is kept
-#  because it records the measurements and the bugs behind each decision.*
-# ---------------------------------------------------------------------------
 
 """
 verify_identity.py -- prove the 17 scenarios are an apple-to-apple comparison.

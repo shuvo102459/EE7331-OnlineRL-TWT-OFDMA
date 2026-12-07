@@ -1,61 +1,18 @@
 #!/usr/bin/env python3
-
 # # check_report_claims.py
 #
-# **What it is:** checks predefined report values against archived results
-# and validates the headline comparison where it appears in the abstract.
+# ## Purpose
+# Compare predefined report values with the stored evidence.
 #
-# ## Why this file exists
+# ## Connections
+# Reads report LaTeX and the comparison and experiment results.
+# report/`verify.sh` selects a checker copy.
 #
-# Because a hand-typed table in the first draft was wrong and nobody saw it.
-# Four energy values sat in a column where they had come from nowhere -- no
-# data file in the project contained them -- while the efficiency column right
-# beside them was correct. Two columns of one table disagreed, in a built PDF,
-# and three rounds of proof-reading went past it.
+# ## Expected result
+# A numeric-check tally and diagnostics for mismatches or uncovered
+# claims.
 #
-# A human reading a table cannot tell a plausible number from a true one. So
-# the numbers stopped being a thing anyone reads and became a thing a program
-# recomputes. If the report says 4.482, this script loads the five seeds,
-# computes mean(energy) / mean(throughput), rounds to three places, and
-# compares. No tolerances: a number that is merely close is still wrong.
-#
-# ## What happens when it runs, step by step
-#
-# 1. It loads `comparison_17.json`, the frozen table of all 17 scenarios, plus
-#    the per-arm summaries for the budget, five-seed, control and bandit runs.
-# 2. It reads the report's LaTeX source, flattening `499{,}176` back to
-#    `499176` so the thousands separators do not hide the big numbers.
-# 3. For every claim it recomputes the value from the data and compares.
-# 4. It then checks the other direction: that each number it verified actually
-#    *appears* in the text. A claim that was quietly deleted or reworded shows
-#    up as a NOTE, so the gate cannot pass by checking nothing.
-# 5. Finally it looks for banned near-misses -- values that are wrong twins of
-#    a real claim, like a stray 15.7% for a gap that is 14.8%. Those once
-#    coexisted with the correct value in the same document, which is why
-#    checking only that the right number is present is not enough.
-#
-# ## What it reads, and what it writes
-#
-# - **Reads** `report.tex` as text, and re-derives each number from
-#   `results/comparison_17.json` and the per-run evaluation files.
-# - **Writes** nothing. It prints one line per claim and a final tally.
-# - **Run by** `report/verify.sh`, which is run by `5-analysis/run_comparison.sh`
-#   and by `run_all.sh`.
-#
-# Two behaviours are worth knowing. A claim whose value disagrees with the data
-# is a **FAIL** and stops the build. A claim the checker can compute but can no
-# longer find in the text is only a **NOTE** -- that is a sentence someone cut,
-# not a wrong number. And it bans specific near-miss values outright, because a
-# wrong figure for the headline gap once sat in the prose while the correct one
-# sat in the table, and a presence check passed the pair happily.
-#
-# Two copies of this file exist on purpose, and they are byte-identical.
-# `report/` has to be checkable on its own -- somebody handed only the report
-# folder should still be able to run `verify.sh` -- and `6-verification/` is
-# where the rest of the gates live. `verify.sh` takes whichever it finds first.
-#
-# ## How to run it
-#
+# ## Invocation notes
 # ```bash
 # bash report/verify.sh
 # ```
@@ -63,8 +20,6 @@
 # Use `verify.sh` rather than calling this directly -- it sets the two paths
 # this script needs. See that file for the options.
 #
-# *The original module docstring, written while the gate was being built,
-# follows.*
 
 """
 check_report_claims.py -- every number the report states about the 17

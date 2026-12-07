@@ -1,47 +1,21 @@
 #!/usr/bin/env python3
-# ---------------------------------------------------------------------------
 # # make_comparison_figures.py
 #
-# **What it is:** draws the figure that compares all seventeen scenarios on
-# the three metrics at once.
+# ## Purpose
+# Draw the multi-panel scenario comparison and energy-throughput plot.
 #
-# ## Why this file exists
+# ## Connections
+# Reads the frozen comparison and uses `palette.py` and the plotting
+# helper. `run_comparison.sh` can invoke it.
 #
-# Three panels sharing one axis of seventeen scenarios, so a reader can
-# follow a single row across energy efficiency, throughput and fairness and
-# see what a gain in one cost in another. That is the point of the layout:
-# two methods can have the same efficiency and be in completely different
-# places on throughput.
+# ## Expected result
+# Figure files when the plotting helper is available.
 #
-# Rows are ordered by energy efficiency, colours come from the shared
-# palette, and the bars are bootstrap confidence intervals over the fifty
-# worlds.
-#
-# ## What it reads, and what it writes
-#
-# - **Reads** `results/comparison_17.json`.
-# - **Writes** `Fig3_scenario_comparison` and `Fig4_energy_throughput_plane`,
-#   each as `.pdf`, `.tiff` and a preview `.png`, plus a source-data workbook
-#   holding the exact values plotted -- so a reader can check a point on the
-#   figure against a number without rerunning anything.
-# - **Comes after** `build_comparison.py`.
-# - **Comes before** `sync_to_report.sh`.
-# - **Needs** `fig_helpers.py`, which is not in this repository. It prints
-#   where to point `FIG_HELPERS_DIR` if it cannot find it. The built PDFs are
-#   committed, so you only need this to *redraw* them.
-#
-# These two figures appear in the extended version. The short report prints
-# Fig. 2 from `make_fig_compare_1col.py` instead, which fits one column.
-#
-# ## How to run it
-#
+# ## Invocation notes
 # ```bash
 # python3 make_comparison_figures.py
 # ```
 #
-# *Below this banner is the file's original engineering note. It is kept
-#  because it records the measurements and the bugs behind each decision.*
-# ---------------------------------------------------------------------------
 
 """
 make_comparison_figures.py -- the two figures that compare all 17 scenarios.

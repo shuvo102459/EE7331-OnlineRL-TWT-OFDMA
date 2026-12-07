@@ -1,76 +1,22 @@
 #!/usr/bin/env python3
 # # gate0_imports.py
 #
-# **What it is:** the cheapest gate. It imports every Python file in the
-# repository and fails if any of them cannot find a module that is sitting
-# right there in the tree.
+# ## Purpose
+# Find broken Python imports caused by repository layout or missing
+# dependencies.
 #
-# ## Why this file exists
+# ## Connections
+# Scans the project scripts and delegates individual checks to
+# `_gate0_probe.py`.
 #
-# Because the repository was published with its own entry point broken, and
-# nothing noticed.
+# ## Expected result
+# A summary of successful, failed, and skipped import checks.
 #
-# The study was written in a tree where every module lived in one folder, so
-# `import reward_presets` just worked. This repository groups files by role
-# instead, which reads far better and silently broke 26 cross-folder imports
-# across 14 files. `python3 2-training/train_online.py` -- the command that
-# runs the entire study -- died instantly with `ModuleNotFoundError`, while
-# everything that checks the *finished* results kept passing, because those
-# parts happen to sit next to what they import.
-#
-# That is the worst shape a bug can have: the checks are green, the headline
-# numbers verify, and the thing the repository exists to let you do does not
-# start. It was found by running a clone rather than reading one, and it would
-# never have been found by reading.
-#
-# So this gate exists to make that failure mode impossible to ship again. It is
-# deliberately the first thing run and takes about a second.
-#
-# ## What happens when it runs, step by step
-#
-# 1. It asks git for every tracked `.py` file.
-# 2. For each, it parses the imports and keeps the ones naming another module
-#    in this repository.
-# 3. For each file it runs `_gate0_probe.py` in a fresh interpreter. The probe
-#    truncates that file to its imports and executes only those, so the path
-#    setup and the imports really happen, exactly as they would for a user, and
-#    nothing after them does. A gate must not modify the tree it is checking,
-#    and several of these modules write tables when executed in full.
-# 4. A module that cannot be found is a FAIL when it is one of this
-#    repository's own files, and a SKIP when it is a third-party package that
-#    is simply not installed.
-#
-# Two cheaper designs were tried first and both were worthless, which is worth
-# recording because both looked convincing:
-#
-#   - asking `importlib.find_spec` inside the gate answered whether *the gate*
-#     could find the module. It always could: it had already put every code
-#     folder on its own path.
-#   - checking "is there a sys.path.insert before the import?" was satisfied by
-#     any such call at all, including one adding an irrelevant directory --
-#     and nearly every file here has one.
-#
-# Both versions passed a copy of train_online.py with its bootstrap deleted
-# outright, which is exactly the bug that shipped. A guard has to be tested
-# against the failure it was written for, or it is decoration.
-#
-# ## What it reads, and what it writes
-#
-# - **Reads** every `.py` file git knows about, one at a time.
-# - **Writes** nothing. It prints a pass line, or names the file and the import
-#   that failed and exits non-zero.
-# - **Runs** `_gate0_probe.py` once per file, in a separate process. That
-#   separation is the whole design: importing a broken module inside the
-#   checker would take the checker down with it, and a crashed gate is
-#   indistinguishable from a gate nobody ran.
-# - **Comes first** in `run_all.sh --gates`, before the gates that need working
-#   imports to mean anything.
-#
-# ## How to run it
-#
+# ## Invocation notes
 # ```bash
 # python3 6-verification/gate0_imports.py
 # ```
+#
 
 import ast
 import importlib.util

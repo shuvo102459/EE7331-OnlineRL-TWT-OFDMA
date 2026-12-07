@@ -1,41 +1,22 @@
 #!/usr/bin/env python3
-# ---------------------------------------------------------------------------
 # # check_claims_curves.py
 #
-# **What it is:** re-derives every number this arm contributes to the
-# report and fails loudly if any of them has drifted.
+# ## Purpose
+# Check the numbers reported from the learning curves and
+# acquisition-energy runs.
 #
-# ## Why this file exists
+# ## Connections
+# Reads snapshots and episode records written by `train_curves.py` and
+# used by `make_figures.py`.
 #
-# A figure can be regenerated while the sentence describing it stays stale.
-# This script recomputes each claim from the stored runs and compares it
-# with what the report prints.
+# ## Expected result
+# A pass or failure report for the predefined learning-curve claims.
 #
-# It also refuses to pass quietly when a claim it checks has vanished from
-# the text, because a check that can no longer fail is worse than no check
-# at all.
-#
-# ## What it reads, and what it writes
-#
-# - **Reads** each run's `manifest.json` and `episodes.jsonl`, and the
-#   evaluation JSONs.
-# - **Writes** nothing; prints pass or the list of problems and exits non-zero.
-#
-# This is the learning-curve arm's own version of
-# `report/check_report_claims.py`: it refuses to let the stage be marked done
-# if the runs behind it are incomplete or empty. An empty `episodes.jsonl` is
-# called out by name, because a gate that passes on no input is worse than no
-# gate -- two of ours did exactly that until they were tested against it.
-#
-# ## How to run it
-#
+# ## Invocation notes
 # ```bash
 # python3 check_claims_curves.py
 # ```
 #
-# *Below this banner is the file's original engineering note. It is kept
-#  because it records the measurements and the bugs behind each decision.*
-# ---------------------------------------------------------------------------
 
 """Gates for the instrumented curve run. A SEPARATE verifier, not a patch.
 

@@ -1,57 +1,25 @@
 #!/usr/bin/env python3
-# -------------------------------------------------------------------------
 # # check_claims_online.py
 #
-# **What it is:** the gate that refuses to let a training-grid table be
-# published unless the files on disk actually back every row of it.
+# ## Purpose
+# Verify that a published online grid table agrees with the recorded runs.
 #
-# ## Why this file exists
+# ## Connections
+# Reads the expected grid, checkpoints, manifests, and evaluation records
+# produced by training and aggregation.
 #
-# A results table is a claim. The per-cell manifests, the saved model
-# archives and the fifty evaluation files per cell are the evidence. The
-# four things this script checks are not hypothetical. Each one happened
-# here and each one would have put a wrong number in the report.
+# ## Expected result
+# A pass or specific failures for missing, incomplete, stale, or
+# incorrectly attributed evidence.
 #
-# A ledger once credited decisions only at episode boundaries, so a cell
-# reported a budget of 3,066 while its real interaction was 5,336. A
-# second-round driver would have published first-round models under a
-# second-round label, because nothing cleared the done marker. An
-# evaluation stage would have scored a half-trained checkpoint, because
-# `model.zip` exists from 256 agent steps onward. And a queue starved 7 of
-# 36 cells for three and a half days with no component objecting, because
-# the checks walked the directories that happened to exist instead of the
-# grid that was promised.
-#
-# That last one is why every check here is stated over the grid the run
-# was asked for, built from `--algos`, `--rewards` and `--seeds`, and never
-# over whatever is lying on disk.
-#
-# ## What it reads, and what it writes
-#
-# - **Reads** the table JSON named by `--table`, each cell's
-#   `manifest.json`, the `num_timesteps` recorded inside each `model.zip`,
-#   and the `eval_h*_s*.json` scores for every cell in the expected grid.
-# - **Writes** nothing. It reports to the terminal and sets its exit
-#   status, so a caller can stop before publishing.
-# - **Called by** `2-training/run_rounds.sh` after a round finishes.
-# - **Not reusable** for the control-interval ablation or the learning
-#   curves. Those have their own gates, `check_claims_h10.py` and
-#   `check_claims_curves.py`, and the reasons are written at the top of
-#   each.
-#
-# ## How to run it
+# ## Invocation notes
+# Run against the original grid outputs, with the expected seeds explicit:
 #
 # ```bash
-# python3 check_claims_online.py \
-#     --table results/tables/table_all_s3_round_3328.json --target 3328
+# python3 6-verification/check_claims_online.py \
+#     --table results/tables/table_all_s3_round_3328.json \
+#     --target 3328 --seeds "42 43 44"
 # ```
-#
-# Exit 0 means every check passed. Exit 1 means at least one failed, and
-# nothing should be reported from a table that fails.
-#
-# *Below this banner is the file's original engineering note. It is kept
-#  because it records the measurements and the bugs behind each decision.*
-# -------------------------------------------------------------------------
 
 """
 check_claims_online.py -- verify a published online table against the evidence.

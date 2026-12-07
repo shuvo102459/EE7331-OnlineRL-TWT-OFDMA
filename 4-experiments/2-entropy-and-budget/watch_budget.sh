@@ -1,36 +1,21 @@
 #!/bin/bash
-# ---------------------------------------------------------------------------
 # # watch_budget.sh
 #
-# **What it is:** keeps this arm running, and notices the difference
-# between working slowly and not working at all.
+# ## Purpose
+# Watch the extended-budget run for stalled progress.
 #
-# ## Why this file exists
+# ## Connections
+# Reads the state produced by `run_budget.sh` and starts the driver again
+# when its recovery criteria are met.
 #
-# Health here is defined as a number going up: decisions during training,
-# finished files during evaluation. If neither moves for ninety minutes the
-# driver is killed and relaunched.
+# ## Expected result
+# A watchdog log and a resumed run when a recoverable stall occurs.
 #
-# Asking only whether the driver exists cannot detect a hang, because a
-# simulator that has stopped producing output keeps its parent alive
-# indefinitely.
-#
-# ## What it reads, and what it writes
-#
-# - **Reads** `progress.txt` and the evaluation JSON count.
-# - **Writes** `logs/driver_stdout.log`.
-# - **Relaunches** `run_budget.sh` when no driver is running and
-#   `BUDGET_DONE` is absent.
-#
-# ## How to run it
-#
+# ## Invocation notes
 # ```bash
 # nohup ./watch_budget.sh > logs/watch.log 2>&1 &
 # ```
 #
-# *Below this banner is the file's original engineering note. It is kept
-#  because it records the measurements and the bugs behind each decision.*
-# ---------------------------------------------------------------------------
 
 # watch_budget.sh -- keeps run_budget.sh alive, and notices when it is alive
 # but not working.

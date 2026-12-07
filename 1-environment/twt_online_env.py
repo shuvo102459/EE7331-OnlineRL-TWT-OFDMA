@@ -1,68 +1,20 @@
 #!/usr/bin/env python3
-# ---------------------------------------------------------------------------
 # # twt_online_env.py
 #
-# **What it is:** the ns-3 Wi-Fi simulator presented to Stable-Baselines3
-# as an ordinary Gymnasium environment, so PPO, A2C and DQN can learn
-# inside it.
+# ## Purpose
+# Expose an ns-3 scheduling episode as a Gymnasium environment.
 #
-# ## Why this file exists
+# ## Connections
+# Drives `offline_evaluate.py` in a child process. `train_online.py` and
+# the experiment trainers use its reset and step methods.
 #
-# This is the heart of the project. The offline half of the study already
-# had a working evaluation loop that drives the simulator one decision at a
-# time. Rather than write a second loop for online learning, this file
-# turns that same loop inside out, so both halves of the comparison use
-# identical code to talk to the simulator.
+# ## Expected result
+# Observations, rewards, and decision counts. The final step also exposes
+# the episode metrics.
 #
-# The trick is a fake policy object whose `act()` call blocks on a pipe.
-# The real evaluator is handed that object and runs normally; meanwhile
-# `step()` pushes an action down the pipe and waits for the next
-# observation to come back. Because the published loop is untouched, the
-# online problem is provably the same problem the offline agents were
-# scored on -- not a re-implementation that merely looks similar.
-#
-# Each episode runs in its own child process. That is not caution: the ns-3
-# bridge installs a signal handler and refuses to start on a worker thread,
-# and a second simulator in the same process crashes in Boost shared
-# memory. A child process also means a simulator segfault cannot take the
-# learner down with it.
-#
-# ## What happens when it runs, step by step
-#
-# 1. `reset()` starts a fresh child process on the next training world and
-#    waits for its first observation.
-# 2. `step(action)` sends the chosen action through the pipe, lets the
-#    simulator advance one control interval, and reads back the new state.
-# 3. The reward is computed from that transition by `online_reward.py`, so
-#    the agent optimises exactly the objective the offline agents were
-#    trained on.
-# 4. After 42 decisions the episode ends, the child exits, and the next
-#    `reset()` draws a new world.
-#
-# ## What it reads, and what it writes
-#
-# - **Reads** the simulator through `offline_evaluate.py`, and the reward
-#   through `online_reward.py` / `reward_presets.py`.
-# - **Writes** nothing to disk itself. The training script owns all output.
-# - **Used by** `train_online.py`, every experiment's trainer under
-#   `4-experiments/`, `one_episode.py`, and
-#   `6-verification/gate2_env_identity.py`.
-#
-# This is the Gym environment: 760 discrete actions, a 130-dimensional state,
-# 42 decisions per episode. It runs each episode in a child **process**, not a
-# thread, because ns-3's Python bridge installs a signal handler and only works
-# on the main thread of its own process.
-#
-# ## How to run it
-#
-# ```bash
-# # not run directly -- imported by train_online.py and one_episode.py
-# python3 ../1-environment/one_episode.py --seed 100   # smoke-test it
-# ```
-#
-# *Below this banner is the file's original engineering note. It is kept
-#  because it records the measurements and the bugs behind each decision.*
-# ---------------------------------------------------------------------------
+# ## Invocation notes
+# Imported by training. For a simulator smoke test, run
+# `python3 1-environment/one_episode.py --seed 100` from the repository root.
 
 """
 twt_online_env.py -- the logged MDP, turned inside out into a Gymnasium env.
@@ -180,6 +132,8 @@ class _Abort(Exception):
     """Raised inside the child to unwind run_episode when the parent closes."""
 
 
+# ## Policy exchange
+# Send observations to the learner and wait for its next action.
 class _PipePolicy:
     """A policy whose `.act()` is answered by the parent process.
 
@@ -214,6 +168,8 @@ class _PipePolicy:
         return int(a)
 
 
+# ## Simulator worker
+# Drive one episode with the shared evaluator.
 def _child_main(conn, cfg):
     """Runs in the child's MAIN thread, which is what ns3ai_utils requires."""
     try:
@@ -236,6 +192,8 @@ def _child_main(conn, cfg):
             pass
 
 
+# ## Gymnasium environment
+# Manage episodes, action holds, and reward timing.
 class TwtOnlineEnv(gym.Env):
     """One ns-3 episode per `reset()`; one decision (or `hold_steps`) per `step()`.
 

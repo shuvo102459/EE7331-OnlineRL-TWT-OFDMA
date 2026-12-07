@@ -1,32 +1,21 @@
 #!/usr/bin/env python3
-# ---------------------------------------------------------------------------
 # # emit_table_tex.py
 #
-# **What it is:** writes the LaTeX table of this arm's results straight
-# from the JSON.
+# ## Purpose
+# Prepare the LaTeX table associated with the learning-curve results.
 #
-# ## Why this file exists
+# ## Connections
+# Reads stored experiment and comparison results and feeds the report
+# assembly scripts.
 #
-# Hand-typing numbers into a table is how a paper ends up disagreeing with
-# its own data, which happened on this project more than once. So the table
-# is generated, carries a 'do not hand-edit' banner, and is regenerated
-# whenever the numbers change.
+# ## Expected result
+# Generated LaTeX table rows based on the archived measurements.
 #
-# ## What it reads, and what it writes
-#
-# - **Reads** the grid table named by `--table` (a `table_all_*.json`).
-# - **Writes** LaTeX to `--out`.
-# - **Run by** `run_curves.sh`.
-#
-# ## How to run it
-#
+# ## Invocation notes
 # ```bash
 # python3 emit_table_tex.py > ../../report/tables/table_online.tex
 # ```
 #
-# *Below this banner is the file's original engineering note. It is kept
-#  because it records the measurements and the bugs behind each decision.*
-# ---------------------------------------------------------------------------
 
 """emit_table_tex.py -- the `.tex` half of ROADMAP.md section 5's first deliverable.
 

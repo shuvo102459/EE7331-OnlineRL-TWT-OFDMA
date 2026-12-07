@@ -1,48 +1,22 @@
 #!/usr/bin/env python3
-# ---------------------------------------------------------------------------
 # # gate3_nonaligned_target.py
 #
-# **What it is:** proves a budget that is not a whole number of episodes
-# can still finish -- the livelock that cost 2.5 days.
+# ## Purpose
+# Test that training finishes when its budget ends inside an episode.
 #
-# ## Why this file exists
+# ## Connections
+# Launches `train_online.py` on a small non-aligned decision budget and
+# inspects its manifest and progress files.
 #
-# An episode is 42 decisions. A target of 3,072 is not a multiple of 42, so
-# the last few decisions fall inside an unfinished episode.
+# ## Expected result
+# A pass or failure report identifying whether the final partial episode
+# was counted.
 #
-# The driver credited progress only when an episode completed. So the
-# learner would stop mid-episode, the episode boundary would never arrive,
-# the ledger would never advance, and the supervisor would relaunch the run
-# -- forever. It did that for two and a half days and took sixteen of
-# thirty-six cells with it.
-#
-# This gate runs a deliberately non-aligned target and requires it to
-# terminate. It is the regression test for a bug that was invisible while
-# it was happening, because every individual component looked healthy.
-#
-# ## What it reads, and what it writes
-#
-# - **Reads** nothing up front; it starts a short real training job.
-# - **Writes** scratch output under `results/gate3_nonaligned/`, which
-#   `.gitignore` skips so that running the gates on a fresh clone does not
-#   leave the tree looking modified.
-# - **Runs** `2-training/train_online.py` in a subprocess.
-# - **What it proves:** that a decision budget which is not a whole number of
-#   episodes still terminates. It once did not -- credit was given only at an
-#   episode boundary, so a target that was not a multiple of the episode length
-#   could never be reached, and the run waited forever. That cost two and a half
-#   days and sixteen of thirty-six cells, and this gate is why it cannot come
-#   back.
-#
-# ## How to run it
-#
+# ## Invocation notes
 # ```bash
 # python3 gate3_nonaligned_target.py
 # ```
 #
-# *Below this banner is the file's original engineering note. It is kept
-#  because it records the measurements and the bugs behind each decision.*
-# ---------------------------------------------------------------------------
 
 """
 GATE 3 -- a budget target that is NOT a multiple of the episode length must

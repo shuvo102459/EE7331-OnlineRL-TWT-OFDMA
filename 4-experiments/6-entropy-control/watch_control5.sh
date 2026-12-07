@@ -1,31 +1,21 @@
 #!/bin/bash
-# ---------------------------------------------------------------------------
 # # watch_control5.sh
 #
-# **What it is:** keeps the control arm running, restarting it if progress
-# stops.
+# ## Purpose
+# Watch the original-entropy control for stalled execution.
 #
-# ## Why this file exists
+# ## Connections
+# Reads progress and status from `run_control5.sh` and can restart its
+# driver.
 #
-# The same progress-based stall test as the other arms: a number must keep
-# rising, or the driver is relaunched.
+# ## Expected result
+# A status log recording progress, recovery, and completion.
 #
-# ## What it reads, and what it writes
-#
-# - **Reads** the evaluation count and `results/CONTROL5_DONE`.
-# - **Writes** `logs/nohup.log`.
-# - **Relaunches** `run_control5.sh` through `relaunch.sh`, and exits once the
-#   arm is done.
-#
-# ## How to run it
-#
+# ## Invocation notes
 # ```bash
 # nohup ./watch_control5.sh > logs/watch.log 2>&1 &
 # ```
 #
-# *Below this banner is the file's original engineering note. It is kept
-#  because it records the measurements and the bugs behind each decision.*
-# ---------------------------------------------------------------------------
 
 # watch_control5.sh -- keep run_control5.sh alive, unattended, indefinitely.
 #

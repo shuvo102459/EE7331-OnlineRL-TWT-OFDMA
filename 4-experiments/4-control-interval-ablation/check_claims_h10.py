@@ -1,42 +1,22 @@
 #!/usr/bin/env python3
-# ---------------------------------------------------------------------------
 # # check_claims_h10.py
 #
-# **What it is:** re-derives this arm's numbers from its runs and compares
-# them with the report.
+# ## Purpose
+# Check the decision counts and comparison claims for the coarse-control
+# runs.
 #
-# ## Why this file exists
+# ## Connections
+# Reads hold-10 manifests and per-world scores and compares them with the
+# matching hold-1 results.
 #
-# The usual guard, with one piece of history attached. An earlier version
-# of this check asserted that decisions equalled agent steps times ten. But
-# an episode is 42 decisions and 42 is not divisible by ten, so an episode
-# is actually spent as four full holds and a remainder of two -- 8.4
-# decisions per step, never exactly ten.
+# ## Expected result
+# Pass or failure diagnostics for the reported ablation.
 #
-# The assertion was therefore impossible to satisfy, and it rejected nine
-# cells of perfectly good data after a ten-hour run. It was replaced with a
-# stricter reconstruction rather than deleted, because the thing it was
-# trying to verify was still worth verifying.
-#
-# ## What it reads, and what it writes
-#
-# - **Reads** each run's `manifest.json`, the `num_timesteps` recorded inside
-#   `model.zip` itself, and the evaluation JSONs.
-# - **Writes** nothing; prints problems and exits non-zero.
-#
-# It cross-checks the manifest against the model's own step count, because
-# this arm has a separate runs root and a path mix-up would otherwise score
-# the main pipeline's models and call them the ablation's.
-#
-# ## How to run it
-#
+# ## Invocation notes
 # ```bash
 # python3 check_claims_h10.py
 # ```
 #
-# *Below this banner is the file's original engineering note. It is kept
-#  because it records the measurements and the bugs behind each decision.*
-# ---------------------------------------------------------------------------
 
 """Gates for the hold=10 ablation. A SEPARATE verifier, not a patch.
 

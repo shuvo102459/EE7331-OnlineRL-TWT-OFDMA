@@ -1,38 +1,20 @@
-# ---------------------------------------------------------------------------
 # # reward_functions.py
 #
-# **What it is:** the per-station reward calculation, copied unchanged from
-# the offline project.
+# ## Purpose
+# Compute each station's reward and the network reward components.
 #
-# ## Why this file exists
+# ## Connections
+# Called by `scenario4_collect.py`, `offline_evaluate.py`, and the
+# environment wrapper before it selects its training reward.
 #
-# This is vendored, not rewritten. It is the function the offline dataset's
-# rewards were built from, so copying it byte-for-byte is the only way to
-# be sure the online agent is scored on the same quantity.
+# ## Expected result
+# The weighted reward or the separate sum, fairness, and network
+# components when requested.
 #
-# Treat this file as read-only. If it ever needs changing, both halves of
-# the study have to be re-run together, otherwise the comparison breaks
-# silently.
-#
-# *Below this banner is the file's original engineering note. It is kept
-#  because it records the measurements and the bugs behind each decision.*
-# ## What it reads, and what it writes
-#
-# - **Reads** a reward config JSON when one is passed.
-# - **Writes** nothing.
-# - **Used by** `offline_evaluate.py` and the identity gates.
-#
-# **Vendored, not written here.** This is the offline study's own reward code,
-# copied in unchanged. It is the reference the online reward is checked
-# against, so editing it would defeat the comparison -- if it needs to change,
-# change it upstream and re-vendor.
-#
-#
-# ## How to run it
-#
+# ## Invocation notes
 # It is imported, never run, and it is vendored -- do not edit it here.
 # `6-verification/gate1_reward_identity.py` is what exercises it.
-# ---------------------------------------------------------------------------
+#
 
 """
 Reward Function Module

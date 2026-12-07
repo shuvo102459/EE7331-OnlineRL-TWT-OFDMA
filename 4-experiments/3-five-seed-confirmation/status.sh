@@ -1,31 +1,21 @@
 #!/bin/bash
-# ---------------------------------------------------------------------------
 # # status.sh
 #
-# **What it is:** prints what this arm is doing. Read-only; changes
-# nothing.
+# ## Purpose
+# Show progress for the five-seed confirmation.
 #
-# ## Why this file exists
+# ## Connections
+# Reads the status and evaluation outputs from `run_seeds5.sh` and
+# `eval_extra.sh`.
 #
-# A safe progress check: how many decisions each seed has spent, and how
-# many evaluation files have landed.
+# ## Expected result
+# A terminal summary of completed and pending work.
 #
-# ## What it reads, and what it writes
-#
-# - **Reads** the stage markers and every run's `progress.txt`.
-# - **Writes** nothing; prints the stage, the per-seed state and which file
-#   changed most recently -- the quickest way to tell a slow run from a stuck
-#   one.
-#
-# ## How to run it
-#
+# ## Invocation notes
 # ```bash
 # ./status.sh
 # ```
 #
-# *Below this banner is the file's original engineering note. It is kept
-#  because it records the measurements and the bugs behind each decision.*
-# ---------------------------------------------------------------------------
 
 # status.sh -- read-only. Prints what the five-seed run is doing. Changes nothing.
 set -u

@@ -1,32 +1,21 @@
 #!/bin/bash
-# ---------------------------------------------------------------------------
 # # watch_seeds5.sh
 #
-# **What it is:** keeps this arm alive unattended, restarting it if
-# progress stops.
+# ## Purpose
+# Watch the five-seed driver and recover from a stall.
 #
-# ## Why this file exists
+# ## Connections
+# Reads progress and completion markers from `run_seeds5.sh` and can
+# restart its driver.
 #
-# The stall test counts decisions across all cells plus finished evaluation
-# files, and relaunches the driver if that total stops rising. An earlier
-# watcher asked only whether the driver existed, which cannot see a hang.
+# ## Expected result
+# A record of progress, relaunches, and completion.
 #
-# ## What it reads, and what it writes
-#
-# - **Reads** `progress.txt` totals and the evaluation count.
-# - **Writes** `logs/nohup.log`.
-# - **Relaunches** `run_seeds5.sh` through `relaunch.sh`, and exits on
-#   `SEEDS5_DONE`.
-#
-# ## How to run it
-#
+# ## Invocation notes
 # ```bash
 # nohup ./watch_seeds5.sh > logs/watch.log 2>&1 &
 # ```
 #
-# *Below this banner is the file's original engineering note. It is kept
-#  because it records the measurements and the bugs behind each decision.*
-# ---------------------------------------------------------------------------
 
 # watch_seeds5.sh -- keep run_seeds5.sh alive, unattended, indefinitely.
 #

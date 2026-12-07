@@ -1,42 +1,22 @@
 #!/usr/bin/env python3
-# ---------------------------------------------------------------------------
 # # one_episode.py
 #
-# **What it is:** runs a single episode and prints one line of JSON -- the
-# quickest way to check the whole stack works.
+# ## Purpose
+# Smoke test the Python to ns-3 connection with one episode.
 #
-# ## Why this file exists
+# ## Connections
+# Uses `twt_online_env.py` and the selected reward to drive the simulator.
 #
-# Before committing hours to a training grid it is worth knowing that
-# Python can start the simulator, exchange 42 decisions with it and get
-# sensible numbers back. That is all this does.
+# ## Expected result
+# A terminal JSON result with the step count, elapsed time, and energy
+# when the episode completes.
 #
-# It is a standalone process rather than a worker in a pool, and for a real
-# reason: the environment starts the simulator as a child process, and a
-# pool worker is not allowed to have children. Every parallel part of this
-# project is therefore built from independent processes, and this check
-# uses the same shape so that it measures something we actually run.
-#
-# ## What it reads, and what it writes
-#
-# - **Reads** nothing but its command-line arguments.
-# - **Writes** nothing; it prints one `RESULT {...}` JSON line.
-# - **Uses** `twt_online_env.py` and `offline_evaluate.py`.
-#
-# A single episode, start to finish, in one command. It is the smallest thing
-# that proves the simulator, the bridge, the environment and the reward are all
-# talking to each other -- so it is the right first thing to run on a new
-# machine, and the right thing to reach for when a long run starts failing.
-#
-# ## How to run it
+# ## Invocation notes
+# From the repository root, after building ns-3 and the Python module:
 #
 # ```bash
-# python3 one_episode.py --seed 100 --reward eq1
+# python3 1-environment/one_episode.py --seed 100
 # ```
-#
-# *Below this banner is the file's original engineering note. It is kept
-#  because it records the measurements and the bugs behind each decision.*
-# ---------------------------------------------------------------------------
 
 """
 one_episode.py -- run exactly one episode and print a json line.

@@ -1,41 +1,21 @@
 #!/bin/bash
-# ---------------------------------------------------------------------------
 # # measure_throughput.sh
 #
-# **What it is:** measures how many decisions per second the simulator can
-# actually deliver, and how that scales with parallel workers.
+# ## Purpose
+# Measure the simulator throughput available for training.
 #
-# ## Why this file exists
+# ## Connections
+# Runs representative simulator work at different worker counts to inform
+# the training supervisor's parallelism.
 #
-# The training budget in this study is 3,328 decisions rather than the
-# millions typical of reinforcement-learning papers, and that is a measured
-# constraint rather than a choice. This script is the measurement.
+# ## Expected result
+# Timing and decision-rate measurements for the tested worker counts.
 #
-# It times batches of episodes at different worker counts and records the
-# result. The headline numbers it produced -- about a quarter of a decision
-# per second per worker, with no useful gain past four workers -- are what
-# set the budget and explain the `Challenges` section of the report.
-#
-# ## What it reads, and what it writes
-#
-# - **Reads** nothing; it runs real episodes.
-# - **Writes** its timing results under `results/`.
-# - **Feeds** the `Challenges` section of the report and the budget choice in
-#   `2-training/`.
-#
-# Nothing else depends on it, which is why it is safe to skip. It is here
-# because the 3,328-decision budget is a *measured* constraint, and a reader
-# who doubts the measurement should be able to repeat it.
-#
-# ## How to run it
-#
+# ## Invocation notes
 # ```bash
 # ./measure_throughput.sh
 # ```
 #
-# *Below this banner is the file's original engineering note. It is kept
-#  because it records the measurements and the bugs behind each decision.*
-# ---------------------------------------------------------------------------
 
 # phase 2: --no-build saving, parallel scaling, RSS. K independent OS processes,
 # the same architecture the training stage uses.

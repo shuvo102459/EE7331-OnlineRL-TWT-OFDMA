@@ -1,41 +1,21 @@
 #!/bin/bash
-# ---------------------------------------------------------------------------
 # # run_ppo_first.sh
 #
-# **What it is:** scores the already-trained PPO runs before continuing
-# with the rest of the grid, so there is a complete result early.
+# ## Purpose
+# Evaluate the existing PPO models before the broader grid finishes.
 #
-# ## Why this file exists
+# ## Connections
+# Uses the evaluation stage for the PPO cells and passes their results to
+# the grid analysis.
 #
-# At the point this was written PPO's runs were trained but unscored.
-# Evaluating them first turned a few hours into a presentable table --
-# online PPO against all the baselines and the offline methods -- instead
-# of waiting for the other two algorithms to finish training.
+# ## Expected result
+# PPO evaluation records and an early table for those cells.
 #
-# Once that is done it hands control to `run_rounds.sh` for the remainder.
-# It is kept in the repository because it is part of how the results were
-# actually produced.
-#
-# ## What it reads, and what it writes
-#
-# - **Reads** the existing run directories to see what is already done.
-# - **Writes** its launch log.
-# - **Runs** `run_eval_stage.sh`, then hands over to `run_rounds.sh` with
-#   `exec`, so there is only ever one driver process.
-# - **Checks** `pipeline_alive.sh` first and refuses to start a second copy.
-#
-# PPO goes first because it is the slowest arm and the one most likely to need
-# a second look.
-#
-# ## How to run it
-#
+# ## Invocation notes
 # ```bash
 # ./run_ppo_first.sh
 # ```
 #
-# *Below this banner is the file's original engineering note. It is kept
-#  because it records the measurements and the bugs behind each decision.*
-# ---------------------------------------------------------------------------
 
 # =============================================================================
 # run_ppo_first.sh -- take ONE algorithm all the way to a table, then continue.

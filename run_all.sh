@@ -1,64 +1,28 @@
 #!/usr/bin/env bash
-# ---------------------------------------------------------------------------
 # # run_all.sh
 #
-# **What it is:** the one-stop pipeline. It runs the whole study, in order,
-# from a freshly cloned repository to a rebuilt report.
+# ## Purpose
+# Coordinate the project's build, verification, experiment, and analysis
+# stages.
 #
-# ## Read this before you start it
+# ## Connections
+# Calls the shell drivers and report checker. The analysis mode works from
+# the packaged results.
 #
-# This is days of work, not minutes. The simulator delivers about a quarter of
-# a decision per second per worker and does not speed up past four workers, so
-# a single training run of 3,328 decisions takes roughly 3.6 hours and the full
-# grid of sixty runs took days. Stage times are listed in README.md section 8.
+# ## Expected result
+# Stage results and a checked report when the available prerequisites
+# allow it.
 #
-# Nothing here needs babysitting -- every stage writes its state to disk and
-# recomputes what is left when it restarts -- but you do need to leave the
-# machine on.
-#
-# ## If you only want the numbers and the figures
-#
-# Skip this entirely. Everything the report prints is already in `results/`,
-# and `./5-analysis/run_comparison.sh` rebuilds every table and figure from
-# those files in a few seconds without touching the simulator. That is the
-# right way to check the results; this script is how they were produced.
-#
-# ## What it does, step by step
-#
-# 1. Checks the simulator builds, and repairs the build cache if it is corrupt.
-# 2. Runs the three verification gates. If any fails, it stops -- a reward or
-#    environment mismatch found after sixty training runs would waste them all.
-# 3. Trains the main grid: three algorithms x four rewards x five seeds.
-# 4. Scores every trained policy on the fifty reserved evaluation worlds.
-# 5. Runs the six follow-up experiments described in README.md section 5.
-# 6. Rebuilds the comparison, the figures and the report, then verifies that
-#    every number in the report still matches the data.
-#
-# ## What it reads, and what it writes
-#
-# - **Reads** the simulator source, the frozen dataset under `data/`, and
-#   whatever state earlier stages already wrote -- which is how it knows what
-#   is left to do when you restart it.
-# - **Writes** training runs and their evaluations under each stage's own
-#   `results/`, then the tables and figures, then the rebuilt `report.pdf`.
-# - **Runs, in order:** the gates in `6-verification/`, the training drivers in
-#   `2-training/` and `4-experiments/`, the evaluation in `3-evaluation/`, then
-#   `5-analysis/run_comparison.sh` and `report/verify.sh`.
-#
-# `--gates`, `--analysis` and the other flags let you run one band of that
-# chain on its own; `--analysis` is the one worth knowing, because it rebuilds
-# everything the report prints in seconds and needs no simulator.
-#
-# ## How to run it
+# ## Invocation notes
+# Run from the repository root:
 #
 # ```bash
-# ./run_all.sh            # everything
-# ./run_all.sh --gates    # just the verification gates. Gates 1 and 1b are
-#                         # seconds; 2 and 3 drive the simulator, so allow
-#                         # tens of minutes. Both skip without it.
-# ./run_all.sh --analysis # just rebuild tables, figures and report (seconds)
+# bash run_all.sh --analysis
 # ```
-# ---------------------------------------------------------------------------
+#
+# Use `--gates` for verification only. The full run requires the ns-3 setup.
+#
+
 set -uo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
 cd "$HERE"
@@ -80,6 +44,8 @@ die(){ printf '\nSTOPPED: %s\n' "$*" >&2; exit 1; }
 # offline study's datasets, which are hundreds of megabytes and are not
 # shipped here; without them there is nothing to compare against, which is a
 # different thing from a failed comparison.
+# ## Gate exit statuses
+# Distinguish a missing input from a failed check.
 run_gate(){
   local script="$1" name="$2" why="$3"
   $PY "$script"
@@ -116,6 +82,8 @@ gates(){
   fi
 }
 
+# ## Archived-data analysis
+# Build the comparison and check the report.
 analysis(){
   say "rebuilding comparison, figures and report"
   ./5-analysis/run_comparison.sh || die "the comparison failed to rebuild"
@@ -134,6 +102,8 @@ analysis(){
   bash report/verify.sh || die "a number in the report no longer matches the data"
 }
 
+# ## Entry modes
+# Select verification, analysis, or the full experiment.
 case "${1:-all}" in
   --gates)    gates; exit 0 ;;
   --analysis) analysis; exit 0 ;;

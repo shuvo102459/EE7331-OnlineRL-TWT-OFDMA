@@ -1,44 +1,22 @@
 #!/bin/bash
-# ---------------------------------------------------------------------------
 # # finalize_control5.sh
 #
-# **What it is:** folds this arm's results into the report, rebuilds it,
-# re-verifies it and re-collects the deliverables.
+# ## Purpose
+# Check and report the five-seed control once its evaluations finish.
 #
-# ## Why this file exists
+# ## Connections
+# Runs `summarize_control5.py` and verification against the historical
+# report layout.
 #
-# The last mechanical step of the submission, done without a human in the
-# loop. It replaces the single-seed control column with the five-seed one,
-# rebuilds the PDF, re-runs every verification gate and repackages the
-# bundle.
+# ## Expected result
+# A checked control summary and an explicit status when the results
+# require a manual prose revision.
 #
-# It refuses rather than guesses. If the new numbers contradict a claim the
-# report makes, it restores the previous version and writes a flag instead
-# of quietly rewording the sentence -- because a script that rewrites a
-# conclusion to match whatever it measured is not a verification step.
-#
-# ## What it reads, and what it writes
-#
-# - **Reads** `results/control5_summary.json` and the treatment arm's
-#   `extra_summary.json`.
-# - **Writes** `results/FINALIZE_DONE`, and refuses to write it unless
-#   `CONTROL5_DONE` is already there.
-# - **Runs** `summarize_control5.py` and then
-#   `report/check_report_claims.py`.
-#
-# This is the arm that closes the loop: it will not declare itself finished
-# until the report's own claim checker agrees with the numbers it just
-# produced.
-#
-# ## How to run it
-#
+# ## Invocation notes
 # ```bash
 # ./finalize_control5.sh
 # ```
 #
-# *Below this banner is the file's original engineering note. It is kept
-#  because it records the measurements and the bugs behind each decision.*
-# ---------------------------------------------------------------------------
 
 # finalize_control5.sh -- fold the five-seed control into the report, rebuild it,
 # re-verify it and re-collect the bundle. The last step of the 5 Dec submission,

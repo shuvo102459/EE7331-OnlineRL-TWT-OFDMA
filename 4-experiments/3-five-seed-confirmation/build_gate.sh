@@ -1,47 +1,22 @@
 #!/bin/bash
-# ---------------------------------------------------------------------------
 # # build_gate.sh
 #
-# **What it is:** proves the simulator still builds before an attempt is
-# spent on it, and repairs the one kind of corruption that cannot repair
-# itself.
+# ## Purpose
+# Verify that the ns-3 scenario can be built before parallel jobs start.
 #
-# ## Why this file exists
+# ## Connections
+# Works with the no-build startup hook in `sitecustomize.py` and is called
+# before training.
 #
-# This file exists because of a five-hour failure that produced nothing.
-# Three training cells each triggered a build, which meant three builds
-# running at once against one shared build directory. During a reconfigure
-# they corrupted the dependency cache, and after that every build died in
-# about two seconds.
+# ## Expected result
+# A successful build check or a failure that prevents training from
+# starting.
 #
-# Worse, the failure was silent: the launcher returned without starting the
-# simulator, so the environment simply waited out its four-minute timeout,
-# 198 times over.
-#
-# So now the build is proved once, up front, before any cell runs -- and if
-# the cache is corrupt, it is deleted and rebuilt rather than used.
-#
-# ## What it reads, and what it writes
-#
-# - **Reads** the simulator build state.
-# - **Writes** nothing but its own output, and its exit status is the answer.
-# - **Comes before** any training in this folder.
-#
-# It exists because a build check once sat *inside* the per-episode loop, so
-# every episode re-ran cmake and ninja; parallel cells then corrupted the build
-# cache and five hours of attempts produced zero decisions. Build once, up
-# front, and check the exit status -- not whether an output file appeared,
-# which is true even when the build failed.
-#
-# ## How to run it
-#
+# ## Invocation notes
 # ```bash
 # ./build_gate.sh
 # ```
 #
-# *Below this banner is the file's original engineering note. It is kept
-#  because it records the measurements and the bugs behind each decision.*
-# ---------------------------------------------------------------------------
 
 # build_gate.sh -- prove the ns-3 scenario is buildable BEFORE spending an
 # attempt on it, and repair the one corruption that cannot repair itself.

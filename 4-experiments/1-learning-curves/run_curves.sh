@@ -1,51 +1,23 @@
 #!/bin/bash
-# ---------------------------------------------------------------------------
 # # run_curves.sh
 #
-# **What it is:** re-runs training with instrumentation turned on, to
-# produce the learning curves and the energy-cost figure.
+# ## Purpose
+# Run the instrumented training and checkpoint evaluation for the three
+# online methods.
 #
-# ## Why this file exists
+# ## Connections
+# Starts `train_curves.py` and schedules evaluation jobs.
+# `watch_curves.sh` monitors its progress.
 #
-# The original grid never logged energy during training, and it overwrote
-# the model file instead of saving snapshots. That means neither 'joules
-# burnt while learning' nor a learning curve could be rebuilt from it
-# afterwards, however the data was sliced.
+# ## Expected result
+# Per-algorithm snapshots, episode records, and scores over the reserved
+# worlds.
 #
-# So this arm re-trains the three algorithms with snapshots taken at six
-# points and per-episode energy recorded. It is the source of Figure 3 in
-# the report, and a lesson worth stating plainly: decide what you will plot
-# before you run, because some quantities cannot be recovered later.
-#
-# ## What happens when it runs, step by step
-#
-# 1. Trains PPO, A2C and DQN on seed 42, saving a snapshot at six points
-#    along the budget.
-# 2. Scores every snapshot on all fifty evaluation worlds.
-# 3. Builds the figures and the LaTeX table from the resulting JSON.
-# 4. Runs its own claim checker so the figures and the report cannot drift
-#    apart.
-#
-# ## What it reads, and what it writes
-#
-# - **Reads** `RUN_DONE` and `progress.txt` markers to see what is finished,
-#   and each run's `snapshots.json` to know what to evaluate.
-# - **Writes** `stdout.log` and `eval.log` per run, then
-#   `results/TRAIN_STAGE_DONE` and finally `results/CURVES_DONE`.
-# - **Runs** `train_curves.py`, then the evaluation, then `make_figures.py`
-#   and `emit_table_tex.py`.
-#
-# `CURVES_DONE` is the switch everything else watches. Delete it to re-run.
-#
-# ## How to run it
-#
+# ## Invocation notes
 # ```bash
 # ./run_curves.sh
 # ```
 #
-# *Below this banner is the file's original engineering note. It is kept
-#  because it records the measurements and the bugs behind each decision.*
-# ---------------------------------------------------------------------------
 
 # run_curves.sh -- the instrumented re-run that produces the two MISSING figures
 # from ROADMAP.md section 5, plus the missing .tex table.

@@ -1,46 +1,22 @@
 #!/bin/bash
-# ---------------------------------------------------------------------------
 # # run_control5.sh
 #
-# **What it is:** trains the control arm on five seeds, so the comparison
-# isn't one seed against five.
+# ## Purpose
+# Repeat the original A2C entropy setting with five seeds.
 #
-# ## Why this file exists
+# ## Connections
+# Uses the budget trainer and shared evaluator. `summarize_control5.py`
+# combines the additional seeds with the existing seed 42 run.
 #
-# The entropy table compares the published setting against a raised one.
-# The raised arm had five seeds; the published arm had one. A one-seed
-# control looked flat and licensed two claims that turned out to be false
-# -- that extra budget alone changed nothing, and that the raised bonus was
-# doing all the work.
+# ## Expected result
+# Training and evaluation records for a control matched to the
+# higher-entropy treatment.
 #
-# With five seeds the control crosses the offline baseline in two of them,
-# unaided. Both claims were wrong, and the report's conclusion changed as a
-# result: neither the budget nor the bonus is sufficient on its own.
-#
-# A control needs as many seeds as the treatment. That is the whole point
-# of this arm.
-#
-# ## What it reads, and what it writes
-#
-# - **Reads** seed 42's `RUN_DONE` first, then each seed's markers and
-#   `progress.txt`.
-# - **Writes** per-run logs and `results/CONTROL5_DONE`.
-# - **Runs** `build_gate.sh`, the trainer per seed, then
-#   `summarize_control5.py`.
-#
-# This is the control arm for the entropy result. A one-seed control once
-# looked flat and licensed two claims that five seeds then falsified, so the
-# control gets the same seed count as the treatment.
-#
-# ## How to run it
-#
+# ## Invocation notes
 # ```bash
 # ./run_control5.sh
 # ```
 #
-# *Below this banner is the file's original engineering note. It is kept
-#  because it records the measurements and the bugs behind each decision.*
-# ---------------------------------------------------------------------------
 
 # run_control5.sh -- the five-seed CONTROL for seeds5: A2C at the published
 # ent_coef = 0.01, same 4x budget (13,312 decisions), seeds 43-46.

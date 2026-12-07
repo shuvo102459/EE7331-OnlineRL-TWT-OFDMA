@@ -1,67 +1,24 @@
 #!/usr/bin/env bash
 # # run_comparison.sh
 #
-# **What it is:** rebuilds the comparison -- gate, data, tables, figures, claim
-# check -- in dependency order. No simulation, so it takes seconds.
+# ## Purpose
+# Regenerate the available comparison artifacts and check the report.
 #
-# ## Why this file exists
+# ## Connections
+# Calls loaders, table and plot scripts, `sync_to_report.sh`, and
+# report/`verify.sh`. Raw reduction and plotting depend on extra inputs.
 #
-# The seventeen rows of the main table are only a comparison if every arm was
-# scored on the same worlds, by the same scorer, in the same network. That is
-# not something you can tell by looking at the table. So the identity gate runs
-# **first**, and the chain stops if it fails: a table built from arms that are
-# not the same experiment is worse than no table, because it looks finished.
+# ## Expected result
+# Rebuilt tables and a verification result, with diagnostics for stages
+# that were skipped.
 #
-# ## Two kinds of stage, and why some may be skipped
-#
-# Stages 1 and 2 rebuild the comparison *from the raw per-episode
-# evaluations* -- about 3,700 files, including the offline project's. Those
-# raw files are not in this repository: they belong to the earlier offline
-# study, and shipping them would add gigabytes. If they are not beside this
-# checkout, these two stages are skipped with a notice.
-#
-# Stages 3, 4 and 5 work entirely from the frozen `comparison_17.json` that
-# *is* committed here, so they run on a fresh clone. That is the normal case,
-# and it is enough to regenerate every table and figure in the report and
-# re-check all 140 of its numbers.
-#
-# In other words: a skipped stage 1 does not mean something is broken. It means
-# you have the frozen results rather than the raw evaluations they were reduced
-# from, which is what a clone of this repository gives you.
-#
-# ## What happens when it runs, step by step
-#
-# 1. **Identity gate** -- proves the arms are the same experiment. Needs raw.
-# 2. **Reduce** -- turns ~3,700 evaluations into the 17 scenario rows. Needs raw.
-# 3. **Tables** -- writes the LaTeX, CSV and Markdown tables from the json.
-# 4. **Figures** -- redraws the plots. Needs the figure helper; see the notice
-#    it prints if that is absent. The built figures are committed either way.
-# 5. **Sync and check** -- copies the generated artefacts into `report/`, then
-#    re-derives all 140 numbers the report prints and fails if any disagrees.
-#
-# ## What it reads, and what it writes
-#
-# - **Reads** the raw evaluations when they are present, and otherwise the
-#   committed `results/comparison_17.json`.
-# - **Writes** the tables into `results/`, the figures into `results/figures/`,
-#   then copies both into `report/` and rebuilds nothing else.
-# - **Runs, in order:** `verify_identity.py`, `build_comparison.py`,
-#   `emit_table.py`, `emit_ofdma_pairs.py`, `make_comparison_figures.py`,
-#   `make_fig_compare_1col.py`, `sync_to_report.sh` and `report/verify.sh`.
-#
-# Stages 1 and 2 need the raw per-episode evaluations, which are not in this
-# repository. They are skipped with a notice in a fresh clone, and that is the
-# normal case -- the remaining stages work from the frozen JSON and are enough
-# to regenerate every display item in the report and re-check all 140 of its
-# numbers.
-#
-# ## How to run it
-#
+# ## Invocation notes
 # ```bash
 # bash 5-analysis/run_comparison.sh
 # ```
 #
 # It uses `venv/bin/python` if you made one, and `python3` otherwise.
+#
 
 set -euo pipefail
 

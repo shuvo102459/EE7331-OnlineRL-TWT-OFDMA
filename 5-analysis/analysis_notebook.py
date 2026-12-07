@@ -1,54 +1,27 @@
-# ---------------------------------------------------------------------------
 # # analysis_notebook.py
 #
-# **What it is:** a readable walkthrough of the main result, written as a
-# cell-separated script that converts to a Jupyter notebook.
+# ## Purpose
+# Walk through the seventeen-scenario comparison in executable review
+# cells.
 #
-# ## Why this file exists
+# ## Connections
+# Uses the analysis loaders and palette with archived comparison data or
+# evaluations available in the expected layout.
 #
-# If you want to understand the result without reading the report, start
-# here. It walks through the seventeen scenarios on energy efficiency,
-# throughput, fairness and delay, with the figures inline and the reasoning
-# in markdown cells between them.
+# ## Expected result
+# Printed summaries and inline plots. It does not launch a simulator.
 #
-# It is kept as a plain `.py` with cell markers rather than as an `.ipynb`
-# so that it stays readable in a diff and cannot carry stale saved output.
-# Convert it with jupytext, or open it directly in VS Code or PyCharm,
-# which both understand the cell markers.
-#
-# ## What it reads, and what it writes
-#
-# - **Reads** `results/comparison_17.json`.
-# - **Writes** nothing. It prints, and it is meant to be read while it prints.
-# - **Uses** `arms.py` for the scenario list and `palette.py` for colours, so
-#   the walkthrough shows the same numbers and the same colours as the report.
-#
-# It is kept as a plain `.py` with `# %%` cell markers rather than as an
-# `.ipynb` because a notebook's JSON diffs badly and stores its own output,
-# which is one more copy of a number that can go stale.
-#
-# ## How to run it
-#
-# ```bash
-# jupytext --to notebook analysis_notebook.py && jupyter lab analysis_notebook.ipynb
-# # or just open analysis_notebook.py in VS Code and run the cells
-# ```
-#
-# *Below this banner is the file's original engineering note. It is kept
-#  because it records the measurements and the bugs behind each decision.*
-# ---------------------------------------------------------------------------
+# ## Invocation notes
+# Open the `# %%` cells in an editor or convert the file with Jupytext.
+# The walkthrough needs the original comparison layout and evaluation files.
+# For the packaged comparison tables, use `bash 5-analysis/run_comparison.sh`.
 
 # %% [markdown]
-# # Online RL vs offline RL for joint TWT + uplink OFDMA
+# # Online and offline scheduling results
 #
-# A walk through the project's main result: seventeen scheduling scenarios in
-# one IEEE 802.11ax network (1 AP, 16 STA), compared on **energy efficiency,
-# throughput, fairness and delay**.
-#
-# This notebook reads evaluation runs that are already on disk and runs **no
-# simulation**, so it finishes in seconds. It calls the same modules the paper
-# does rather than re-implementing anything, so a number here cannot disagree
-# with the same number in the report.
+# The cells compare seventeen scenarios on energy efficiency, throughput,
+# fairness, and delay. They read archived measurements and use the shared
+# scenario definitions and palette. They do not launch ns-3.
 
 # %%
 import json
@@ -69,16 +42,11 @@ print(f"{len(arms.SCENARIOS)} scenarios, "
       f"{arms.N_WORLDS} evaluation worlds")
 
 # %% [markdown]
-# ## 1. Is this even a fair comparison?
+# ## 1. Check the evaluation worlds
 #
-# Everything downstream divides a number from one arm by a number from
-# another, which is only meaningful if the arms are the same experiment. The
-# gate checks that before anything else — and the check that matters is
-# **WORLD_EQ**: the map from seed to world parameters must be *identical*
-# across all seventeen arms.
-#
-# Two arms can each hold fifty perfectly well-formed worlds that are not the
-# *same* fifty. Only equality of the mapping rules that out.
+# A paired comparison uses the same world parameters for each seed.
+# This cell compares matching seeds. The full identity gate also checks
+# that every expected seed is present.
 
 # %%
 canon, disagree = None, []
@@ -99,12 +67,14 @@ print(f"stationary worlds             : {len(canon) - n_step}")
 assert not disagree, disagree
 
 # %% [markdown]
-# Note the 19 stationary worlds. A gate written as "assert the world steps"
-# would have passed on the other 31 and silently ignored these — which is why
-# the check is equality of the mapping, not a property of each world.
+# The reserved worlds include 19 stationary worlds and 31 with a load
+# step. Both kinds enter the comparisons.
 
 # %% [markdown]
-# ## 2. The seventeen scenarios
+# ## 2. Read the archived comparison
+#
+# This table displays the frozen scenario summary. Its row numbers
+# match the numbers in the comparison figures.
 
 # %%
 D = json.load(open(os.path.join(HERE, "results", "comparison_17.json")))
@@ -120,11 +90,10 @@ df = pd.DataFrame([{
 df
 
 # %% [markdown]
-# ## 3. Energy efficiency is a ratio of means
+# ## 3. Check the energy metric
 #
-# `mean(E)/mean(Thr)`, not `mean(E/Thr)`. The two differ by Jensen's
-# inequality, and the ratio of means is what answers "joules per delivered
-# megabit over the whole evaluation".
+# The reported score divides mean station energy by mean throughput.
+# This cell compares it with the mean of the individual episode ratios.
 
 # %%
 for n in (16, 10, 9):
@@ -133,11 +102,10 @@ for n in (16, 10, 9):
           f"mean of ratios {r['J_per_Mbps_mean_of_ratios']:.3f}")
 
 # %% [markdown]
-# ## 4. Does A2C actually beat the hand-designed controller?
+# ## 4. Compare policies on paired worlds
 #
-# A difference in means says nothing about reliability. Every arm saw the same
-# fifty worlds (section 1 proved it), so the comparison can be **paired**, and
-# the useful question is not "is the mean lower" but "in how many worlds".
+# The archived paired comparison reports how many worlds favor each
+# policy and gives the Wilcoxon result.
 
 # %%
 from scipy.stats import wilcoxon
@@ -150,16 +118,13 @@ for tag in ("hand_designed", "iql"):
           f"p = {v['p']:.3g}")
 
 # %% [markdown]
-# A2C is better than the controller in **50 of 50** worlds, and worse than IQL
-# in **50 of 50**. Both conclusions are about as unambiguous as fifty paired
-# samples can make them.
+# A2C improves energy per throughput over the controller in all 50
+# worlds. IQL improves on A2C in all 50.
 
 # %% [markdown]
-# ## 5. Was the energy saved by breaking something else?
+# ## 5. Compare throughput, fairness, and delay
 #
-# The standard way to fake an energy result is to sleep more and let latency
-# and fairness rot. Checking all four metrics together is the only way to see
-# that it did not happen here.
+# Check the other metrics alongside energy before interpreting a lower ratio.
 
 # %%
 cols = ["J/Mb/s", "Thr (Mb/s)", "fairness", "delay (ms)"]
@@ -174,20 +139,17 @@ for k, v in rank.items():
     print(f"  {k:12} {int(v)}")
 
 # %% [markdown]
-# A2C is **first of seventeen on fairness** and second on efficiency. Its
-# delay beats the controller's; only the two scenarios that never sleep beat
-# it, as they must.
-#
-# **The honest caveat:** absolute mean delays run 2.6–3.2 s and even the
-# never-sleeping baseline misses the delay budget on 24% of decisions. These
-# are deliberately congested worlds. Every delay statement above is relative,
-# and none of them is a latency guarantee.
+# A2C has the highest fairness and the second-lowest energy per throughput.
+# Its mean delay is lower than the controller’s. Absolute delays remain
+# high in this test, and even the always-on baseline misses the delay
+# budget on about 24% of its decisions.
 
 # %% [markdown]
-# ## 6. Why PPO failed — the most useful thing in the project
+# ## 6. Distinguish rollout cadence from optimizer work
 #
-# Not a flaw in PPO. At a fixed budget of 3,328 decisions, how often an
-# algorithm *updates* is set by its rollout length.
+# This cell estimates rollout cycles from the budget. The values printed
+# as policy updates are cadence estimates. PPO performs several minibatch
+# updates per rollout. See the report for optimizer steps from checkpoints.
 
 # %%
 BUDGET = 3328
@@ -211,18 +173,16 @@ print(f"\nPPO gets {rows[0][2]} policy improvements in the entire budget; "
       f"A2C gets {rows[1][2]}.")
 
 # %% [markdown]
-# This was found *after* the experiment, not predicted. It also bounds the
-# claim: the finding is about **this budget**, not a general statement that
-# A2C dominates PPO.
+# PPO and A2C collect new experience at different intervals. The experiment
+# did not isolate rollout length as the cause of PPO’s results.
 
 # %% [markdown]
-# ## 7. The figures
+# ## 7. Locate the figures
 #
-# Regenerate everything, including the paper's tables, with:
-#
-# ```bash
-# ./comparison/run_comparison.sh
-# ```
+# This cell looks for a preview in the original analysis directory.
+# For the submission, start with the built PDFs in `figures/`.
+# From the repository root, `bash 5-analysis/run_comparison.sh` rebuilds
+# the tables. Redrawing figures requires the original plotting helper.
 
 # %%
 fig = os.path.join(HERE, "results", "figures",

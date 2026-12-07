@@ -1,50 +1,23 @@
 #!/bin/bash
-# -------------------------------------------------------------------------
 # # finalize_followon.sh
 #
-# **What it is:** the unattended last step of the static-action search. It
-# waits for the final duplicate-check cell, re-runs the gates, and either
-# widens one sentence of the disclosures or refuses to touch anything.
+# ## Purpose
+# Finish the follow-up check on fixed actions after its evaluations are
+# available.
 #
-# ## Why this file exists
+# ## Connections
+# Waits for the follow-up results, verifies the comparison, and invokes
+# packaging in the original run layout.
 #
-# It is kept as a record of how this project finished work while nobody
-# was watching, and the rule it follows is the interesting part.
+# ## Expected result
+# Verification logs and, when the check agrees, updated historical
+# disclosure and deliverable files.
 #
-# The cell it waits for, a335, is a duplicate check. No claim in the
-# report depends on it. If a335 comes out bit-identical to a329 across
-# all fifty worlds, that is a third confirmed degenerate pair, and one
-# sentence of the disclosures is widened to say so. That is a
-# substitution, and a script may do it.
-#
-# If a335 is not identical, that is a finding. The degeneracy would not be
-# the simple assignment-pairing the disclosure describes. In that case
-# this script writes nothing at all and says so loudly, because rewording
-# a claim whose truth value the new data just changed is a judgement, not
-# a substitution. An earlier finalizer refusing on exactly that ground is
-# why this one is built the same way.
-#
-# ## What it reads, and what it writes
-#
-# - **Reads** the a335 evaluation files and compares them world by world
-#   against a329.
-# - **Writes** `logs/finalize_followon.log`, and, only in the identical
-#   case, one widened sentence in `results/DISCLOSURES.md`. It copies the
-#   file to `DISCLOSURES.md.pre_fo` first and restores that copy if the
-#   edit does not verify.
-# - **Then re-runs** the report-claims gate, the identity gate and the
-#   learning-curve gate, and re-collects the deliverable bundle so its
-#   "still running" note goes away.
-#
-# ## How to run it
-#
+# ## Invocation notes
 # It ran once, unattended, against the live working tree, and its paths
 # point at that tree rather than at this folder. Read it as a record of
 # the run. Nothing in the report depends on running it again.
 #
-# *Below this banner is the file's original engineering note. It is kept
-#  because it records the measurements and the bugs behind each decision.*
-# -------------------------------------------------------------------------
 
 # finalize_followon.sh -- the last unattended step of the 5 Dec submission.
 #

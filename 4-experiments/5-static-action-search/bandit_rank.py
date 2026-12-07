@@ -1,36 +1,23 @@
 #!/usr/bin/env python3
-# ---------------------------------------------------------------------------
 # # bandit_rank.py
 #
-# **What it is:** ranks the surviving actions after each round and prints
-# the shortlist for the next one.
+# ## Purpose
+# Rank the fixed actions that remain after a static search round.
 #
-# ## Why this file exists
+# ## Connections
+# Reads evaluation JSON from `eval_static.py` and is called by
+# `run_bandit.sh` between rounds.
 #
-# Reads every result file for the current round, computes each action's
-# energy per unit throughput as a ratio of means, and prints the survivors
-# in order.
+# ## Expected result
+# A ranking used to select the actions evaluated in the next round.
 #
-# The driver takes the first column of that output. Worth knowing when
-# reading the logs: an earlier analysis of mine mis-parsed this output by
-# pulling digits out of the whole text, which picked up a count column and
-# produced a confident, wrong claim about which actions survived.
-#
-# ## What it reads, and what it writes
-#
-# - **Reads** the `a<action>_w<world>.json` evaluations.
-# - **Writes** nothing; prints the ranking.
-# - **Used between rounds** to decide which actions survive.
-#
-# ## How to run it
+# ## Invocation notes
+# From this directory, after the evaluations for the specified actions
+# and worlds are available:
 #
 # ```bash
-# python3 bandit_rank.py --round 2 --keep 24
+# python3 bandit_rank.py --actions 0-379 --worlds 90000-90000 --top 95
 # ```
-#
-# *Below this banner is the file's original engineering note. It is kept
-#  because it records the measurements and the bugs behind each decision.*
-# ---------------------------------------------------------------------------
 
 """bandit_rank.py -- rank static actions by the PUBLISHED metric, nothing else.
 

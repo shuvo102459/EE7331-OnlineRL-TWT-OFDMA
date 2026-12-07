@@ -1,33 +1,21 @@
 #!/bin/bash
-# ---------------------------------------------------------------------------
 # # run_eval_h10.sh
 #
-# **What it is:** scores every coarse-interval model on the fifty
-# evaluation worlds.
+# ## Purpose
+# Evaluate the held-action policies after coarse-control training.
 #
-# ## Why this file exists
+# ## Connections
+# Loads models from `run_hold10.sh` and calls the shared evaluator with
+# the specified hold setting.
 #
-# The same evaluation stage as the main pipeline, pointed at this arm's own
-# results directory so the two sets of runs can never overwrite each other.
-# Resumable per world.
+# ## Expected result
+# Per-world scores tagged by control interval for the paired comparison.
 #
-# ## What it reads, and what it writes
-#
-# - **Reads** each run's `manifest.json` and skips worlds that already have
-#   their `eval_h10_s<world>.json`.
-# - **Writes** the missing evaluations and `eval.log`.
-# - **Runs** `3-evaluation/eval_online.py` -- the same scorer as every other
-#   arm, which is what makes the two intervals comparable.
-#
-# ## How to run it
-#
+# ## Invocation notes
 # ```bash
 # ./run_eval_h10.sh
 # ```
 #
-# *Below this banner is the file's original engineering note. It is kept
-#  because it records the measurements and the bugs behind each decision.*
-# ---------------------------------------------------------------------------
 
 # =============================================================================
 # run_eval_stage.sh -- evaluate every trained online policy, unattended.

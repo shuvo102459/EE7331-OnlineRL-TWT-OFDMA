@@ -1,47 +1,22 @@
 #!/usr/bin/env python3
-# ---------------------------------------------------------------------------
 # # freeze_reward_constants.py
 #
-# **What it is:** computes the eight frozen constants of Equation (1) from
-# the offline training split and writes them to a JSON file.
+# ## Purpose
+# Freeze the reward scale used by the offline training split.
 #
-# ## Why this file exists
+# ## Connections
+# Reads the offline dataset and writes the constants loaded by
+# `online_reward.py` and checked by `gate1_reward_identity.py`.
 #
-# Equation (1) needs normalisation statistics, and those must come from the
-# offline training data so that both halves of the study optimise
-# numerically the same objective. This script reads that data once, refits
-# exactly what the offline pipeline fitted, and writes the result to
-# `results/reward_constants.json`.
+# ## Expected result
+# A JSON file with the normalization statistics, affine scale, and source
+# fingerprint.
 #
-# After that the numbers never move. Recomputing them per run, or fitting
-# them on the fly from online experience, would make every arm's reward
-# subtly different and the comparison meaningless.
-#
-# The data it reads is treated as read-only; this script never writes back
-# into the offline project.
-#
-# ## What it reads, and what it writes
-#
-# - **Reads** the offline training split, `data/matched_stat_e2.npz`.
-# - **Writes** `data/reward_constants.json`, with a hash of the input beside
-#   the constants so a later run can prove which data they came from.
-# - **Comes before** everything. It is run **once**; after that the constants
-#   are frozen and `online_reward.py` only loads them.
-#
-# Refitting these on new data would silently change the objective mid-study and
-# make every earlier run incomparable, which is why this is a separate script
-# you have to choose to run rather than something the environment does on
-# startup.
-#
-# ## How to run it
-#
+# ## Invocation notes
 # ```bash
 # python3 freeze_reward_constants.py --out ../results/reward_constants.json
 # ```
 #
-# *Below this banner is the file's original engineering note. It is kept
-#  because it records the measurements and the bugs behind each decision.*
-# ---------------------------------------------------------------------------
 
 """
 freeze_reward_constants.py -- extract the eight frozen numbers of Eq. (1).

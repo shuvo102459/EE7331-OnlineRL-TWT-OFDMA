@@ -1,44 +1,22 @@
 #!/bin/bash
-# ---------------------------------------------------------------------------
 # # followon_a329.sh
 #
-# **What it is:** scores the two actions the search eliminated early on all
-# fifty worlds, to confirm they were the best ones.
+# ## Purpose
+# Evaluate selected actions that the early static search rounds
+# eliminated.
 #
-# ## Why this file exists
+# ## Connections
+# Uses `eval_static.py` on the full set of reserved worlds for the
+# follow-up comparison.
 #
-# The search's finalists tied the agent, but the agent's *best* policy
-# scored slightly better than any of them -- and on the first eight worlds
-# it looked bit-identical to two actions the search had thrown out in round
-# three.
+# ## Expected result
+# Complete per-world scores for the selected fixed actions.
 #
-# If that held across all fifty worlds it would mean the search discarded
-# the best action in the space, which is a far more interesting finding
-# than a tie. This arm checks it properly, on the full fifty, and it held.
-#
-# It waits for the main search to finish before starting so the two are not
-# competing for the same workers.
-#
-# ## What it reads, and what it writes
-#
-# - **Reads** `results/BANDIT_DONE` and waits for it; refuses to start if
-#   `BANDIT_FAILED` is there instead, because the finalists would not be
-#   reportable either.
-# - **Writes** the extra `a<action>_w<world>.json` evaluations and
-#   `results/FOLLOWON_DONE`.
-#
-# It scores the finalists -- and the agent's own action -- on the full fifty
-# worlds, which is what turns the screen's shortlist into a fair comparison.
-#
-# ## How to run it
-#
+# ## Invocation notes
 # ```bash
 # nohup ./followon_a329.sh > logs/followon.log 2>&1 &
 # ```
 #
-# *Below this banner is the file's original engineering note. It is kept
-#  because it records the measurements and the bugs behind each decision.*
-# ---------------------------------------------------------------------------
 
 # followon_a329.sh -- score a329 and a335 on all fifty worlds, after the bandit.
 #

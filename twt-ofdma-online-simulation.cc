@@ -1,56 +1,56 @@
-/* ==========================================================================
- * twt-ofdma-online-simulation.cc
- *
+/*
+ * # twt-ofdma-online-simulation.cc
  * SPDX-License-Identifier: GPL-2.0-only
  * Copyright (c) 2026 Ahmed Selim Anwar, Ahmed Maksud, Joarder Jafor Sadique,
  *                    Charles Wiame, Marcelo Menezes De Carvalho
  *                    Texas State University. See NOTICE.md.
  *
- * READ THIS BEFORE THE ORIGINAL HEADER BELOW IT.
  *
- * Not one line of code in this file was changed for this study. Only this
- * comment block was added, because the header underneath it predates the work
- * in this repository and two of the numbers it quotes are no longer the ones
- * that apply here.
+ * ## Purpose
+ * Simulate the IEEE 802.11ax network and apply TWT and OFDMA actions.
  *
- * WHY THE FILE IS SHIPPED UNCHANGED. The claim this whole repository rests on
- * is that an online agent and five offline agents were compared in the *same*
- * network. That is only true if both halves of the study drove the same
- * simulator, so the simulator is shipped exactly as it was compiled, down to
- * the checksum, rather than tidied up in transit.
+ * ## Connections
+ * Configured by CMake and driven by `scenario4_collect.py` through the
+ * ns3-ai binding.
  *
- *   md5 of the code below this block ..... 3b00b54879cccfad85eb5776c471d92d
+ * ## Expected result
+ * An exchange of actions and observations and per-episode network
+ * measurement files.
  *
- * Verify it yourself -- this block is 53 lines long:
+ * ## Build and provenance
+ * The ns-3 build expects the original filename
+ * `scenario4_rl_twt_ofdma.cc`. See the repository README for setup.
  *
- *   tail -n +54 twt-ofdma-online-simulation.cc | md5sum
+ * The original source starts after this 53-line comment. Its MD5 is
+ * `3b00b54879cccfad85eb5776c471d92d`.
  *
- * WHAT THE HEADER BELOW GETS RIGHT. The paper it cites is the prior TWT
- * scheduling work by two of this report's own co-authors, and this scenario
- * does implement that network. Citing it is correct.
+ * ```bash
+ * tail -n +54 twt-ofdma-online-simulation.cc | md5sum
+ * ```
  *
- * WHAT IT NO LONGER DESCRIBES. That header states the MDP of the earlier
- * paper, not of this study. The C++ side still offers the same 380-way
- * (schedule, assignment) choice it always did, but this study drives it
- * through a wider interface:
+ * The original header describes an earlier experiment. The Python
+ * wrapper here exposes 130 observation features, 760 actions, and
+ * 42 decisions per episode. A joint action combines 20 schedules,
+ * 19 station assignments, and the OFDMA switch.
  *
- *                        earlier paper        this study
- *   state                208-dim              130-dim
- *   action               380                  760
- *   episode              35 steps             42 decisions
  *
- * The 760 comes from pairing each of the 380 schedules with OFDMA on or off;
- * the state is re-encoded to 130 features. Both live on the Python side, in
- * 1-environment/twt_online_env.py, where N_ACTIONS, STATE_DIM and
- * DECISIONS_PER_EPISODE are the authoritative definitions. Nothing in this
- * file needed to change for either.
  *
- * The filename in the header is also stale: this scenario was called
- * scenario4_rl_twt_ofdma.cc when it was written, and README.md section 2 still
- * copies it under that name, because that is the target the ns-3 build
- * expects.
- * ========================================================================== */
-
+ *
+ *
+ *
+ *
+ *
+ *
+ *
+ *
+ *
+ *
+ *
+ *
+ *
+ *
+ *
+ */
 /**
  * scenario4_rl_twt_ofdma.cc
  * ==========================

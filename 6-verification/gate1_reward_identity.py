@@ -1,46 +1,21 @@
 #!/usr/bin/env python3
-# ---------------------------------------------------------------------------
 # # gate1_reward_identity.py
 #
-# **What it is:** proves the online reward function reproduces, exactly,
-# the reward every offline policy was trained on. Nothing else runs until
-# it passes.
+# ## Purpose
+# Check the reconstructed Eq. (1) reward against the offline data.
 #
-# ## Why this file exists
+# ## Connections
+# Uses `online_reward.py`, the frozen constants, and the original training
+# and holdout datasets.
 #
-# This is the gate that decides whether the project is a comparison or a
-# coincidence. The online agent computes its reward one transition at a
-# time; the offline agents got theirs from a batch pass over the whole
-# dataset. If those two disagree even slightly, the two halves of the study
-# are optimising different objectives and no amount of careful evaluation
-# can repair it.
+# ## Expected result
+# A pass or mismatch report for the reward on both splits.
 #
-# So the gate takes the exact object the environment will call once per
-# step, replays it over the logged dataset, and compares the result with
-# the stored reward array value by value.
-#
-# It blocks every later phase on purpose. A reward mismatch found after
-# sixty training runs would waste all of them.
-#
-# ## What it reads, and what it writes
-#
-# - **Reads** the offline dataset's train split and the holdout it never saw,
-#   from `data/*.npz`, and imports `online_reward.py`.
-# - **Writes** nothing. It prints one PASS or FAIL line per check.
-# - **What it proves:** that the online reward computes the same number as the
-#   offline pipeline's, to nine decimal places, on data the constants were
-#   fitted on *and* on data they were not. The second half is the one that
-#   matters -- agreeing on the fitting data only proves the fit ran.
-#
-# ## How to run it
-#
+# ## Invocation notes
 # ```bash
 # python3 gate1_reward_identity.py
 # ```
 #
-# *Below this banner is the file's original engineering note. It is kept
-#  because it records the measurements and the bugs behind each decision.*
-# ---------------------------------------------------------------------------
 
 """
 GATE 1 -- reward identity. Blocks every later phase.

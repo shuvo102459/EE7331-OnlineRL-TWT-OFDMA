@@ -1,4 +1,20 @@
 /*
+ * # scenario4_py_binding.cc
+ *
+ * ## Purpose
+ * Expose the native shared memory structures to Python.
+ *
+ * ## Connections
+ * CMake builds it as `ns3ai_scenario4_py`. `scenario4_collect.py` imports
+ * the module and the C++ scenario shares the corresponding structures.
+ *
+ * ## Expected result
+ * A Python extension that reads observations and sends actions to the
+ * simulator.
+ *
+ */
+
+/*
  * scenario4_py_binding.cc
  * =======================
  * Pybind11 Python binding for Scenario 4 ns3-ai shared memory structs.

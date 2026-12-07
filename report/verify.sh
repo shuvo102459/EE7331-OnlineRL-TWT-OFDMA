@@ -1,10 +1,21 @@
 #!/usr/bin/env bash
-# Check predefined report values against archived results and validate the four
-# headline comparison figures in the abstract. Requires Python with NumPy.
+# # verify.sh
 #
-# Run: bash report/verify.sh
-# REPORT can point to a different directory containing the LaTeX source.
-# DATA can point to another directory containing results/comparison_17.json.
+# ## Purpose
+# Check the report using the archived results.
+#
+# ## Connections
+# Finds the report LaTeX and frozen data, then passes both paths to
+# `check_report_claims.py`.
+#
+# ## Expected result
+# A numeric check tally and a nonzero exit status when the checker reports
+# a failure.
+#
+# ## Invocation notes
+# From the repository root, run `bash report/verify.sh`.
+# Set `REPORT` or `DATA` to use another report or archived dataset.
+#
 
 set -euo pipefail
 

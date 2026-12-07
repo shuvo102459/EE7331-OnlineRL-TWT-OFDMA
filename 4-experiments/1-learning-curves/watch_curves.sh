@@ -1,39 +1,20 @@
 #!/bin/bash
-# ---------------------------------------------------------------------------
 # # watch_curves.sh
 #
-# **What it is:** a watchdog that restarts this arm if it stalls, and stops
-# when the arm reaches a terminal state.
+# ## Purpose
+# Monitor and recover the learning-curve driver after a stall.
 #
-# ## Why this file exists
+# ## Connections
+# Checks progress and completion markers from `run_curves.sh`.
 #
-# It watches a number that must keep rising -- the count of finished
-# evaluation files -- rather than asking whether the driver process still
-# exists. A driver blocked on a dead simulator passes the existence test
-# forever, and that mistake cost this project three days.
+# ## Expected result
+# A watchdog log recording progress, relaunches, and completion.
 #
-# It also lives in the project directory rather than in a temporary one. An
-# earlier version sat in `/tmp`, and a reboot deleted the watchdog while
-# leaving the thing it was supposed to be watching alive.
-#
-# ## What it reads, and what it writes
-#
-# - **Reads** `progress.txt` across the runs and counts the evaluation JSONs.
-# - **Writes** its watch log.
-# - **Relaunches** `run_curves.sh` if the driver disappears, and exits once
-#   `CURVES_DONE` is there.
-#
-# It watches *progress*, not the process list. A hung run keeps its process.
-#
-# ## How to run it
-#
+# ## Invocation notes
 # ```bash
 # nohup ./watch_curves.sh > logs/watch.log 2>&1 &
 # ```
 #
-# *Below this banner is the file's original engineering note. It is kept
-#  because it records the measurements and the bugs behind each decision.*
-# ---------------------------------------------------------------------------
 
 # watch_curves.sh -- report the curves pipeline to a terminal state.
 #

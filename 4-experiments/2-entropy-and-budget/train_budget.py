@@ -1,42 +1,25 @@
 #!/usr/bin/env python3
-# ---------------------------------------------------------------------------
 # # train_budget.py
 #
-# **What it is:** the training entry point for this arm, which adds the
-# entropy-bonus setting and records the entropy trace.
+# ## Purpose
+# Train one policy at an extended budget with the requested entropy
+# coefficient.
 #
-# ## Why this file exists
+# ## Connections
+# Reuses the shared environment and trainer code. `run_budget.sh` and
+# follow-up stages use its checkpoints.
 #
-# Identical to the main training script except that the exploration bonus
-# is settable from the command line and the policy's entropy is logged as
-# training proceeds.
+# ## Expected result
+# A final model, intermediate checkpoints, and logs for the specified run.
 #
-# That trace is what turns a result into an explanation: it is how the
-# report can say the agent stopped improving because its entropy hit 0.002
-# rather than merely observing that its score plateaued.
-#
-# ## What it reads, and what it writes
-#
-# - **Reads** `manifest.json` to resume.
-# - **Writes** `manifest.json` (written to a temp name and renamed, so a kill
-#   cannot corrupt it), `episodes.jsonl`, `progress.txt`, snapshots and
-#   `RUN_DONE`.
-# - **Builds on** `train_curves.py` and `2-training/train_online.py`.
-#
-# This is the arm that answers whether the plateau is a budget problem or an
-# exploration problem: the same algorithm at four times the budget, with the
-# entropy bonus at its published value and at ten times it.
-#
-# ## How to run it
+# ## Invocation notes
+# From this directory, with the simulator ready:
 #
 # ```bash
 # python3 train_budget.py --algo a2c --ent-coef 0.10 --seed 42 \
-#     --target-decisions 13312
+#     --target-decisions 13312 --snaps 3328,6656 \
+#     --outdir results/runs/a2c_ent010_s42
 # ```
-#
-# *Below this banner is the file's original engineering note. It is kept
-#  because it records the measurements and the bugs behind each decision.*
-# ---------------------------------------------------------------------------
 
 """train_budget.py -- the 4x-budget / entropy-coefficient arm.
 

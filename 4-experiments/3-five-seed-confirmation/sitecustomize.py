@@ -1,47 +1,17 @@
-# -------------------------------------------------------------------------
 # # sitecustomize.py
 #
-# **What it is:** a small patch Python loads by itself at interpreter
-# start, which makes `--no-build` survive into the ns-3 child process.
+# ## Purpose
+# Carry the decision to skip per-episode builds into spawned Python
+# workers.
 #
-# ## Why this file exists
+# ## Connections
+# Python loads it at startup when this directory is on `PYTHONPATH`. The
+# five-seed driver sets the opt-in flag after the build check.
 #
-# This file is the fix for the most expensive bug in the project.
+# ## Expected result
+# With the flag enabled, child processes use the prebuilt ns-3 scenario.
 #
-# `train_budget.py --no-build` appends the flag to a module global in the
-# parent process. But every episode launches through a spawned
-# subprocess, and a spawned child is a fresh interpreter that re-imports
-# the module from source. The parent's edit never reaches it. So
-# `--no-build` was a no-op for the whole online project, and every single
-# episode ran a full cmake and ninja build check first.
-#
-# For about 2,500 hours of episodes that cost a harmless 0.6 s each, so
-# nothing ever pointed at it. Then three parallel training cells each ran
-# `ninja` against one shared build cache while cmake was reconfiguring.
-# The concurrent writers corrupted the dependency log, and from that
-# moment every ninja call died with a segfault in about two seconds. The
-# simulator returned without launching, the environment sat out its full
-# 240 s reset timeout waiting for a message that could not arrive, and 5 h
-# 21 min and 39 attempts produced zero decisions while the status script
-# reported "training" the whole time.
-#
-# Python imports `sitecustomize` automatically from anywhere on the path,
-# which is the only hook that reaches a spawned child. Suppressing the
-# per-episode build removes the concurrency that corrupted the cache,
-# which is the actual defect. `build_gate.sh` is the other half: it builds
-# once, up front, and refuses to start if that build failed.
-#
-# ## What it reads, and what it writes
-#
-# - **Reads** nothing on disk. It inspects the ns-3 command the evaluator
-#   is about to run and inserts `--no-build` after `run <target>`, before
-#   the ` -- ` that separates ns-3's own flags from the scenario's.
-# - **Writes** one line to stderr per injection, so the patch is visible
-#   in the logs instead of being silent.
-# - **Pairs with** `build_gate.sh`, which does the one up-front build.
-#
-# ## How to run it
-#
+# ## Invocation notes
 # You do not run it. Put its directory on `PYTHONPATH` and Python imports
 # it on its own, in the parent and in every spawned child:
 #
@@ -49,9 +19,6 @@
 # export PYTHONPATH="$PWD:$PYTHONPATH"
 # ```
 #
-# *Below this banner is the file's original engineering note. It is kept
-#  because it records the measurements and the bugs behind each decision.*
-# -------------------------------------------------------------------------
 
 """Make --no-build actually reach the ns-3 child. It never did before.
 

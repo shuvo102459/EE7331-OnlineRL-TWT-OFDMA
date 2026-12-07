@@ -1,39 +1,18 @@
 #!/home/shuvo/NS3-project/EHRL/bin/python3.11
-# ---------------------------------------------------------------------------
 # # scenario4_collect.py
 #
-# **What it is:** the bridge to the ns-3 simulator and the state encoder,
-# copied unchanged from the offline project.
+# ## Purpose
+# Translate between ns-3 observations and the Python scheduling state.
 #
-# ## Why this file exists
+# ## Connections
+# Loads `scenario4_py_binding.cc`'s compiled module and supplies the
+# action table and state encoder used by `offline_evaluate.py`.
 #
-# This file knows how to start the simulator, hand it an action and read
-# back the 130-number state vector. It is vendored verbatim for the same
-# reason as the reward: re-deriving the state encoding would be the easiest
-# way to make the two halves of the study incomparable without anyone
-# noticing.
+# ## Expected result
+# Encoded observations and scheduling actions for callers, plus dataset
+# output when invoked as a collector.
 #
-# One thing was adapted -- it finds the simulator by walking up the
-# directory tree looking for the `ns3` launcher, rather than counting `..`
-# levels, because this copy sits one directory deeper than the original and
-# a fixed count pointed at the wrong place.
-#
-# *Below this banner is the file's original engineering note. It is kept
-#  because it records the measurements and the bugs behind each decision.*
-# ## What it reads, and what it writes
-#
-# - **Reads** the ns-3 shared-memory bridge.
-# - **Writes** one `.jsonl` of transitions per spawn when run as a collector.
-# - **Used by** `offline_evaluate.py`, which imports its simulator plumbing.
-#
-# **Vendored, not written here.** This is how the 101,052-transition offline
-# dataset was logged in the first place, at a cost of 499,176 J. It is kept
-# because the online study reuses its connection to the simulator, and because
-# the logging cost the report quotes is only checkable if the logger is here.
-#
-#
-# ## How to run it
-#
+# ## Invocation notes
 # It is imported by `offline_evaluate.py`. It can also collect, which is how
 # the offline dataset was made, but that is the earlier study's job and
 # rerunning it would cost another 499,176 J:
@@ -42,7 +21,7 @@
 # python3 scenario4_collect.py --seed 1000 --spawn-id 0 \
 #     --output rl-data/spawn_0.jsonl
 # ```
-# ---------------------------------------------------------------------------
+#
 
 """
 Data collection for DQN retraining using scenario4_rl_twt_ofdma.

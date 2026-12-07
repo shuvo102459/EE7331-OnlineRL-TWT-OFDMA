@@ -1,35 +1,21 @@
 #!/bin/bash
-# ---------------------------------------------------------------------------
 # # auto_finalize.sh
 #
-# **What it is:** waits for the control arm to finish, then runs the
-# finalizer -- so the report completes whether or not anyone is watching.
+# ## Purpose
+# Wait for the five-seed entropy control and trigger its final analysis.
 #
-# ## Why this file exists
+# ## Connections
+# Monitors `run_control5.sh` and invokes `finalize_control5.sh` when its
+# requirements are met.
 #
-# 'Unattended' has to mean the work finishes even if no session is alive to
-# notice. A notification to a chat window is not unattended; a process that
-# waits and then acts is.
+# ## Expected result
+# A log and the finalization attempt for the control experiment.
 #
-# It does nothing itself except wait for the completion flag and call the
-# finalizer.
-#
-# ## What it reads, and what it writes
-#
-# - **Reads** `results/CONTROL5_DONE`, waiting for it.
-# - **Writes** nothing itself.
-# - **Runs** `finalize_control5.sh` the moment the control arm lands, so the
-#   last stage does not wait for someone to notice.
-#
-# ## How to run it
-#
+# ## Invocation notes
 # ```bash
 # systemd-run --user --unit=control5-finalize ./auto_finalize.sh
 # ```
 #
-# *Below this banner is the file's original engineering note. It is kept
-#  because it records the measurements and the bugs behind each decision.*
-# ---------------------------------------------------------------------------
 
 # auto_finalize.sh -- wait for the control run, then finish the report.
 #

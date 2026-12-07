@@ -1,33 +1,21 @@
 #!/usr/bin/env python3
-# ---------------------------------------------------------------------------
 # # summarize_extra.py
 #
-# **What it is:** summarises the extra checkpoint sets scored by
-# `eval_extra.sh`.
+# ## Purpose
+# Reduce the extra evaluation checkpoints used in the budget comparison.
 #
-# ## Why this file exists
+# ## Connections
+# Reads the per-world JSON written by `eval_extra.sh` and groups it by
+# seed and budget.
 #
-# Produces the intermediate budget rows of the report's entropy table, in
-# the same format as the main summary so the two can be read together.
+# ## Expected result
+# A summary of intermediate checkpoint scores.
 #
-# ## What it reads, and what it writes
-#
-# - **Reads** the extra cells' evaluations, reusing `summarize_seeds5.py`'s
-#   loader, and `comparison_17.json` for the reference values.
-# - **Writes** `results/extra_summary.json`, via a temp file and a rename.
-#
-# The reference numbers come out of `comparison_17.json` rather than being
-# typed, so this summary cannot drift from the report's main table.
-#
-# ## How to run it
-#
+# ## Invocation notes
 # ```bash
 # python3 summarize_extra.py
 # ```
 #
-# *Below this banner is the file's original engineering note. It is kept
-#  because it records the measurements and the bugs behind each decision.*
-# ---------------------------------------------------------------------------
 
 """
 summarize_extra.py -- score the two checkpoint sets eval_extra.sh filled in.

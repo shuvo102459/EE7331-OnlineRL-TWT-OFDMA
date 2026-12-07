@@ -1,50 +1,23 @@
 #!/bin/bash
-# ---------------------------------------------------------------------------
 # # supervise_online.sh
 #
-# **What it is:** runs the whole training grid unattended, keeping a fixed
-# number of jobs in flight and surviving reboots.
+# ## Purpose
+# Keep the training queue moving and restart stalled runs.
 #
-# ## Why this file exists
+# ## Connections
+# Starts `train_online.py` for the requested algorithm, reward, and seed
+# combinations and watches their progress files.
 #
-# The full grid is sixty training runs, each a few hours of simulator time,
-# so it cannot be babysat. This script keeps a work queue of jobs, runs a
-# few at a time, and recomputes what is left on every pass.
+# ## Expected result
+# Per-run checkpoints and logs, with status markers for completed or
+# blocked runs.
 #
-# All of its state lives on disk in each job's `manifest.json`. That is
-# what lets it survive a reboot, a killed process or a hung simulator:
-# nothing is remembered in the driver's own memory, so restarting it loses
-# nothing.
-#
-# ## What happens when it runs, step by step
-#
-# 1. Lists every (algorithm, reward, seed) job the grid needs.
-# 2. Reads each job's manifest to see whether it is finished, partly done or
-#    not started.
-# 3. Launches up to K unfinished jobs as independent processes and waits.
-# 4. Repeats until every job reports its full budget spent.
-#
-# ## What it reads, and what it writes
-#
-# - **Reads** each run's `progress.txt`, falling back to `manifest.json`.
-# - **Writes** `stdout.log` beside each run.
-# - **Runs** `train_online.py`, restarting it when it stalls.
-# - **Run by** `run_rounds.sh`.
-#
-# The stall check is based on **progress**, not on whether the process exists.
-# A hung run still has a live process, and a watchdog that only checks for one
-# will watch it hang forever -- that mistake cost three days here.
-#
-# ## How to run it
-#
+# ## Invocation notes
 # ```bash
 # ./supervise_online.sh                 # start or resume the grid
 # WORKERS=4 ./supervise_online.sh       # choose how many run at once
 # ```
 #
-# *Below this banner is the file's original engineering note. It is kept
-#  because it records the measurements and the bugs behind each decision.*
-# ---------------------------------------------------------------------------
 
 # =============================================================================
 # supervise_online.sh -- run the online training grid unattended and resumably.
@@ -116,6 +89,8 @@ jobdir(){ echo "$RUNS/${1}_${2}_s${3}"; }
 # updates DURING learn(); the manifest is only written when a run finishes, so
 # relying on it alone makes a healthy 76-minute run look stalled and gets it
 # killed and restarted forever.
+# ## Progress records
+# Read each cell’s progress before making scheduling decisions.
 progress(){
   local t=0 d
   for d_ in "$RUNS"/*/; do

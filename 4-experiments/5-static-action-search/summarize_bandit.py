@@ -1,40 +1,21 @@
 #!/usr/bin/env python3
-# ---------------------------------------------------------------------------
 # # summarize_bandit.py
 #
-# **What it is:** prices the search from its own episode files and compares
-# its winner with the agent's policy.
+# ## Purpose
+# Measure the energy cost and result of the static action search.
 #
-# ## Why this file exists
+# ## Connections
+# Reads the bandit and follow-up evaluation files and compares them with
+# the learned A2C results.
 #
-# Writes the summary behind Section IV-D's search paragraph: how many
-# episodes it ran, how much energy that cost, what its best action scored,
-# and whether that is distinguishable from what the agent found.
+# ## Expected result
+# A summary of finalists, search cost, and per-world policy matches.
 #
-# One bug here is worth recording, because it is the kind that flatters a
-# result. The first version priced the search using the converged agent's
-# energy per decision. But a converged agent sits in the cheap, low-duty
-# corner of the action space, while a search has to run the expensive
-# high-duty schedules too -- so the estimate was systematically low. It now
-# sums the actual joules from the search's own files.
-#
-# ## What it reads, and what it writes
-#
-# - **Reads** the static-action evaluations, the agent runs' `snapshots.json`
-#   and their scores, plus `comparison_17.json` and `budget_summary.json`.
-# - **Writes** `results/bandit_summary.json`.
-# - **Feeds** the report's claim that an exhaustive screen ties the agent at
-#   2.85 times the energy.
-#
-# ## How to run it
-#
+# ## Invocation notes
 # ```bash
 # python3 summarize_bandit.py
 # ```
 #
-# *Below this banner is the file's original engineering note. It is kept
-#  because it records the measurements and the bugs behind each decision.*
-# ---------------------------------------------------------------------------
 
 """
 summarize_bandit.py -- what the successive-halving bandit found, and what it cost.

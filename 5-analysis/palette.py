@@ -1,42 +1,22 @@
 #!/usr/bin/env python3
-# ---------------------------------------------------------------------------
 # # palette.py
 #
-# **What it is:** one colour scheme for every figure and table in the
-# report.
+# ## Purpose
+# Keep colors and plot styles consistent between experiment figures.
 #
-# ## Why this file exists
+# ## Connections
+# Imported by the learning-curve and comparison plotters. It also prints
+# the LaTeX color definitions when run directly.
 #
-# The colours carry the argument rather than decorating it: grey means no
-# learning, blue means learned offline, warm means learned online. A reader
-# who takes in nothing but the colours still sees the three groups the
-# report compares.
+# ## Expected result
+# Shared color and marker settings for the same model or scenario across
+# plots.
 #
-# Because every figure imports this module, a given method is the same
-# colour everywhere, and the LaTeX colour definitions in the report are
-# generated from it so the text and the figures cannot drift apart. The
-# palette is the Okabe-Ito set, which stays distinguishable for the common
-# forms of colour blindness and in greyscale.
-#
-# ## What it reads, and what it writes
-#
-# - **Reads** and **writes** nothing. It is a handful of colour constants.
-# - **Used by** `make_comparison_figures.py`, `make_fig_compare_1col.py`,
-#   `analysis_notebook.py` and the learning-curve figures in
-#   `4-experiments/1-learning-curves/`. Because every figure imports the same
-#   file, a colour means the same thing in all of them: an algorithm keeps its
-#   colour from one figure to the next, which is what lets a reader follow it
-#   across the report.
-#
-# ## How to run it
-#
+# ## Invocation notes
 # ```bash
 # python3 palette.py    # prints the LaTeX colour block for the report preamble
 # ```
 #
-# *Below this banner is the file's original engineering note. It is kept
-#  because it records the measurements and the bugs behind each decision.*
-# ---------------------------------------------------------------------------
 
 """
 palette.py -- ONE colour scheme for every figure and every table in the paper.

@@ -1,49 +1,21 @@
 #!/usr/bin/env python3
-# ---------------------------------------------------------------------------
 # # build_comparison.py
 #
-# **What it is:** builds the seventeen-scenario comparison into a single
-# JSON file that every table and figure then reads.
+# ## Purpose
+# Combine per-world scores into the seventeen-scenario comparison.
 #
-# ## Why this file exists
+# ## Connections
+# Loads scenarios through `arms.py` and writes the data used by
+# `emit_table.py` and the plot scripts.
 #
-# One origin for every number. The table script and both figure scripts
-# read this file and nothing else, so a value in the report's table cannot
-# disagree with the same value in its figure.
+# ## Expected result
+# `comparison_17.json` with scenario metrics, intervals, and comparisons.
 #
-# It computes energy efficiency as a ratio of means -- mean energy divided
-# by mean throughput -- rather than as the average of per-episode ratios.
-# The two differ, and mixing them would make the rows non-comparable.
-# Confidence intervals are bootstrapped over the fifty worlds.
-#
-# ## What it reads, and what it writes
-#
-# - **Reads** roughly 3,700 per-episode evaluation files, found through
-#   `arms.py` and `data/baseline_map.json`.
-# - **Writes** `results/comparison_17.json` -- the seventeen rows, each with
-#   its means, its bootstrap interval and its full list of fifty per-world
-#   values, which is what makes the paired tests downstream possible.
-# - **Comes after** `verify_identity.py`.
-# - **Comes before** everything that prints a number: `emit_table.py`,
-#   `emit_ofdma_pairs.py`, both figure scripts, `analysis_notebook.py` and
-#   `report/check_report_claims.py`. They read this file and nothing else, so a
-#   value in the report's table cannot disagree with the same value in its
-#   figure.
-#
-# The raw evaluation files are not in this repository -- they belong to the
-# earlier offline study and would add gigabytes. The JSON this script produces
-# *is* committed, which is why a fresh clone can still rebuild every table and
-# figure in the report without them.
-#
-# ## How to run it
-#
+# ## Invocation notes
 # ```bash
 # python3 build_comparison.py
 # ```
 #
-# *Below this banner is the file's original engineering note. It is kept
-#  because it records the measurements and the bugs behind each decision.*
-# ---------------------------------------------------------------------------
 
 """
 build_comparison.py -- the 17-scenario comparison, as data.
@@ -108,6 +80,8 @@ def boot_ci(x, n=2000):
     return [float(m[int(0.025 * n)]), float(m[int(0.975 * n)])]
 
 
+# ## Scenario reduction
+# Combine the per-world measurements for one comparison row.
 def reduce_arm(sc):
     fits = arms.fits(sc)
     seeds = sorted(r["seed"] for r in fits[0])

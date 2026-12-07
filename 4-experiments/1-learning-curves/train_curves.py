@@ -1,41 +1,24 @@
 #!/usr/bin/env python3
-# ---------------------------------------------------------------------------
 # # train_curves.py
 #
-# **What it is:** the training loop for this arm, with snapshots and
-# per-episode energy logging added.
+# ## Purpose
+# Train one instrumented policy and record intermediate checkpoints.
 #
-# ## Why this file exists
+# ## Connections
+# Uses the shared environment and trainer settings. `run_curves.sh`
+# launches it and `make_figures.py` reads the records.
 #
-# Same algorithms and same budget as the main grid, with two additions: it
-# writes the model to a numbered snapshot at six points instead of
-# overwriting one file, and it appends every episode's energy to a log.
+# ## Expected result
+# Checkpoints at specified budgets and an episode log with the energy
+# spent during training.
 #
-# Those two additions are the entire reason this arm exists, and they are
-# what makes the learning curves and the exploration-cost comparison
-# possible.
-#
-# ## What it reads, and what it writes
-#
-# - **Reads** an existing `manifest.json` and resumes from it.
-# - **Writes**, per run: `episodes.jsonl` (one row per finished episode),
-#   `snapshots.json` (which checkpoint was taken at which decision count),
-#   `ck*.zip` snapshot weights, `progress.txt`, `manifest.json` and `RUN_DONE`.
-# - **Builds on** `2-training/train_online.py` and `twt_online_env.py`.
-# - **Comes before** `run_curves.sh`'s evaluation stage and `make_figures.py`.
-#
-# The snapshots are the whole point: scoring the same run at six budgets is
-# what turns a final number into a learning curve.
-#
-# ## How to run it
+# ## Invocation notes
+# From this directory, with the simulator ready:
 #
 # ```bash
-# python3 train_curves.py --algo a2c --seed 42 --target-decisions 3328
+# python3 train_curves.py --algo a2c --seed 42 \
+#     --target-decisions 3328 --outdir results/runs/a2c_eq1_s42
 # ```
-#
-# *Below this banner is the file's original engineering note. It is kept
-#  because it records the measurements and the bugs behind each decision.*
-# ---------------------------------------------------------------------------
 
 """train_curves.py -- the instrumented re-run that makes the two MISSING figures.
 
@@ -96,6 +79,8 @@ _pp.add_code_paths()
 # -------------------------------------------------------------------------
 
 
+# ## Learning-curve records
+# Capture checkpoint budgets and energy used in completed episodes.
 class CurveLogger(BaseCallback):
     """Records what the published runs failed to record: energy, and snapshots.
 

@@ -1,52 +1,22 @@
 #!/usr/bin/env python3
-# ---------------------------------------------------------------------------
 # # online_reward.py
 #
-# **What it is:** Equation (1) of the report, rewritten so it can be
-# computed from a single transition instead of a whole dataset.
+# ## Purpose
+# Compute the shared Eq. (1) reward from a transition or an array of
+# components.
 #
-# ## Why this file exists
+# ## Connections
+# Loads the frozen constants from `freeze_reward_constants.py`.
+# `reward_presets.py` and the reward gates use this module.
 #
-# The offline agents got their reward from a batch pass over 101,052 logged
-# transitions: the script fitted normalisation statistics on the training
-# split, then rescaled everything onto a fixed range. An online agent never
-# sees a dataset -- it gets one transition at a time -- so the same reward
-# has to be expressible as a formula plus a handful of constants frozen in
-# advance.
+# ## Expected result
+# A scalar or array on the offline reward scale.
 #
-# There are eight such constants, not six. Three pairs normalise the
-# energy, throughput and fairness terms, and a final pair rescales the
-# result. Leaving the last pair out would put the online reward on a
-# different scale from the one every offline policy was trained under, and
-# the comparison would quietly stop being fair.
-#
-# One detail is deliberately preserved rather than fixed: the energy term
-# is measured one decision earlier than the throughput and fairness terms.
-# That is how the offline reward was built, and matching it matters more
-# than tidying it.
-#
-# ## What it reads, and what it writes
-#
-# - **Reads** `data/reward_constants.json` -- the eight numbers that were
-#   frozen on the offline training split and must never be refitted.
-# - **Writes** nothing. It is the reward function itself.
-# - **Used by** `twt_online_env.py` (every step of every training run),
-#   `reward_presets.py`, `freeze_reward_constants.py` and the identity gates.
-#
-# This is Eq. (1) of the report. If this file and the offline pipeline ever
-# disagreed by so much as a rounding step, the whole online-versus-offline
-# comparison would be between two different objectives -- which is exactly what
-# `6-verification/gate1_reward_identity.py` exists to rule out.
-#
-# ## How to run it
-#
+# ## Invocation notes
 # ```bash
 # python3 -c "import online_reward; print(online_reward.__doc__)"
 # ```
 #
-# *Below this banner is the file's original engineering note. It is kept
-#  because it records the measurements and the bugs behind each decision.*
-# ---------------------------------------------------------------------------
 
 """
 online_reward.py -- Eq. (1) as a FUNCTION OF ONE TRANSITION, for online RL.

@@ -1,40 +1,22 @@
 #!/usr/bin/env python3
-# ---------------------------------------------------------------------------
 # # summarize_budget.py
 #
-# **What it is:** collects this arm's runs into one JSON summary, including
-# the entropy traces.
+# ## Purpose
+# Compare the budget experiment across checkpoints and configurations.
 #
-# ## Why this file exists
+# ## Connections
+# Reads outputs from `run_budget.sh` and supplies summary values for later
+# confirmation and the report checks.
 #
-# Reads every cell's snapshots and evaluation files and writes a single
-# summary, which is what the report's table and the claim checker both
-# read.
+# ## Expected result
+# A summary with scores and available entropy data for each budget and
+# configuration.
 #
-# It reports each seed separately as well as the pooled mean, because the
-# result here is bimodal -- runs either reach the good schedule or they do
-# not -- and a pooled mean of a bimodal distribution hides exactly the
-# thing worth seeing.
-#
-# ## What it reads, and what it writes
-#
-# - **Reads** each cell's `eval_ck*_s*.json`, `episodes.jsonl` and TensorBoard
-#   event files -- the last of these is where the policy-entropy trace comes
-#   from.
-# - **Writes** the summary JSON named by `--out`.
-# - **Feeds** `results/budget_summary.json`, which
-#   `report/check_report_claims.py` re-derives the entropy and budget numbers
-#   from.
-#
-# ## How to run it
-#
+# ## Invocation notes
 # ```bash
 # python3 summarize_budget.py
 # ```
 #
-# *Below this banner is the file's original engineering note. It is kept
-#  because it records the measurements and the bugs behind each decision.*
-# ---------------------------------------------------------------------------
 
 """summarize_budget.py -- turn the 4x-budget run into the two numbers that
 decide the question, and say honestly how much of it has finished.

@@ -1,51 +1,23 @@
 #!/usr/bin/env python3
 # # paths.py
 #
-# **What it is:** the one place that answers "where is the comparison data?",
-# so the analysis scripts give the same answer and cannot drift apart.
+# ## Purpose
+# Locate the stored analysis inputs and the output directory.
 #
-# ## Why this file exists
+# ## Connections
+# Imported by the comparison plot and table scripts so they can find the
+# live or packaged data.
 #
-# These scripts were written inside the live project, where the data sat in a
-# folder next to them. In a fresh clone of this repository it does not: the
-# frozen results live in `results/` at the top level, and the raw per-run
-# output lives in `run-data/`.
+# ## Expected result
+# Resolved paths to the appropriate results and output directories.
 #
-# Each script used to compute its own path. Two of them had already started
-# disagreeing about which copy of a file was canonical elsewhere in this
-# project, and that class of bug is invisible until a number changes in one
-# place and not the other. So the path is worked out once, here.
-#
-# ## What happens when it runs, step by step
-#
-# 1. `results_dir()` tries, in order: whatever `COMPARISON_RESULTS` is set to,
-#    a `results/` folder beside the calling script (the original layout), the
-#    repository's own top-level `results/`, and finally the frozen copy under
-#    `run-data/comparison/results/`.
-# 2. It returns the first one that actually contains `comparison_17.json`.
-# 3. If none does, it stops with a message naming every place it looked,
-#    rather than failing later with a bare file-not-found.
-#
-# ## What it reads, and what it writes
-#
-# - **Reads** nothing itself. It only answers the question "which directory
-#   holds `comparison_17.json`?" and hands back the path.
-# - **Writes** nothing, except that `write_dir()` creates the output directory
-#   if it is missing.
-# - **Used by** `emit_table.py`, `emit_ofdma_pairs.py`,
-#   `make_comparison_figures.py` and `make_fig_compare_1col.py`. They all import
-#   it instead of working the path out themselves, which is the whole point:
-#   two scripts that compute a path separately will eventually disagree about
-#   it, and the disagreement is invisible until a number changes in one place
-#   and not the other.
-#
-# ## How to run it
-#
+# ## Invocation notes
 # It is imported, not run. To force a particular directory:
 #
 # ```bash
 # COMPARISON_RESULTS=/path/to/results python3 5-analysis/emit_table.py
 # ```
+#
 
 import os
 

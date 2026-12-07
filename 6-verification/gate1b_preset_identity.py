@@ -1,37 +1,22 @@
 #!/usr/bin/env python3
-# ---------------------------------------------------------------------------
 # # gate1b_preset_identity.py
 #
-# **What it is:** the same proof as Gate 1, for the other three reward
-# variants.
+# ## Purpose
+# Check that the three reward presets reproduce the offline reward values.
 #
-# ## Why this file exists
+# ## Connections
+# Uses `reward_presets.py` and the corresponding offline datasets. The
+# main runner invokes it with the other gates.
 #
-# Each of the three inherited presets has its own stored reward array,
-# produced when the offline preset arms were trained. This replays the
-# online preset object against each of them.
+# ## Expected result
+# A pass or mismatch report for each preset, or a skip when its inputs are
+# absent.
 #
-# Same logic, same consequence: if a preset does not reproduce, that whole
-# column of the results table is not comparable and should not be reported.
-#
-# ## What it reads, and what it writes
-#
-# - **Reads** the same dataset splits, and imports `reward_presets.py`.
-# - **Writes** nothing; prints PASS or FAIL per preset.
-# - **Why it is separate from gate 1:** gate 1 checks the reward the report
-#   uses. This one checks the three legacy presets the report compares against,
-#   so a claim about Eq. (1) beating them rests on all four being computed the
-#   same way.
-#
-# ## How to run it
-#
+# ## Invocation notes
 # ```bash
 # python3 gate1b_preset_identity.py
 # ```
 #
-# *Below this banner is the file's original engineering note. It is kept
-#  because it records the measurements and the bugs behind each decision.*
-# ---------------------------------------------------------------------------
 
 """
 GATE 1b -- preset reward identity. Same role as Gate 1, for the other three

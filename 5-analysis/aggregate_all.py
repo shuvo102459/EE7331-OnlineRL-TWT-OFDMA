@@ -1,41 +1,22 @@
 #!/usr/bin/env python3
-# ---------------------------------------------------------------------------
 # # aggregate_all.py
 #
-# **What it is:** builds the wide table: nine baselines plus five offline
-# and three online methods across all four rewards.
+# ## Purpose
+# Summarize the full baseline and learned-policy comparison, including
+# reward variants.
 #
-# ## Why this file exists
+# ## Connections
+# Reads stored evaluation JSON for the selected seeds and feeds the phase
+# reports and grid checker.
 #
-# The full 41-row picture, of which the report prints the Equation (1)
-# column. It reports energy, throughput and fairness for every arm on the
-# same fifty paired worlds, with interquartile means and stratified
-# bootstrap intervals for energy.
+# ## Expected result
+# Aggregate metrics and intervals for the requested table rows.
 #
-# It is strictly read-only with respect to the offline project: it reads
-# those results where they sit and never writes back into them.
-#
-# ## What it reads, and what it writes
-#
-# - **Reads** `data/baseline_map.json` and the per-episode evaluations of every
-#   arm across all four reward variants -- the offline fits, the preset runs and
-#   the online runs.
-# - **Writes** the wide table to whatever `--out` names, and prints the same
-#   rows to the terminal with a warning beside any arm whose energy looks wrong.
-# - **Relation to `build_comparison.py`:** that script builds the seventeen rows
-#   the *report* prints, under one reward. This one is broader and looser -- all
-#   four rewards, 41 rows -- and feeds the extended version rather than the
-#   eight-page paper.
-#
-# ## How to run it
-#
+# ## Invocation notes
 # ```bash
 # python3 aggregate_all.py
 # ```
 #
-# *Below this banner is the file's original engineering note. It is kept
-#  because it records the measurements and the bugs behind each decision.*
-# ---------------------------------------------------------------------------
 
 """
 aggregate_all.py -- one table: 9 baselines + 5 offline x 4 rewards + 3 online x 4 rewards.
@@ -133,6 +114,8 @@ def iqm(x):
     return float(core.mean())
 
 
+# ## Confidence intervals
+# Resample the available results to describe uncertainty across evaluation worlds.
 def strat_bootstrap_ci(records_by_fit, metric="energy_J", B=2000, seed=0):
     """Percentile CI for the IQM, resampling (fit, seed) pairs within seed strata."""
     rng = np.random.default_rng(seed)

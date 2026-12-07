@@ -50,7 +50,7 @@ A quick end-to-end smoke test of the whole stack — Python starts the simulator
 exchanges 42 decisions with it, and gets sensible numbers back:
 
 ```bash
-./venv/bin/python 1-environment/one_episode.py --seed 100 --reward eq1
+./venv/bin/python 1-environment/one_episode.py --seed 100
 ```
 
 ---

@@ -1,52 +1,23 @@
 #!/bin/bash
-# ---------------------------------------------------------------------------
 # # run_budget.sh
 #
-# **What it is:** tests whether the winning agent stopped improving because
-# it ran out of budget or because it ran out of curiosity.
+# ## Purpose
+# Run the larger-budget experiment for the selected algorithms and entropy
+# settings.
 #
-# ## Why this file exists
+# ## Connections
+# Launches `train_budget.py` and checkpoint evaluations.
+# `summarize_budget.py` reduces the resulting scores.
 #
-# The learning-curve run left a diagnostic behind: A2C's policy entropy had
-# fallen to 0.086 of a possible 6.633, meaning more than 99 percent of its
-# probability was on a single action out of 760. PPO's, by contrast, had
-# barely moved from uniform -- it never committed to anything.
+# ## Expected result
+# Training logs, intermediate checkpoints, and evaluation JSON for the
+# budget experiment.
 #
-# That suggests a test. If the agent has collapsed onto one action it
-# cannot use more data, so quadrupling the budget should change nothing,
-# and only widening the exploration bonus should help. This arm runs both:
-# the same algorithm at four times the budget, once with the published
-# bonus and once with it raised tenfold.
-#
-# The answer turned out to be half right, and the half that failed is the
-# more interesting one -- see Section IV-D of the report.
-#
-# ## What happens when it runs, step by step
-#
-# 1. Trains A2C at four times the budget with the published entropy bonus --
-#    the control.
-# 2. Trains A2C at four times the budget with the bonus raised tenfold --
-#    the treatment.
-# 3. Trains PPO at four times the budget, to check it is not simply short of
-#    data.
-# 4. Scores every snapshot on the fifty evaluation worlds and summarises the
-#    grid.
-#
-# ## What it reads, and what it writes
-#
-# - **Reads** `RUN_DONE` and `progress.txt` per cell.
-# - **Writes** per-run logs, then `results/BUDGET_DONE` (or `BUDGET_FAILED`).
-# - **Runs** `train_budget.py` per cell, then `summarize_budget.py`.
-#
-# ## How to run it
-#
+# ## Invocation notes
 # ```bash
 # ./run_budget.sh
 # ```
 #
-# *Below this banner is the file's original engineering note. It is kept
-#  because it records the measurements and the bugs behind each decision.*
-# ---------------------------------------------------------------------------
 
 # run_budget.sh -- the 4x-budget / entropy-coefficient experiment.
 #

@@ -1,31 +1,22 @@
 #!/bin/bash
-# ---------------------------------------------------------------------------
 # # relaunch_h10.sh
 #
-# **What it is:** the one command to restart this arm after a reboot. Safe
-# to run twice.
+# ## Purpose
+# Restart the coarse-control experiment using its existing progress.
 #
-# ## Why this file exists
+# ## Connections
+# Consults `alive_h10.sh` and relaunches the original hold-10 supervisor
+# or driver.
 #
-# Idempotent because the guard is a process check rather than a lock file.
-# A lock held on a descriptor inherited by an orphaned child blocks every
-# later launch without any visible sign of why.
+# ## Expected result
+# A background run that can resume, or a message that it is already
+# active.
 #
-# ## What it reads, and what it writes
-#
-# - **Reads** `results/HOLD10_DONE`.
-# - **Writes** `logs/hold10_stdout.log`.
-# - **Restarts** `run_hold10.sh` if it is gone and the arm is unfinished.
-#
-# ## How to run it
-#
+# ## Invocation notes
 # ```bash
 # ./relaunch_h10.sh
 # ```
 #
-# *Below this banner is the file's original engineering note. It is kept
-#  because it records the measurements and the bugs behind each decision.*
-# ---------------------------------------------------------------------------
 
 # relaunch_h10.sh -- the one command to restart the hold=10 ablation after a
 # reboot. Idempotent: a no-op if it is already running, because the guard is a

@@ -1,46 +1,21 @@
 #!/bin/bash
-# ---------------------------------------------------------------------------
 # # progress_poker.sh
 #
-# **What it is:** writes the progress file once per finished episode, so
-# the watchdog can tell slow work from a hang.
+# ## Purpose
+# Keep the static search progress marker current when new episodes finish.
 #
-# ## Why this file exists
+# ## Connections
+# Reads the growing output from `run_bandit.sh` so `watch_bandit.sh` can
+# distinguish work from a stall.
 #
-# A small file that fixes a guaranteed false alarm. The driver wrote
-# progress only at the end of a round, and the first round takes about
-# three hours -- but the watchdog's patience is ninety minutes. The
-# progress signal was therefore certain to look frozen mid-round, and the
-# watchdog was certain to kill a perfectly healthy run. It did exactly
-# that, reporting a stall while 290 episodes had in fact completed during
-# the window.
+# ## Expected result
+# An updated progress marker and a monitoring log.
 #
-# It was added as a separate file rather than folded into the driver
-# because bash reads a running script from disk as it executes, so editing
-# a live script corrupts the run.
-#
-# The general lesson: a progress signal has to be written more often than
-# its consumer's patience, and it must be counted in the unit the consumer
-# measures.
-#
-# ## What it reads, and what it writes
-#
-# - **Reads** the count of evaluation files in `results/evals/`.
-# - **Writes** nothing; it nudges the driver when the count stops moving and
-#   exits on `BANDIT_DONE`.
-#
-# Counting *files* rather than checking for a live process is the point: a
-# stalled run still has a process.
-#
-# ## How to run it
-#
+# ## Invocation notes
 # ```bash
 # nohup ./progress_poker.sh > logs/poker.log 2>&1 &
 # ```
 #
-# *Below this banner is the file's original engineering note. It is kept
-#  because it records the measurements and the bugs behind each decision.*
-# ---------------------------------------------------------------------------
 
 # progress_poker.sh -- write results/progress.txt at EPISODE cadence.
 #

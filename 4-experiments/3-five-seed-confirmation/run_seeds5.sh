@@ -1,48 +1,22 @@
 #!/bin/bash
-# ---------------------------------------------------------------------------
 # # run_seeds5.sh
 #
-# **What it is:** repeats the winning configuration on five independent
-# seeds, to find out whether the headline result was real or lucky.
+# ## Purpose
+# Extend the higher-entropy A2C experiment to five training seeds.
 #
-# ## Why this file exists
+# ## Connections
+# Uses the extended-budget trainer, the build check, and the evaluator.
+# Its data feeds `summarize_seeds5.py`.
 #
-# The budget arm produced one number that inverted the report's headline:
-# with the exploration bonus raised, A2C beat the best offline method. It
-# rested on a single seed with a single changed setting.
+# ## Expected result
+# Models, training records, and reserved-world scores for the confirmation
+# arm.
 #
-# This project already had a standing warning about trusting that: PPO
-# failed to reproduce at its own seed, scoring 6.15 where the published
-# cell recorded 19.04. So the finding had to be repeated before it could be
-# reported.
-#
-# All five seeds beat the offline method, which is what licensed the claim
-# in Section IV-D.
-#
-# ## What happens when it runs, step by step
-#
-# 1. Trains the winning configuration on seeds 42 through 46 at the full
-#    budget.
-# 2. Scores all five on the fifty evaluation worlds.
-# 3. Summarises per seed as well as pooled, and runs a paired significance
-#    test against the offline baseline.
-#
-# ## What it reads, and what it writes
-#
-# - **Reads** seed 42's `RUN_DONE` first -- the other four only make sense if
-#   the published cell reproduces -- then each seed's markers.
-# - **Writes** per-run logs and `results/SEEDS5_DONE`.
-# - **Runs** `build_gate.sh`, the trainer per seed, then `summarize_seeds5.py`.
-#
-# ## How to run it
-#
+# ## Invocation notes
 # ```bash
 # ./run_seeds5.sh
 # ```
 #
-# *Below this banner is the file's original engineering note. It is kept
-#  because it records the measurements and the bugs behind each decision.*
-# ---------------------------------------------------------------------------
 
 # run_seeds5.sh -- the five-seed confirmation of A2C at ent_coef = 0.10.
 #

@@ -19,6 +19,12 @@ and uplink OFDMA scheduling in IEEE 802.11ax.
 | [`eval_online.py`](3-evaluation/eval_online.py) | Evaluates a frozen policy with the shared scorer. |
 | [`emit_table.py`](5-analysis/emit_table.py) | Builds the comparison table from the frozen summary. |
 
+Each code entry in the [code guide](CODE-GUIDE.md) explains its purpose,
+connections, and expected result. Section overviews are available for
+[environment](1-environment/README.md), [training](2-training/README.md),
+[evaluation](3-evaluation/README.md), [experiments](4-experiments/README.md),
+[analysis](5-analysis/README.md), and [verification](6-verification/README.md).
+
 The three online algorithms share a target of 3,328 decisions. The offline
 reference used 85,890 training transitions, stationary logging traffic and
 longer action holds. All methods were scored on the same fifty held-out
@@ -165,7 +171,7 @@ For a simulator smoke test, complete the [simulator and Python setup](#2-prerequ
 return to the repository root, and run:
 
 ```bash
-./venv/bin/python 1-environment/one_episode.py --seed 100 --reward eq1
+./venv/bin/python 1-environment/one_episode.py --seed 100
 ```
 
 The [reproduction guide](README-reproduce.md) lists the original inputs

@@ -1,41 +1,22 @@
 #!/bin/bash
-# ---------------------------------------------------------------------------
 # # relaunch.sh
 #
-# **What it is:** brings the search back up after it is killed, using
-# transient systemd units so an editor shutdown cannot take it down again.
+# ## Purpose
+# Restart the static search's driver and monitors.
 #
-# ## Why this file exists
+# ## Connections
+# Uses the existing bandit episode results and launches the original
+# search infrastructure.
 #
-# This arm died once with the search three-quarters finished, taking the
-# driver, the watchdog and every simulator with it -- even though all three
-# had been started with `setsid nohup`.
+# ## Expected result
+# A resumed search or a status indicating its components are already
+# active.
 #
-# The reason is that `setsid` detaches the session but not the control
-# group. The shell these were launched from lives inside the editor's own
-# scope, and when that scope is torn down everything in the group is killed
-# regardless of session.
-#
-# The fix is to launch each component as its own transient user unit, which
-# creates a sibling scope that survives the editor. That is what this
-# script does.
-#
-# ## What it reads, and what it writes
-#
-# - **Reads** `results/BANDIT_DONE`.
-# - **Writes** nothing of its own.
-# - **Restarts** `run_bandit.sh`, `watch_bandit.sh` and `progress_poker.sh`
-#   if they are missing and the arm is unfinished.
-#
-# ## How to run it
-#
+# ## Invocation notes
 # ```bash
 # ./relaunch.sh
 # ```
 #
-# *Below this banner is the file's original engineering note. It is kept
-#  because it records the measurements and the bugs behind each decision.*
-# ---------------------------------------------------------------------------
 
 # relaunch.sh -- bring the bandit pipeline back up after it is killed.
 #

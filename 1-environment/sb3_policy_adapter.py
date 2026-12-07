@@ -1,48 +1,22 @@
 #!/usr/bin/env python3
-# ---------------------------------------------------------------------------
 # # sb3_policy_adapter.py
 #
-# **What it is:** a thin wrapper that makes a trained Stable-Baselines3
-# model look like the policy object the published evaluator expects.
+# ## Purpose
+# Give a trained Stable-Baselines3 policy the interface expected by the
+# shared evaluator.
 #
-# ## Why this file exists
+# ## Connections
+# `eval_online.py` loads the model and passes this adapter to
+# `offline_evaluate.py`.
 #
-# This small file is what makes the whole comparison trustworthy. The five
-# offline methods were scored by one evaluation routine. If the online
-# models were instead scored with Stable-Baselines3's own helper, the two
-# halves of the results table would come from two different loops, and any
-# difference between them could be the loop rather than the learning.
+# ## Expected result
+# An action for each observation using the configured prediction mode.
 #
-# So an SB3 model is dressed up to look exactly like the offline
-# evaluator's policy class, and the online rows go through the very same
-# scorer.
-#
-# Two things are deliberately left out. There is no input normalisation,
-# because the offline agents consumed raw 130-number states and adding it
-# would change what the network sees. And there is no action masking,
-# because the action space must stay the same flat set of 760 choices the
-# offline agents ranged over.
-#
-# ## What it reads, and what it writes
-#
-# - **Reads** a Stable-Baselines3 `model.zip` when asked to load one.
-# - **Writes** nothing.
-# - **Used by** `3-evaluation/eval_online.py`.
-#
-# It exists so a trained online policy can be scored by the *offline* study's
-# evaluator without that evaluator knowing anything about SB3. Same scorer for
-# both arms is the whole basis of the comparison, so the adapter goes on the
-# policy, never on the scorer.
-#
-# ## How to run it
-#
+# ## Invocation notes
 # ```bash
 # # imported by eval_online.py; not run on its own
 # ```
 #
-# *Below this banner is the file's original engineering note. It is kept
-#  because it records the measurements and the bugs behind each decision.*
-# ---------------------------------------------------------------------------
 
 """
 sb3_policy_adapter.py -- makes a trained SB3 model evaluable by the PUBLISHED path.
